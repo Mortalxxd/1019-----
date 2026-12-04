@@ -437,7 +437,8 @@ body,
 
 .ct-tiles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  /* 148 → 200：磁贴明显加宽；长标题靠两行折行兜底，不会一截了之 */
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
   gap: var(--space-3);
 }
 
@@ -445,9 +446,9 @@ body,
 .ct-tile {
   display: flex;
   align-items: center;
-  gap: var(--space-2);
+  gap: var(--space-3);
   min-width: 0;
-  padding: var(--space-2);
+  padding: var(--space-2) var(--space-3);
   border: 1px solid transparent;
   border-radius: var(--radius-lg);
   background: transparent;
@@ -465,14 +466,14 @@ body,
   outline-offset: 2px;
 }
 
-/* 同上：应用图标磁贴（产品管理 / 我的应用的行内磁贴）。尺寸 28，圆角随尺寸收敛。 */
+/* 同上：应用图标磁贴（产品管理 / 我的应用的行内磁贴）。尺寸 44，圆角随尺寸收敛。 */
 .ct-tile-icon {
   display: inline-grid;
   place-items: center;
   flex: 0 0 auto;
-  width: 28px;
-  height: 28px;
-  border-radius: var(--radius-lg);
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-xl);
   background: var(--app-tile-blue);
   color: var(--color-white);
 }
@@ -480,11 +481,18 @@ body,
 .ct-tile-name {
   min-width: 0;
   color: var(--color-text-1);
-  font-size: var(--font-size-caption);
+  font-size: var(--font-size-title-1);
   line-height: var(--line-height-relaxed);
+  word-break: break-word;
+}
+
+/* 长标题折两行，仍超才省略，避免窄格把名字截成一个字头。
+   截断只作用于标题本身：`small` 是版本/状态副信息，单独占行，不参与行数计数。 */
+.ct-tile-label {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .ct-tile-name small {
@@ -760,25 +768,8 @@ body,
   gap: var(--space-2);
 }
 
-/* 应用图标磁贴：渐变圆角方块 + 纯白图形（底色由 data/tones.ts 的 --app-tile-<tone> 行内下发）。
-   中台同口径骨架是 `.app-icon`，新写的页面直接用 `.app-icon is-<tone>`，这两个 ct- 类保留给现有模板。
-   不要改回「浅色底 + 同色图标」——那是 Tag 的画法，两者混在一页会明显不统一。 */
-.ct-ws-icon {
-  display: inline-grid;
-  place-items: center;
-  flex: 0 0 40px;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-xl);
-  background: var(--app-tile-blue);
-  color: var(--color-white);
-}
-
-.ct-ws-icon.is-lg {
-  flex: 0 0 48px;
-  width: 48px;
-  height: 48px;
-}
+/* 应用图标磁贴统一用中台骨架 `.app-icon is-<tone>`（渐变圆角方块 + 纯白图形，见 tb-ds-tokens §1.1.1）。
+   原来的 `.ct-ws-icon` 已随本页改造删除——不要再加回来，否则同一页会出现两套磁贴。 */
 
 .ct-ws-card-title {
   margin: 0;

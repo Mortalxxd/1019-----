@@ -10,7 +10,8 @@ import { computed, ref } from 'vue'
 import { Button, Empty, Icon, Input, Pagination, message } from '@jiaotongbang/ds-vue'
 import { centerDb, workEntries } from '../data/mock'
 import type { WorkEntry } from '../data/mock'
-import { toneOf } from '../data/tones'
+import { toneSequence, toneStyleOf } from '../data/tones'
+import { tileIconOf } from '../data/tileIcons'
 
 const PAGE_SIZES = [12, 24, 48, 96]
 
@@ -48,9 +49,22 @@ const rangeText = computed(() => {
   return `${start}-${Math.min(page.value * pageSize.value, total.value)}`
 })
 
-function tileStyle(entry: WorkEntry) {
-  return toneOf(entry.appCode ?? entry.nodeId)
+function entrySeed(entry: WorkEntry) {
+  return entry.appCode ?? entry.nodeId ?? entry.pageName
 }
+
+/** 图标按名称语义出字形，不再整列同一个 layout-grid / package */
+function entryIcon(entry: WorkEntry) {
+  return tileIconOf(entry.pageName, entrySeed(entry))
+}
+
+/** 图标挂在行上：模板写 `:name="entry.tileIcon"`（点号访问）才过得了图标校验 */
+const mineRows = computed(() => pagedMine.value.map((e) => ({ ...e, tileIcon: entryIcon(e) })))
+const allRows = computed(() => pagedAll.value.map((e) => ({ ...e, tileIcon: entryIcon(e) })))
+
+/** 分区内按种子取色并保证相邻不同色 */
+const mineTones = computed(() => toneSequence(pagedMine.value.map(entrySeed)))
+const allTones = computed(() => toneSequence(pagedAll.value.map(entrySeed)))
 
 function onSearch() {
   page.value = 1
@@ -99,15 +113,15 @@ function openEntry(entry: WorkEntry) {
           </div>
           <div class="ct-tiles">
             <button
-              v-for="entry in pagedMine"
+              v-for="(entry, i) in mineRows"
               :key="`mine-${entry.productId}-${entry.nodeId}-${entry.pageName}`"
               type="button"
               class="ct-tile"
               :title="`${entry.pageName} · ${entry.productName}`"
               @click="openEntry(entry)"
             >
-              <span class="ct-tile-icon" :style="tileStyle(entry)" aria-hidden="true">
-                <Icon name="layout-grid" :size="16" />
+              <span class="ct-tile-icon" :style="toneStyleOf(mineTones[i])" aria-hidden="true">
+                <Icon :name="entry.tileIcon" :size="24" />
               </span>
               <span class="ct-tile-name">{{ entry.pageName }}</span>
             </button>
@@ -121,15 +135,15 @@ function openEntry(entry: WorkEntry) {
           </div>
           <div class="ct-tiles">
             <button
-              v-for="entry in pagedAll"
+              v-for="(entry, i) in allRows"
               :key="`all-${entry.productId}-${entry.nodeId}-${entry.pageName}`"
               type="button"
               class="ct-tile"
               :title="`${entry.pageName} · ${entry.productName}`"
               @click="openEntry(entry)"
             >
-              <span class="ct-tile-icon" :style="tileStyle(entry)" aria-hidden="true">
-                <Icon name="package" :size="16" />
+              <span class="ct-tile-icon" :style="toneStyleOf(allTones[i])" aria-hidden="true">
+                <Icon :name="entry.tileIcon" :size="24" />
               </span>
               <span class="ct-tile-name">{{ entry.pageName }}</span>
             </button>

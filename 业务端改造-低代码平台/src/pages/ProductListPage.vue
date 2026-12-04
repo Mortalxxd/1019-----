@@ -10,7 +10,9 @@ import { computed, ref } from 'vue'
 import { Button, Empty, Form, FormItem, Icon, Input, Modal, Pagination, Tabs, Textarea, message } from '@jiaotongbang/ds-vue'
 import { centerDb } from '../data/mock'
 import type { CenterNotice, CenterProduct, CenterRelease } from '../data/mock'
-import { toneAt } from '../data/tones'
+import { toneSequence, toneStyleOf } from '../data/tones'
+import { tileIconOf } from '../data/tileIcons'
+import type { ToneName } from '../data/tones'
 import { go } from '../store'
 
 const PAGE_SIZES = [12, 24, 48, 96]
@@ -57,6 +59,34 @@ const rangeText = computed(() => {
   const start = (page.value - 1) * pageSize.value + 1
   return `${start}-${Math.min(page.value * pageSize.value, total.value)}`
 })
+
+/** 当前页磁贴的取色：按名称种子取，相邻不同色 */
+const pageTones = computed<ToneName[]>(() => {
+  const seeds = (paged.value as Array<CenterProduct | CenterRelease | CenterNotice>).map((row, i) => {
+    if (tab.value === 'products') return (row as CenterProduct).id || (row as CenterProduct).name
+    if (tab.value === 'sales') return (row as CenterRelease).id
+    return (row as CenterNotice).id || `notice-${i}`
+  })
+  return toneSequence(seeds)
+})
+
+function productIcon(p: CenterProduct) {
+  // 只看产品名：说明里的「运输企业…」会把语义带偏成卡车
+  return tileIconOf(p.name, p.id)
+}
+
+function releaseIcon(r: CenterRelease) {
+  return tileIconOf(productName(r.productId), r.id)
+}
+
+function noticeIcon(n: CenterNotice) {
+  return tileIconOf(`${n.title} 须知`, n.id)
+}
+
+/** 图标挂在行上：模板写 `:name="p.tileIcon"`（点号访问）才过得了图标校验 */
+const productRows = computed(() => (paged.value as CenterProduct[]).map((p) => ({ ...p, tileIcon: productIcon(p) })))
+const releaseRows = computed(() => (paged.value as CenterRelease[]).map((r) => ({ ...r, tileIcon: releaseIcon(r) })))
+const noticeRows = computed(() => (paged.value as CenterNotice[]).map((n) => ({ ...n, tileIcon: noticeIcon(n) })))
 
 function switchTab(key: string) {
   tab.value = key
@@ -177,18 +207,18 @@ function previewRelease(r: CenterRelease) {
       <div v-if="total" class="ct-tiles">
         <template v-if="tab === 'products'">
           <button
-            v-for="(p, i) in (paged as CenterProduct[])"
+            v-for="(p, i) in productRows"
             :key="p.id"
             type="button"
             class="ct-tile"
             :title="`${p.name} · ${p.edition}`"
             @click="openProduct(p)"
           >
-            <span class="ct-tile-icon" :style="toneAt(i)" aria-hidden="true">
-              <Icon name="package" :size="16" />
+            <span class="ct-tile-icon" :style="toneStyleOf(pageTones[i])" aria-hidden="true">
+              <Icon :name="p.tileIcon" :size="24" />
             </span>
             <span class="ct-tile-name">
-              {{ p.name }}
+              <span class="ct-tile-label">{{ p.name }}</span>
               <small>{{ p.edition }}</small>
             </span>
           </button>
@@ -196,18 +226,18 @@ function previewRelease(r: CenterRelease) {
 
         <template v-else-if="tab === 'sales'">
           <button
-            v-for="(r, i) in (paged as CenterRelease[])"
+            v-for="(r, i) in releaseRows"
             :key="r.id"
             type="button"
             class="ct-tile"
             :title="`${productName(r.productId)} ${r.version}`"
             @click="previewRelease(r)"
           >
-            <span class="ct-tile-icon" :style="toneAt(i)" aria-hidden="true">
-              <Icon name="tag" :size="16" />
+            <span class="ct-tile-icon" :style="toneStyleOf(pageTones[i])" aria-hidden="true">
+              <Icon :name="r.tileIcon" :size="24" />
             </span>
             <span class="ct-tile-name">
-              {{ productName(r.productId) }}
+              <span class="ct-tile-label">{{ productName(r.productId) }}</span>
               <small>{{ r.version }}</small>
             </span>
           </button>
@@ -215,18 +245,18 @@ function previewRelease(r: CenterRelease) {
 
         <template v-else>
           <button
-            v-for="(n, i) in (paged as CenterNotice[])"
+            v-for="(n, i) in noticeRows"
             :key="n.id"
             type="button"
             class="ct-tile"
             :title="n.title"
             @click="viewNotice = n"
           >
-            <span class="ct-tile-icon" :style="toneAt(i)" aria-hidden="true">
-              <Icon name="bell" :size="16" />
+            <span class="ct-tile-icon" :style="toneStyleOf(pageTones[i])" aria-hidden="true">
+              <Icon :name="n.tileIcon" :size="24" />
             </span>
             <span class="ct-tile-name">
-              {{ n.title }}
+              <span class="ct-tile-label">{{ n.title }}</span>
               <small>{{ n.status }}</small>
             </span>
           </button>

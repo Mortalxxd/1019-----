@@ -6,8 +6,8 @@
  * 页面不再二次推导（原型由 useWorkspaceApps 计算，前端只消费）。
  */
 
-import { toneAt } from './tones'
-import type { ToneStyle } from './tones'
+import { toneAt, toneNameAt } from './tones'
+import type { ToneName, ToneStyle } from './tones'
 
 export type DeliveryStatus = '已发布' | '仅测试' | '部署已停用' | '设计中'
 export type AppSource = '自主搭建' | '应用市场'
@@ -53,6 +53,8 @@ export type WsApp = {
   pageCount: number
   instanceCount: number
   tone: ToneStyle
+  /** 磁贴色名，供中台骨架 `.app-icon is-<tone>` 使用（与 `tone` 同源，不会漂移） */
+  toneName: ToneName
   icon: string
   shelf: 'owned' | 'installed' | null
   developmentMode: 'lowcode' | 'hybrid' | 'code'
@@ -76,6 +78,7 @@ export type WsAgent = {
   owner: string
   updated: string
   tone: ToneStyle
+  toneName: ToneName
   icon: string
 }
 
@@ -171,7 +174,9 @@ function instancesOf(app: { status: DeliveryStatus; version: string }): WsInstan
   return rows
 }
 
-const APP_SEEDS: Array<Omit<WsApp, 'pages' | 'drafts' | 'instances' | 'deployments' | 'roles' | 'admins' | 'tone' | 'icon'>> = [
+const APP_SEEDS: Array<
+  Omit<WsApp, 'pages' | 'drafts' | 'instances' | 'deployments' | 'roles' | 'admins' | 'tone' | 'toneName' | 'icon'>
+> = [
   {
     id: 'app-1',
     code: 'hr-mgmt',
@@ -337,6 +342,7 @@ const APP_SEEDS: Array<Omit<WsApp, 'pages' | 'drafts' | 'instances' | 'deploymen
 export const wsApps: WsApp[] = APP_SEEDS.map((seed, index) => ({
   ...seed,
   tone: toneAt(index),
+  toneName: toneNameAt(index),
   icon: seed.category === '数据大屏' ? 'device-desktop' : APP_ICONS[index % APP_ICONS.length],
   pages: pagesOf(seed.pageCount),
   drafts: [{ id: `draft-${seed.id}`, name: '主设计草稿' }],
@@ -365,6 +371,7 @@ export const wsAgents: WsAgent[] = [
     owner: '林悦',
     updated: '2026-11-03 10:10',
     tone: toneAt(3),
+    toneName: toneNameAt(3),
     icon: 'message-circle',
   },
   {
@@ -379,6 +386,7 @@ export const wsAgents: WsAgent[] = [
     owner: '林悦',
     updated: '2026-11-02 16:22',
     tone: toneAt(5),
+    toneName: toneNameAt(5),
     icon: 'message-circle',
   },
   {
@@ -393,6 +401,7 @@ export const wsAgents: WsAgent[] = [
     owner: '周敏',
     updated: '2026-10-28 09:05',
     tone: toneAt(1),
+    toneName: toneNameAt(1),
     icon: 'message-circle',
   },
 ]

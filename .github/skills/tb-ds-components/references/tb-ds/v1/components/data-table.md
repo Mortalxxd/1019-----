@@ -33,7 +33,7 @@
 
 ## Slots
 
-`#empty`
+`#empty`、`#expand`、`#footer`
 
 ## Expose
 
@@ -41,7 +41,7 @@
 
 ## 内部组合
 
-模板里用到的其它中台组件：`Empty`
+模板里用到的其它中台组件：`Empty`、`Icon`、`DataPager`
 
 ## 反模式
 

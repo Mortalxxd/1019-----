@@ -26,7 +26,7 @@
 
 ## Slots
 
-`默认插槽`
+`默认插槽`、`#footer`
 
 ## Expose
 

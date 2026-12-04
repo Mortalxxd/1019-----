@@ -178,7 +178,7 @@ function submit() {
         <div class="ct-frm-row">
           <span>应用图标</span>
           <div class="ct-ws-iconrow">
-            <span class="ct-ws-icon">
+            <span class="app-icon">
               <Icon name="layout-grid" :size="20" />
             </span>
             <Button variant="secondary" icon="upload" @click="message.info('本交付件不接真实文件上传，创建后可在设计里替换图标')">

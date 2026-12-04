@@ -143,9 +143,23 @@ const typeExports = [...indexSrc.matchAll(/export\s+type\s*\{([^}]+)\}/g)].flatM
 )
 
 /* ---------------- 2. SFC 解析 ---------------- */
+/** 取某个顶层标签的内容：按嵌套深度配对，不能非贪婪截断
+    （`<template v-if>` 这类嵌套很常见，非贪婪会在第一个 `</template>` 就断掉，
+    导致其后的插槽 / 子组件整体漏解析——Alert 的 `#actions` 就是这么丢的） */
 function block(src, tag) {
-  const m = new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`).exec(src)
-  return m ? m[1] : ''
+  const opener = new RegExp(`<${tag}(?=[\\s>])[^>]*>`, 'i')
+  const first = opener.exec(src)
+  if (!first) return ''
+  const start = first.index + first[0].length
+  const scanner = new RegExp(`<${tag}(?=[\\s>])[^>]*>|</${tag}>`, 'gi')
+  scanner.lastIndex = start
+  let depth = 1
+  let m
+  while ((m = scanner.exec(src))) {
+    depth += m[0].startsWith('</') ? -1 : 1
+    if (depth === 0) return src.slice(start, m.index)
+  }
+  return src.slice(start)
 }
 
 /** 去掉 JS/TS 注释（保留行数，方便定位） */

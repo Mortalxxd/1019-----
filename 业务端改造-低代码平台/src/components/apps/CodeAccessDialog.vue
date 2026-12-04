@@ -63,7 +63,7 @@ function exportLogic() {
   <Modal v-model:open="open" title="代码扩展与独立应用接入" size="xl" :footer="false">
     <div v-if="app" class="ct-ws-panel">
       <div class="ct-ws-hero">
-        <span class="ct-ws-icon" :style="app.tone">
+        <span class="app-icon" :class="`is-${app.toneName}`">
           <Icon name="code" :size="20" />
         </span>
         <div>

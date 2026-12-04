@@ -2,12 +2,16 @@
 /**
  * 应用管理（原型 `views/workspace/pages/AppCatalog.vue`）。
  *
+ * 已按中台规范对齐（磁贴走 `.app-icon is-<tone>`、四态齐全、块间距只认父级 gap）；
+ * 改动前先看 `.github/skills/tb-ds-pages`。
+ *
  * 结构照原型：页头 → KPI 4 卡 → 范围页签（可把卡片拖到页签改归属）→ 筛选行 →
- * 卡片 / 列表双视图 → 空态 / 加载 → 分页；下方 8 个弹层。
+ * 卡片 / 列表双视图 → 空态 / 错误态 / 加载 → 分页；下方 8 个弹层。
  * 「智能体」是同一页面的第二个数据源（另一套卡片、列、空态），原型如此，不做合并。
  */
 import { computed, ref } from 'vue'
 import {
+  Alert,
   Button,
   DataTable,
   Dropdown,
@@ -26,7 +30,7 @@ import {
 import type { DataColumn, DropdownItem } from '@jiaotongbang/ds-vue'
 import { wsAgents, wsApps } from '../data/apps'
 import type { WsAgent, WsApp } from '../data/apps'
-import { toneOf } from '../data/tones'
+import { toneNameOf, toneOf } from '../data/tones'
 import CreateAppDialog from '../components/apps/CreateAppDialog.vue'
 import AppManageDrawer from '../components/apps/AppManageDrawer.vue'
 import ReleaseDialog from '../components/apps/ReleaseDialog.vue'
@@ -36,8 +40,15 @@ import ExcelLedgerDialog from '../components/apps/ExcelLedgerDialog.vue'
 import DraftNameDialog from '../components/apps/DraftNameDialog.vue'
 import RuntimePreviewDialog from '../components/apps/RuntimePreviewDialog.vue'
 import FlowHistoryDialog from '../components/apps/FlowHistoryDialog.vue'
+import DesignWorkspace from '../design/DesignWorkspace.vue'
+import { route } from '../store'
 
 type Scope = 'all' | 'agents' | 'owned' | 'installed'
+
+/** 同一个宫格两种口径：`#/workspace/catalog` 是应用管理，`#/workspace/design` 是应用设计 */
+const isDesign = computed(() => route.ws === 'design')
+/** 应用设计工作区（全屏）：点卡片「设计」进入 */
+const workspaceOpen = ref(false)
 
 const apps = ref<WsApp[]>(wsApps)
 const agents = ref<WsAgent[]>(wsAgents)
@@ -51,6 +62,7 @@ const page = ref(1)
 const pageSize = ref(12)
 const PAGE_SIZES = [8, 12, 24, 48]
 const loading = ref(false)
+const error = ref('')
 
 const scopeTabs = computed(() => [
   { key: 'all', label: '全部应用', badge: apps.value.length },
@@ -133,17 +145,19 @@ function switchScope(key: string) {
   sourceFilter.value = ''
 }
 
-/** 查询/切范围时走一次加载态（原型是接口请求，这里用 240ms 模拟） */
-function runSearch() {
+/** 查询 / 重试都走这里：接真实接口后把 mock 换成请求，失败由 catch 落到错误态 */
+async function loadCatalog() {
   loading.value = true
+  error.value = ''
   page.value = 1
-  window.setTimeout(() => {
+  try {
+    // 原型是接口请求，这里用 240ms 模拟
+    await new Promise((resolve) => window.setTimeout(resolve, 240))
+  } catch (e) {
+    error.value = e instanceof Error ? e.message : '应用列表加载失败，请稍后重试'
+  } finally {
     loading.value = false
-  }, 240)
-}
-
-function onSearch() {
-  runSearch()
+  }
 }
 
 function resetFilters() {
@@ -299,7 +313,8 @@ function openDesign(app: WsApp) {
     openCode(app)
     return
   }
-  message.info(`「${app.name}」的应用设计属下一个一级目录（应用设计），本交付件未包含`)
+  currentApp.value = app
+  workspaceOpen.value = true
 }
 
 function openFlowHistory(app: WsApp, deployment: { version: string; enterprise: string }) {
@@ -324,6 +339,7 @@ function onCreated(payload: { name: string; description: string; icon: string })
     pageCount: 0,
     instanceCount: 0,
     tone: toneOf(code),
+    toneName: toneNameOf(code),
     icon: payload.icon || 'layout-grid',
     shelf: 'owned',
     developmentMode: 'lowcode',
@@ -372,10 +388,19 @@ function onAgentMore(cmd: string, agent: WsAgent) {
   <div class="page">
     <div class="ct-pagetop">
       <div>
-        <h1 class="page-title">应用管理</h1>
-        <p class="page-desc">统一管理应用、版本与企业实例，进入设计后继续配置页面、模型与发布。</p>
+        <h1 class="page-title">{{ isDesign ? '应用设计' : '应用管理' }}</h1>
+        <p class="page-desc">
+          {{
+            isDesign
+              ? '选择一个应用，进入专属设计空间。'
+              : '统一管理应用、版本与企业实例，进入设计后继续配置页面、模型与发布。'
+          }}
+        </p>
       </div>
       <div class="ct-pagetop-actions">
+        <Button v-if="isDesign && scope !== 'agents'" variant="secondary" icon="upload" @click="excelOpen = true">
+          从 Excel 创建
+        </Button>
         <Button v-if="scope === 'agents'" variant="primary" icon="plus" @click="openCreate('agent')">
           创建智能体
         </Button>
@@ -383,7 +408,7 @@ function onAgentMore(cmd: string, agent: WsAgent) {
       </div>
     </div>
 
-    <div class="ct-ws-kpis">
+    <div v-if="!isDesign" class="ct-ws-kpis">
       <StatCard label="全部应用" :value="kpiAll" unit="个" icon="layout-grid" tone="primary" />
       <StatCard label="已发布" :value="kpiLive" unit="个" icon="rocket" tone="success" />
       <StatCard label="企业实例" :value="kpiNode" unit="个" icon="building" tone="warning" />
@@ -424,7 +449,7 @@ function onAgentMore(cmd: string, agent: WsAgent) {
               prefix-icon="search"
               clearable
               class="ct-ws-search"
-              @keyup.enter="onSearch"
+              @keyup.enter="loadCatalog"
             />
             <Select
               v-if="scope !== 'agents'"
@@ -439,7 +464,7 @@ function onAgentMore(cmd: string, agent: WsAgent) {
               :aria-label="scope === 'agents' ? '智能体状态' : '应用状态'"
               class="ct-ws-select"
             />
-            <Button variant="primary" @click="onSearch">查询</Button>
+            <Button variant="primary" @click="loadCatalog">查询</Button>
             <Button @click="resetFilters">重置</Button>
           </div>
 
@@ -455,12 +480,24 @@ function onAgentMore(cmd: string, agent: WsAgent) {
           </div>
         </div>
 
+        <Alert
+          v-if="error"
+          tone="danger"
+          :title="error"
+          description="请检查网络连接；重试仍失败时可联系应用管理员确认服务状态。"
+        >
+          <template #actions>
+            <Button @click="loadCatalog">重新加载</Button>
+          </template>
+        </Alert>
+
+        <template v-else>
         <!-- 智能体范围 -->
         <template v-if="scope === 'agents'">
           <div v-if="viewMode === 'cards' && pagedAgents.length" class="ct-ws-grid">
             <article v-for="agent in pagedAgents" :key="agent.id" class="ct-ws-card">
               <div class="ct-ws-card-top">
-                <span class="ct-ws-icon" :style="agent.tone">
+                <span class="app-icon" :class="`is-${agent.toneName}`">
                   <Icon :name="agent.icon" :size="20" />
                 </span>
                 <Dropdown
@@ -552,7 +589,7 @@ function onAgentMore(cmd: string, agent: WsAgent) {
               @dragend="onDragEnd"
             >
               <div class="ct-ws-card-top">
-                <span class="ct-ws-icon" :style="app.tone">
+                <span class="app-icon" :class="`is-${app.toneName}`">
                   <Icon :name="app.icon" :size="20" />
                 </span>
                 <Dropdown
@@ -628,8 +665,10 @@ function onAgentMore(cmd: string, agent: WsAgent) {
           </Empty>
           <Skeleton v-if="loading" :lines="4" />
         </template>
+        </template>
+        <!-- /v-else：错误态占位时列表整块不渲染 -->
 
-        <footer v-if="total > 0" class="ct-pagefoot ct-ws-foot">
+        <footer v-if="total > 0 && !error" class="ct-pagefoot ct-ws-foot">
           <span>共 {{ total }} 个 <span class="ct-pagefoot-range">{{ rangeText }}</span></span>
           <Pagination
             v-model:page="page"
@@ -674,6 +713,8 @@ function onAgentMore(cmd: string, agent: WsAgent) {
     <CodeAccessDialog v-model:open="codeOpen" :app="currentApp" @release="(app: WsApp) => { codeOpen = false; openRelease(app) }" />
     <RuntimePreviewDialog v-model:open="runtimeOpen" :app="currentApp" :mode="runtimeMode" :action="runtimeAction" />
     <FlowHistoryDialog v-model:open="flowOpen" :app="currentApp" :deployment="flowDeployment" />
+
+    <DesignWorkspace v-model:open="workspaceOpen" :app="currentApp" />
 
     <Modal v-model:open="noticeOpen" :title="noticeTitle" size="sm" :footer="false">
       <p class="ct-ws-notice">{{ noticeMessage }}</p>

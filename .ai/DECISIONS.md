@@ -2094,3 +2094,21 @@
 - 实测（dev 5173）：已选中项悬停 `rgb(236,243,255)`、移开鼠标同样 `rgb(236,243,255)`（前后一致）；未选中项悬停仍为 `rgb(239,240,243)`。组件键盘高亮会加 `.is-hover`，规则已同时覆盖 `:hover` 与 `.is-hover`。
 - skill：`tb-ds-components` §5 反模式行改为「选中项悬停保持 `--color-primary-bg-subtle` 不变」；`acceptance.md` 对应验收项改为「已选项悬停底色必须仍是选中底，既不翻灰也不加深」；`verify-skill` **第 19 条新增否定断言**（`.sel-option.is-selected:hover` 块出现 `--color-primary-bg-hover` 即报错），已做负向验证（改回旧值立刻报错）。
 - 规范站同步：选择器页变量表删掉 `color-primary-bg-hover` 行（该组件不再使用），`color-primary-bg-subtle` 注为「选项选中背景（悬停也不再变深）」，注意事项同步。
+
+---
+
+## D-185 应用设计工作区：7 模块 + 大屏设计器在 Vue 交付件落地
+
+- 背景：用户指出「应用设计」一级目录下的功能其实没做——`App.vue` 用 `<AppCatalogPage v-if="!isCenter" />` 渲染整段 workspace，`ws === 'design'` 与 `'catalog'` 落到同一张宫格，点卡片「设计」只弹一句「本交付件未包含」。
+- 决策：**不做占位**。把 `低代码平台界面`（React）里已经做完整的 7 个设计模块 + 数据大屏工作区移植到 Vue 交付件（`ct-` 前缀 + `@jiaotongbang/ds-vue`）。
+- 分层：
+  1. **数据层零改动复用**（约 4,800 行）：`src/design/data/` 直接承接 11 个 TS + `screen/` + `geo/chengdu.json`，只替换两处框架耦合（`studioState` 的 `useSyncExternalStore` → Vue `reactive`；`screenStyle` 的 `CSSProperties` 改从 `vue` 导入）。**不重写数据**，避免与 React 版语义漂移。
+  2. **外壳 `DesignWorkspace.vue`**：全屏层 + 应用身份 + 草稿状态 + 7 模块页签。把 `WsApp` 适配成模块认的 `ProtoApp`（`title/desc/tags/...`），使模块可以照 React 契约移植。
+  3. **模块组件自持状态**：页面/模型/流程/接口各自的种子在模块内，通过 `emit('dirty')` 回传未保存状态。没有引入全局 store —— 一个巨型 store 会让 8 个模块互相耦合，且 Vue 侧没有 `useSyncExternalStore` 那套需要收敛的场景。
+- 契约（写进各模块 prompt，防止各写一套）：`:app="designApp"` + `@dirty`；大屏由 `PagesModule` 内 `ScreenStudio` 承接，props `{ app, doc }`、emits `dirty/back/save/release`。
+- 交互形态：**全屏弹窗**（照 React 版原型），不是独立页面。关闭即回宫格，宫格属于 `#/workspace/design`。
+- 「应用设计」宫格与「应用管理」宫格的差异按原型：标题与描述不同、**无 KPI 卡**、页头多一个「从 Excel 创建」。
+- 已知取舍：
+  - 并行移植由多个 agent 完成，**必须逐个文件核对 git status**：本轮抓到一处越界改动（改了 `ProductListPage` / `WorkAppsPage` 并新增 `tileIcons.ts`，还引入 5 条 `<Icon :name="fn()">` 硬校验错误），已整体回退。
+  - 大屏 `screen` 文档目前在 `PagesModule` 内（应用级语义一致），若要接外壳「保存草稿」需提升作用域。
+- 影响面：新增 `src/design/`（59 文件 / 24,118 行）；改 `App.vue`（不改）、`AppCatalogPage.vue`（`isDesign` / `openDesign` / `DesignWorkspace` 挂载）；`tones.ts` 增 `toneNameAt/toneNameOf`。

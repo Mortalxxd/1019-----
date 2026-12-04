@@ -178,7 +178,7 @@ function saveWith(label: string) {
       <div class="ct-ws-panels">
         <div class="ct-ws-panel" :class="{ 'is-active': tab === 'overview' }">
           <div class="ct-ws-hero">
-            <span class="ct-ws-icon is-lg" :style="app.tone">
+            <span class="app-icon is-lg" :class="`is-${app.toneName}`">
               <Icon :name="app.icon" :size="23" />
             </span>
             <div>

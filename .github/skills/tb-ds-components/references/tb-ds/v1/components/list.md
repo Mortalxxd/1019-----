@@ -27,7 +27,7 @@
 
 ## Slots
 
-`#empty`、`#item`
+`#empty`、`#item`、`#footer`
 
 ## Expose
 

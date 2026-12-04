@@ -42,7 +42,11 @@ const meta = computed(() => ROUTE_META[route.key])
 
 /* 一级目录：本交付件已实现「统一管理中心」与「应用管理」两段，其余属宿主框架 */
 const isCenter = computed(() => route.section === 'center')
-const activeHostKey = computed(() => (isCenter.value ? 'center' : 'workspace'))
+/* 一级目录高亮：应用管理 / 应用设计是同一段（workspace）下的两条路由，高亮要分开 */
+const activeHostKey = computed(() => {
+  if (isCenter.value) return 'center'
+  return route.ws === 'design' ? 'workspace-design' : 'workspace'
+})
 const wsMeta = computed(() => WS_ROUTE_META[route.ws])
 
 const wsNavItems = computed<MenuItem[]>(() => [
@@ -109,8 +113,13 @@ function onHostTab(key: string) {
     goWorkspace('catalog')
     return
   }
+  /* 「应用设计」是 workspace 段的另一条路由（`#/workspace/design`），不是独立一级目录 */
+  if (key === 'workspace-design') {
+    goWorkspace('design')
+    return
+  }
   const label = HOST_TABS.find((t) => t.key === key)?.label ?? key
-  message.info(`「${label}」属于低代码平台框架，本交付件只还原了统一管理中心与应用管理`)
+  message.info(`「${label}」属于低代码平台框架，本交付件只还原了统一管理中心、应用管理与应用设计`)
 }
 
 function hostStub(label: string) {

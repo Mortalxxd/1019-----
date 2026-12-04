@@ -1,4 +1,4 @@
-﻿# WORKLOG.md — 工作日志
+# WORKLOG.md — 工作日志
 
 > 追加式记录：日期 + 用户原话 + 做了什么 + 验证 + 踩的坑 + 遗留。
 
@@ -4290,3 +4290,59 @@ pm run skills:fix）
 
 ### 教训
 「加反馈」不等于「越多越好」。悬停色的语义是「你即将选中它」，已选项没有这个语意，给它的悬停反馈只会制造歧义。
+
+## 业务端改造件：我的应用 / 产品管理 磁贴改版（2026-12-04）
+
+- **先犯的错**：把改动做进了 `lowcodeplatforms/`（GitLab 克隆的业务端）。已 `git checkout --` 全部还原，`git status` 只剩一个与代码无关的本地工作区文件；约束写进 `RULES.md` 19.1「`lowcodeplatforms/` 只读」。
+- 正确目标：`业务端改造-低代码平台/`，单文件产物 `低代码平台-改造版.html`。
+- 改动：
+  - `src/styles/ct.css`：`.ct-tile-icon` 28→**44**（圆角 `--radius-xl`）、`.ct-tile-name` 14→**16px**（`--font-size-title-1`）+ 两行截断（`-webkit-line-clamp:2`）、`.ct-tiles` 最小列宽 148→**200**、磁贴内边距/间距收紧到 `space-3`。
+  - 新增 `src/data/tileIcons.ts`：名称关键词 → 中台图标名的语义映射（车辆→truck、维护/工单→tools、隐患/安全→shield-check、组织/人事/学员→users、培训→school、报表/总览→chart-bar、线路调度→route、门户→layout-grid、首页→home、维修→tools…），无语义命中时按种子哈希取中性字形，**不再整列同一个图标**。
+  - `src/data/tones.ts`：新增 `toneSequence()` —— 种子哈希 ×3 + 位置步长 7（与 10 互质）+ 最近 4 个去重；新增 `toneStyleOf()`。原实现在两个分区各自从 0 循环 10 色，出现「蓝蓝蓝红红橙橙」。
+  - 两个页面改用语义图标（图标 24）与首页/产品/版本/须知四种语境；产品图标只看产品名，避免说明里的「运输企业」把语义带偏。
+- 验证：`vue-tsc --noEmit` 0 error；dev 5181 实测 16 个磁贴 → 10 种图标 / 10 种底色、相邻不重复、无文字裁切、44×44 与 16px 生效。
+- 待办：用户验收通过后跑 `npm run build:retrofit-lc` 重出单文件。
+
+---
+
+## 2026-12-04 · 应用设计工作区（7 模块 + 大屏设计器）
+
+### 触发（用户原话）
+「现在根据最新的skill，开始改造应用设计页面」→ 我先改成了入口宫格 → 用户反馈「我不是让你做应用设计下的功能吗？为什么还是未开发」→ 确认范围：**7 模块全做 + 大屏工作区一起做 + 全屏弹窗进入**。
+
+### 修复的根因
+`App.vue` 里是 `<AppCatalogPage v-if="!isCenter" />` —— workspace 段不论 `ws` 是 `catalog` 还是 `design` 都渲染同一张宫格，点卡片「设计」只弹一句 `message.info('…本交付件未包含')`。所以「应用设计」一级目录下**没有任何功能**。
+
+### 做了什么
+1. **数据层复用**（约 4,800 行，与框架无关）：把 `src/低代码平台界面/` 的 11 个 TS 数据文件 + `screen/` 4 个 TS + `geo/chengdu.json` 拷到 `src/design/data/`。只改两处 React 依赖：
+   - `studioState.ts`：`useSyncExternalStore` → Vue `reactive` store（`useAppState` 直接返回 reactive 对象，模板不用 `.value`）
+   - `screenStyle.ts`：`CSSProperties` 从 `vue` 导入
+2. **骨架** `DesignWorkspace.vue`：全屏层 + 应用身份（磁贴/名称/草稿状态/草稿菜单）+ 预览·保存·复制定位链接·关闭 + 7 模块页签 + 模块容器。`WsApp` → `ProtoApp` 适配（模块契约统一）。
+3. **7 模块 + 大屏**（44 个 SFC，约 21,000 行），由 5 个并行 agent 按同一份规范移植：
+   - 页面管理：页面树 / 概览 / 编辑器（组件视图 + 源码视图）/ 字段检查器 / 页面设置 / 4 个弹窗
+   - 数据模型：资源树 + 列表·卡片·结构三视图 + 模型设计弹窗（4 页签）+ 数据管理与变更日志
+   - 流程管理：流程列表 + 链式画布（分支/递归插入）+ 节点属性面板（设置/字段权限/高级）
+   - API 管理：能力类型/分组双栏 + 7 条 API + 能力配置弹窗（5 页签）+ Mock / 定时 / 合同 / 调试
+   - 门户管理：基本设置 + 菜单编排（拖拽归目录）+ 按身份预览
+   - 应用设置：7 分区 + 组织人员 / 权限 8 范围
+   - 应用发布：三环境卡 + 4 分区页签 + 版本登记 + 证据校验 + 发布申请
+   - 大屏设计器：39 类组件库 + 1920×1080 画布（拖拽/8 向拉伸/吸附/缩放）+ 组件树 + 属性面板 + 6 套主题 + GeoJSON 区域地图 + 7 类图表
+4. **入口装配**：`#/workspace/design` 宫格标题「应用设计」、无 KPI、加「从 Excel 创建」；`openDesign()` 打开工作区；`DesignWorkspace` 用 `v-model:open`。
+
+### 踩的坑
+1. **`v-if` 漏了 `open`**：骨架根节点写成 `v-if="app && designApp"`，`props.open` 完全没参与渲染 → 点关闭没反应，全屏层一直盖着，后续所有点击被拦截。实测时表现成「元素被 dialog 遮挡无法点击」，改 `v-if="open && app && designApp"` 后正常。
+2. **agent 越界改文件**：有 agent 顺手改了 `ProductListPage.vue` / `WorkAppsPage.vue` 并新增 `tileIcons.ts`，引入 5 条硬校验错误（`<Icon :name="fn()">` 不允许）。**已回退**这两个文件、删除 `tileIcons.ts`、把 `tones.ts` 恢复成只保留 `toneNameAt/toneNameOf`。教训：并行 agent 的「顺手优化」必须逐文件核对 git status。
+3. **间距体检抓到 1 处**：`ApiModule` 的 `.ct-api-kind` 是 flex column 但没 gap，标题与页签贴死 0px。加 `gap: var(--space-2)` 并把标题的下 padding 收回（否则变成 16px）。
+4. `screenData.ts` 有个未使用 import（`CHENGDU_DISTRICTS`）触发 `noUnusedLocals`；`screenGeo.ts` 需要 `geo/chengdu.json`，要一起拷。
+5. **`vite build` 崩在 transform 之后（`0xC0000409`）**：`✓ 2618 modules transformed.` 之后就崩，没有 `rendering chunks...`。二分排除了新代码（摘掉工作区照样崩），真因是 **dev server 与构建同时占着 `node_modules/.vite` 缓存**。停掉 5181 的 dev server + 删 `node_modules/.vite` 后一次构建通过（57s）。以后收尾构建前先停 dev server。
+### 验证（真跑）
+- `vue-tsc --noEmit`：0 error（59 个文件 / 24,118 行）
+- `verify-skill-examples`：pages 9 页 ✓、modules 31 个 ✓、screen 11 个 ✓、components/apps 9 个 ✓，均 0 错误
+- `skills:verify`：19 条断言全过
+- 实测：宫格标题/无 KPI/Excel 入口 ✓；点「设计」进工作区 ✓；7 模块逐个点击都有真实内容（页面管理 538 字、API 管理 7 条表格、发布 4 页签…）✓；大屏应用 → 页面管理「编辑大屏」→ 39 类组件 + 22 个区县地图 + 7 类图表 ✓；返回 → 关闭 → 回到宫格 ✓
+- 间距体检：7 模块逐个跑 acceptance §11 脚本，全 `[]`
+- 暗色：shell/面板 `#1d1e23`、边框 `rgba(255,255,255,.08)`、正文 `#f0f1f5` ✓
+
+### 遗留
+- React 版 `DesignPage.tsx` 里的大屏 `screen` 文档是应用级状态（切页面不清空），Vue 版由 `PagesModule` 自持，行为一致但作用域在模块内 —— 若后续要把「保存草稿」接到外壳的 dirty 上，需要把 screen doc 提到 `DesignWorkspace`。
+- 应用发布模块 `emit('dirty')` 目前外壳未监听（发布是独立动作，不改变草稿）。

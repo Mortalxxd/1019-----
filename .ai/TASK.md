@@ -1112,3 +1112,17 @@ ode_modules 被 pnpm 剪包（typescript / vue-tsc / vite 等进了 .ignored）�
 - 实测：已选项悬停 `rgb(236,243,255)` = 移开鼠标时同值；未选项悬停仍 `rgb(239,240,243)`。
 - skill：components §5 反模式行改写 + acceptance 验收项改写 + verify-skill 第 19 条新增否定断言（负向验证已报错）。
 - ✅ 验收通过（2026-12-04 14:12）。
+### 状态（2026-12-04）· 业务端改造件：磁贴图标/配色/尺寸 待验收
+
+- 目标：`业务端改造-低代码平台/`（**不是** `lowcodeplatforms/`，后者只读）。
+- 已完成：图标 44×44、文字 16px、语义图标（新增 `src/data/tileIcons.ts`）、配色去重（`tones.ts` 增 `toneSequence`）、磁贴最小宽 148→200 + 标题两行截断。
+- 验证：`vue-tsc` 0 error；dev `http://127.0.0.1:5181/#/center/work`、`/#/center/products` 实测通过。
+- 待办：用户验收 → `npm run build:retrofit-lc` 重出 `低代码平台-改造版.html`。
+
+### 状态（2026-12-04 16:40）· 第二十二轮：应用设计工作区（D-185）
+
+- 用户澄清：要的是「应用设计」一级目录下的功能，不是入口宫格。
+- 落地：数据层复用 4,800 行 + 骨架 `DesignWorkspace.vue` + 7 模块 + 大屏设计器（59 文件 / 24,118 行）。
+- 坑：骨架根 `v-if` 漏了 `open` 导致关不掉；agent 越界改 2 个页面已回退；`ApiModule` 一处 0 间距已修。
+- 验证：vue-tsc 0 error；pages/modules/screen/components 四组严格校验 0 错误；7 模块间距体检全 `[]`；暗色正常。
+- 待验收。
