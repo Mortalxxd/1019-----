@@ -68,6 +68,38 @@
 - 不在数据底座里另建一套弹窗 / 卡片样式（复用低代码平台的 `ui.tsx` 共享件）。
 - 不做服务端与真实后端联调：低代码平台与数据底座数据都存 `localStorage`，市场、流程、连接测试均为本地模拟。
 
+## 本机环境与仓库操作（Agent 记忆，非规范）
+
+> 这一节是**本仓库 / 本机**的常驻事实，供 AI 与协作者避免重复踩坑。换项目不成立的经验不要放进 Skill，都放这里。
+
+### 两个 git 仓库
+
+| 仓库 | 远端 | 说明 |
+| --- | --- | --- |
+| 本仓库根 | GitHub `Mortalxxd/1019-----` | 设计规范全部内容；首次提交 `f1e4bf1`（2026-12-04，983 文件 / 33.2 MB） |
+| `lowcodeplatforms/` | GitLab `gitlab.staq360.com/ai/lowcodeplatforms.git` | 业务端真实代码（form-engine 前后端），**已 gitignore**，与中台仓库无关联；仅供本地比对 skill 效果 |
+
+### 代理：两个域名规则相反
+
+| 目标 | 现象 | 做法 |
+| --- | --- | --- |
+| `github.com` | 直连 `Connection was reset` | **走**默认代理 `http.proxy=127.0.0.1:10808` |
+| `gitlab.staq360.com` | 走代理报 `SSL_ERROR_SYSCALL` | **绕过**：`git -c http.proxy= -c https.proxy= …` |
+
+想让 gitlab 永久绕过：`git config --global http.https://gitlab.staq360.com/.proxy ""`（改本机全局配置，需用户同意）。
+
+### 提交口径
+
+- **入库**：源码、`.ai/`、`.github/skills/`、脚本，以及**全部单文件 HTML 交付物**（根目录 `交通帮中台设计规范.html`、`低代码平台界面/index.html`、`数据底座平台界面/index.html`、`vue-组件库/index.html`、`中台图标选择器.html`、`业务端改造-低代码平台/低代码平台-改造版.html`）。
+- **不入库**：`dist/`（每次构建的 chunk，曾累计 1.9 GB）、`.deploy_spec/`（单文件副本，避免双份 10 MB）、`node_modules`、`.studio-dist` / `.data-platform-dist` / `.legacy-dist`、`.page-inventory/`、`lowcodeplatforms/`。
+- **`.gitignore` 对已暂存文件无效**：产物若曾被 `git add`，必须 `git rm -r --cached -f <path>`（只移索引，不删文件），否则照样会被提交。
+- 历史脏对象可用 `git reflog expire --expire=now --all && git gc --prune=now` 清掉（本仓库曾因此从 691 MB 降到 360 MB）。
+
+### Windows 上的两个编码坑
+
+- `git ls-files` 默认把中文路径转成 `\346\226\271` 八进制，PowerShell `Test-Path` 会报「路径非法」→ 仓库级 `git config core.quotepath false`。
+- 中文路径传给 `py -` / `node` 的 stdin 会被 PowerShell 按 GBK 解码成 `??` → 先把文件 `Copy-Item` 到 ASCII 临时路径，或用 `[IO.File]::WriteAllText(path, text, UTF8Encoding($false))`（**无 BOM**）写脚本文件。
+
 ## 状态
 
 - 阶段：规范补齐 + 低代码平台逐模块还原（按原型对齐）+ 数据底座分 3 批还原
