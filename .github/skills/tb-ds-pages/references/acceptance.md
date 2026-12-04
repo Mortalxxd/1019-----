@@ -333,6 +333,44 @@ grep -noE 'icon="[a-z0-9-]+"' <生成的页面>      # 逐个对照 icons.md
 
 ---
 
+## 14. 大弹窗里再打开弹窗：层级必须压得住
+
+**要的效果**：全屏工作区里点任何按钮打开的 `Modal`/`Drawer` 都在工作区**之上**，可点、可关；工作区自己压在中台浮层**之下**。
+
+### 14.1 量层级
+
+```js
+// 工作区打开 + 里面再开一个弹窗时跑
+(() => {
+  const designer = document.querySelector('.ct-designer-layer, .st-modal-layer, [class*="designer-layer"]');
+  const overlay = document.querySelector('.ds-overlay-layer');
+  const mdl = document.querySelector('.mdl');
+  const z = (e) => (e ? getComputedStyle(e).zIndex : 'n/a');
+  const rect = mdl?.getBoundingClientRect();
+  const hit = rect ? document.elementFromPoint(rect.left + rect.width / 2, rect.top + 20) : null;
+  return {
+    designerZ: z(designer),
+    modalOverlayZ: z(overlay),
+    topElement: hit ? `${hit.tagName}.${String(hit.className).slice(0, 30)}` : null,
+  };
+})()
+```
+
+判定：`designerZ` 必须是 `var(--z-mask)` 解析值 **1000**，`modalOverlayZ` = **1010**，`topElement` 必须落在弹窗内部（`.mdl` / `.mdl-body` / 输入框等）。
+
+`designerZ` 是 1300、1400 这类手写大数字 → 里面所有弹窗都被盖住（界面上表现为「点了按钮什么都没出现，其实它开着、在下面」）。
+
+### 14.2 层级 token 表（不要再自己发明数字）
+
+| token | 值 | 用途 |
+| --- | --- | --- |
+| `--z-dropdown` | 100 | 菜单 / 下拉 |
+| `--z-mask` | 1000 | 页面级遮罩、**全屏工作区外壳** |
+| `--z-modal` | 1010 | `Modal` / `Drawer` 浮层 |
+| `--z-message` | 1200 | 全局提示、气泡提示 |
+
+---
+
 ## 不通过时怎么反馈（给我 / 给 AI）
 
 把这条贴回去即可：

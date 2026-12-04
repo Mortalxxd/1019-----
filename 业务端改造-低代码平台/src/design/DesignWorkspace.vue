@@ -204,11 +204,14 @@ function confirmRename() {
 <style scoped>
 /* 满屏弹窗也要留边：以原平台**最终生效**的规则为准——
    宽 `100vw - 120px`、高 `100vh - 90px`（左右各 60、上下各 45），圆角 xl、二级阴影 + 遮罩。
-   注意原平台 `st-modal` 有两条同名规则，32/24 那条被这条覆盖，抄的时候别抄到作废的那条。 */
+   注意原平台 `st-modal` 有两条同名规则，32/24 那条被这条覆盖，抄的时候别抄到作废的那条。
+
+   层级必须用 token：中台 Modal / Drawer 的浮层是 `--z-modal`(1010)，这里若手写更大的数字
+   （曾写成 1400），工作区里点开的任何弹窗都会被大弹窗盖住。用 `--z-mask`(1000) 正好压在中台浮层之下。 */
 .ct-designer-layer {
   position: fixed;
   inset: 0;
-  z-index: 1400;
+  z-index: var(--z-mask);
   display: grid;
   place-items: center;
 }

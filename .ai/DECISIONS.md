@@ -2136,3 +2136,12 @@
 - 我第一次只读到第 1 条就抄了，于是做出「左右 16 / 上下 12」——比参考紧得多。**教训：抄口径前先看产物里实际生效的是哪条**（同名规则可以有多份，后写的覆盖前面的）。
 - 正确口径：左右各 60、上下各 45。实测对齐：1024×768 视口下参考 904×678、我的 904×678（完全一致）；1440×900 下 1320×810。
 - 同步范围：`DesignWorkspace.vue`、`tb-ds-pages` §6、`tb-ds-components` §5、`acceptance.md` §13.1（判定改为 gapX=60 / gapY=45）、`verify-skill` 第 20 条、`verify-skill-examples` 6b2c。
+---
+
+## D-188 自造弹层的层级只能用 token，不许手写数字
+
+- **问题**：`.ct-designer-layer` 写 `z-index: 1400`，而中台 `Modal`/`Drawer` 浮层是 `var(--z-modal)` = 1010 → 工作区里点开的弹窗全被盖住（看起来「点了没反应」）。
+- **决策**：自造的全屏工作区/页面级遮罩一律用 `var(--z-mask)`（1000），落在 `--z-modal`（1010）之下；`--z-message`（1200）留给全局提示。四档 token 之外不许新增数字。
+- **判据**：`position: fixed` 的块里出现 `z-index` 数字 ≥ 100 就是错的（局部层叠的 30/2 这类不在此列，它们不跨组件）。
+- **强制**：`verify-skill-examples` 6b2f 直接 fail；`acceptance.md` §14 给量测脚本与 token 表；`tb-ds-components` §5 反模式一行。
+- **影响**：仅 `DesignWorkspace.vue` 一处；其余 design 模块的 `z-index: 30 / 2` 是画布内部的局部层叠，保持不动。

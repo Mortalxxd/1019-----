@@ -1146,3 +1146,9 @@ ode_modules 被 pnpm 剪包（typescript / vue-tsc / vite 等进了 .ignored）�
 - 已改 `.ct-designer` 并同步 skill / acceptance / 两个校验器。
 - 实测：1024×768 下与参考实现同为 904×678。
 - 待验收。
+### 状态（2026-12-04 17:55）· 第二十五轮：大弹窗层级错误
+
+- 根因：`.ct-designer-layer` 写 `z-index: 1400`，盖住中台 `--z-modal`(1010) 的 Modal/Drawer。
+- 改：用 `var(--z-mask)`(1000)；实测 1000/1010，`elementFromPoint` 命中弹窗标题。
+- 固化：components §5 一行、acceptance §14（脚本 + token 表）、verify-skill-examples 6b2f、verify-skill 第 20 条扩展（负向验证）。
+- 待验收。

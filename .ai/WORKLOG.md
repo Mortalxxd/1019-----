@@ -4420,3 +4420,31 @@ pm run skills:fix）
 
 ### 教训
 **抄口径前先确认产物里实际生效的是哪条规则。** 同名 CSS 规则可以有多份，后写的覆盖前面的；只读源码里第一处匹配就抄，会抄到作废的那份。
+---
+
+## 2026-12-04 · 大弹窗里再开弹窗被压住（Z 轴）
+
+### 触发（用户原话）
+「目前应用设计中的功能点击后弹窗在大弹窗之后，Z轴层级出错，请排查问题并补充skill优化」
+
+### 根因
+`.ct-designer-layer` 手写了 `z-index: 1400`；中台 `Modal` / `Drawer` 的 `.ds-overlay-layer` 用 `var(--z-modal)` = **1010**。1400 > 1010，所以工作区里点任何按钮打开的弹窗都被压在下面——界面上表现为「点了没反应」，其实弹窗开着。
+
+### 修法
+`.ct-designer-layer` 改用 `var(--z-mask)` = **1000**（正好压在中台浮层之下）。实测：
+- 工作区 1000 / Modal overlay 1010
+- `elementFromPoint` 命中 `H2.mdl-title`（弹窗在最上层、可点）
+- 页面管理「新建页面」、数据模型「新建数据资源」两处都验过
+
+### 层级 token 表（写进 acceptance §14.2）
+`--z-dropdown` 100 / `--z-mask` 1000 / `--z-modal` 1010 / `--z-message` 1200。
+
+### 固化
+- `tb-ds-components` §5 反模式新增一行：自造弹层手写 `z-index: 1300/1400` → 必须用 token，否则盖住 Modal/Drawer
+- `acceptance.md` 新增 **§14「大弹窗里再开弹窗：层级必须压得住」**（含量层级脚本 + token 表）
+- `verify-skill-examples` 新增 6b2f：`position: fixed` 块内 `z-index` 数字 ≥ 100 直接报错（局部层叠 30/2 不在此列）
+- `verify-skill` 第 20 条新增：`--z-modal` 与 `acceptance.md` §14.1 必须存在
+- 负向验证：把 `var(--z-mask)` 改回 `1400` → 立刻报「必须用 token，否则会盖住中台 Modal / Drawer」
+
+### 教训
+**跨组件叠放的层级不能手写数字。** 中台已经用 token 定义了四档（100/1000/1010/1200），自造层只能插到既有的档位里；写一个「看起来够大」的 1400，就把整条 token 链断在了自己这一层。

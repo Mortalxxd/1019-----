@@ -425,6 +425,15 @@ for (const { file, label, abs } of targets) {
       fail(label, `页签 label「${m[1]}」是符号：图标页签写 { key, icon: '…', ariaLabel: '…' }，不要拿字符当图标`)
     }
   }
+  /* 6b2f 自造 fixed 浮层必须用层级 token：手写 1300/1400 会盖住中台 Modal(1010)，
+     表现为「工作区里点按钮什么都没出现，其实弹窗开着、被压在下面」。
+     局部层叠（30 / 2 这类非 fixed 的小数字）不在此列。 */
+  for (const blk of styleText.match(/\{[^}]*position:\s*fixed[^}]*\}/g) ?? []) {
+    const z = /z-index:\s*(\d+)\s*;/.exec(blk)?.[1]
+    if (z && Number(z) >= 100) {
+      fail(label, `fixed 浮层写了 z-index: ${z}：必须用 var(--z-mask) / var(--z-modal) 这类 token，否则会盖住中台 Modal / Drawer`)
+    }
+  }
   /* 6b2e 一个按钮只能有一个图标：既给 icon 属性、文字里又手打箭头 = 并排两个箭头 */
   for (const m of tpl.matchAll(/<Button\b[^>]*\sicon="[^"]*"[^>]*>([^<]*)<\/Button>/g)) {
     if (/[‹›←→▾▸]/.test(m[1])) {

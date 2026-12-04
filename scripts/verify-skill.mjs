@@ -371,6 +371,9 @@ if (!/13\.2 页签条只能有一条线/.test(acceptDoc)) {
 if (!/:deep\(\.tabs\)/.test(componentsSkillDoc) || !/display: flex; align-items: center/.test(componentsSkillDoc)) {
   fail('20', '`tb-ds-components` §5 反模式必须同时写「自造页签容器要关 .tabs 线」与「模拟输入框用 flex 居中」')
 }
+if (!/--z-modal/.test(componentsSkillDoc) || !/14\.1 量层级/.test(acceptDoc)) {
+  fail('20', '层级口径必须留在 skill 里：`tb-ds-components` §5 要写 `--z-modal` 层级表，`acceptance.md` 要有 §14「大弹窗里再开弹窗」')
+}
 
 /* ---------- 输出 ---------- */
 if (problems.length) {
