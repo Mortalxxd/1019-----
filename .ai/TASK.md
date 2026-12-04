@@ -1074,3 +1074,4 @@ ode_modules 被 pnpm 剪包（typescript / vue-tsc / vite 等进了 .ignored）�
 - 交付件：`tones.ts` 改 10 色磁贴、`.ct-ws-icon` / `.ct-tile-icon` 同步；小磁贴 36 → 28、图形 18 → 16。
 - skill：`tb-ds-tokens` §1.1.1（唯一画法）+ 装饰色拆分；`tb-ds-pages` §1.1-3 / 自查 24；`tb-ds-components` §5；`acceptance.md` 实测项；`verify-skill` 第 16 条断言。
 - 待验收（我的应用 / 产品管理 / 应用管理卡片墙 / 详情 hero / 代码接入弹窗）。
+- ✅ **首次纳入版本管理（2026-12-04 13:20）**：`f1e4bf1` 已推送，983 文件 / 33.2 MB，交付物入库；`dist/`、`.deploy_spec/` 已从索引清除并加入 `.gitignore`。

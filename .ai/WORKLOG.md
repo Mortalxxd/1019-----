@@ -4180,3 +4180,21 @@ pm run skills:fix）
 - 一条正则只改了 7 个已有 tone，新增的 blue/pink/lime 是另外插的；若只跑正则，`--app-tile-blue` 会缺失，`.app-icon` 的兜底直接失效。改色板后必须 `grep --app-tile-` 逐个核对。
 - 磁贴尺寸从 36 缩到 28 时忘了缩图形（还是 18），视觉上会顶满边距；图形 = 容器 50% 这条要连尺寸一起改。
 - 中文文件名传给 `py -` 的 stdin 会因 PowerShell 编码变成 `??`，PIL 打不开；**先 `Copy-Item` 到 ASCII 临时路径**再采样（本会话第三次遇到编码坑）。
+
+## 2026-12-04（版本管理）— 首次纳入 git 并推送（此前零提交）
+
+### 用户原话
+「拉取业务端最新代码」→（澄清后）确认「做首次提交 + 交付物入库」。
+
+### 做了什么
+- 业务端仓库 `lowcodeplatforms`（gitlab）经 `ls-remote` 核对：本地 HEAD = origin/main = `3f96439`，**0/0，本来就是最新**。
+- 根仓库（GitHub `Mortalxxd/1019-----`）此前**没有任何提交、远端无分支**：2984 个工作区条目全部裸露，无版本保护。
+- `.gitignore` 补 `dist/`、`.deploy_spec/`；把此前误 `git add` 进索引的 1057 个 `dist/` 与 `.deploy_spec/` 文件 `git rm -r --cached -f`（保留工作区文件）。
+- 首次提交 `f1e4bf1`：**983 个文件 / 33.2 MB**（含全部单文件 HTML 交付物），已 push，`main` 与 `origin/main` 同步。
+- `git reflog expire --expire=now --all` + `git gc --prune=now`：`.git` 从 691 MB 降到 **360 MB**（剩余部分由 Copilot 会话检查点 `refs/agents/*` 保护，未动）。
+
+### 踩的坑
+- **`.gitignore` 对已暂存文件无效**：先前的 `git add` 已把 1057 个 dist 产物写进索引，光加规则不顶用，必须 `git rm --cached`；否则首次提交会把 1.9 GB 构建产物推上去。
+- 第一次 `git push/fetch` 报 `OpenSSL SSL_connect: SSL_ERROR_SYSCALL`：全局 `http.proxy=127.0.0.1:10808` 对 `gitlab.staq360.com`、`github.com` 都不转发。用 `git -c http.proxy= -c https.proxy=` 绕过即可；若要长期生效可加 `git config --global http.https://<host>/.proxy ""`。
+- `git ls-files` 默认把中文路径转义成 `\346\226\271` 八进制，PowerShell 的 `Test-Path` 会直接报「路径非法」。仓库级 `git config core.quotepath false` 解决。
+- `git rm --pathspec-from-file` 读到带 BOM 的 UTF-8 会把首行路径变成 `\.deploy_spec/...` 匹配失败；用 `System.Text.UTF8Encoding($false)` + NUL 分隔写文件才稳。
