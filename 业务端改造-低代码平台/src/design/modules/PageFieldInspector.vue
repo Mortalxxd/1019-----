@@ -1061,4 +1061,9 @@ const fieldEventList = computed(() => (props.field ? fieldEvents(props.field.typ
 .ct-event-editor .ct-prop-actions {
   justify-content: flex-end;
 }
+
+/* 容器已自己画通栏线，页签自身的下边框必须关掉，否则两条线叠成一深一浅 */
+.ct-prop-tabs :deep(.tabs) {
+  border-bottom: 0;
+}
 </style>

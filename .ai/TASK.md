@@ -1126,3 +1126,10 @@ ode_modules 被 pnpm 剪包（typescript / vue-tsc / vite 等进了 .ignored）�
 - 坑：骨架根 `v-if` 漏了 `open` 导致关不掉；agent 越界改 2 个页面已回退；`ApiModule` 一处 0 间距已修。
 - 验证：vue-tsc 0 error；pages/modules/screen/components 四组严格校验 0 错误；7 模块间距体检全 `[]`；暗色正常。
 - 待验收。
+### 状态（2026-12-04 17:20）· 第二十三轮：应用设计三处形态修正
+
+- 占位文字偏上：`.ct-input-preview` 改 flex 居中（原 block + 固定高 + line-height）。
+- 页签多一条线：模块页签改 `.tabs-bar`，并给 6 个自造页签容器补 `:deep(.tabs){border-bottom:0}`。
+- 满屏弹窗：照原平台改「留边 + 圆角 + 阴影 + 遮罩」，实测 1408×876。
+- 固化：`tb-ds-pages` §6 一行、`tb-ds-components` §5 两行反模式、`acceptance.md` §13、`verify-skill` 第 20 条、`verify-skill-examples` 两条硬拦（均负向验证）。
+- 待验收。

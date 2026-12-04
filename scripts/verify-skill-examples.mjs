@@ -397,6 +397,21 @@ for (const { file, label, abs } of targets) {
     fail(label, `页签条容器用了自造类「${m[1].split(/\s+/)[0]}」，请换成中台 \`.tabs-bar\`（自带通栏分割线并关掉页签下边框）`)
   }
 
+  /* 6b2b 自造页签容器画了自己的下边框，就必须关掉 `.tabs` 的线。
+     只关一边的后果：页签区深、右侧浅，用户看到的是「页签下面多出来一条灰线」。 */
+  const styleText = (descriptor.styles ?? []).map((s) => s.content).join('\n')
+  if (/<Tabs\b/.test(tpl) && /border-bottom:\s*1px solid/.test(styleText) && !/\btabs-bar\b/.test(tpl)) {
+    if (!/:deep\(\.tabs\)[^{]*\{[^}]*border-bottom:\s*0/.test(styleText)) {
+      fail(label, '容器自己画了页签条下边框，必须同时补 `.xx :deep(.tabs) { border-bottom: 0 }`——否则两条 1px 叠成「页签区深、右侧浅」的怪线')
+    }
+  }
+
+  /* 6b2c 自造全屏弹层必须留边：`role="dialog"` 的自造层铺满视口是明确否掉的形态
+     （原平台口径：宽 calc(100vw - 32px)、高 calc(100vh - 24px)、圆角 xl、二级阴影 + 遮罩）。 */
+  if (/role="dialog"/.test(tpl) && !/calc\(100vw\s*-/.test(styleText) && !/width:\s*min\(/.test(styleText)) {
+    fail(label, '自造全屏弹层必须留边（宽 `calc(100vw - 32px)`、高 `calc(100vh - 24px)`），不许 `inset: 0` 铺满')
+  }
+
   /* 6b3 尺寸档默认 normal：`small` / `size="small"` 会让同一屏出现两套高度
      （分页器 24 vs 卡片按钮 32），用户明确要求过「没有单独指定小尺寸的，都用正常尺寸」。
      这里只提示不报错——偶尔确实需要，但每次都得是有意识的决定。 */

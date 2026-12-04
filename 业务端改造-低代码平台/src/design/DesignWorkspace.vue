@@ -111,6 +111,7 @@ function confirmRename() {
     aria-modal="true"
     :aria-label="`${app.name} · 应用设计`"
   >
+    <div class="ct-designer-mask" @click="close" />
     <div class="ct-designer">
       <header class="ct-designer-head">
         <div class="ct-designer-identity">
@@ -135,7 +136,7 @@ function confirmRename() {
         </div>
       </header>
 
-      <div class="ct-design-tabs">
+      <div class="tabs-bar ct-design-tabs">
         <Tabs :items="MODULES.map((m) => ({ key: m.key, label: m.label }))" :model-value="tab" aria-label="应用设计模块" @update:model-value="(v: string) => (tab = v)" />
         <span class="ct-design-help">{{ app.source }} · {{ app.owner }}</span>
       </div>
@@ -165,20 +166,34 @@ function confirmRename() {
 </template>
 
 <style scoped>
+/* 满屏弹窗也要留边：参考原平台 `.st-modal`——宽 `100vw - 32`、高 `100vh - 24`、
+   圆角 xl、二级阴影，外面压一层遮罩。纯 inset:0 铺满是明确不做的形态 */
 .ct-designer-layer {
   position: fixed;
   inset: 0;
   z-index: 1400;
-  display: flex;
-  background: var(--color-bg-white);
+  display: grid;
+  place-items: center;
+}
+
+.ct-designer-mask {
+  position: absolute;
+  inset: 0;
+  background: var(--color-mask);
 }
 
 .ct-designer {
+  position: relative;
   display: flex;
   flex-direction: column;
-  flex: 1 1 auto;
+  width: calc(100vw - 32px);
+  height: calc(100vh - 24px);
   min-width: 0;
   min-height: 0;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-white);
+  box-shadow: var(--shadow-hover);
 }
 
 .ct-designer-head {
@@ -187,8 +202,7 @@ function confirmRename() {
   justify-content: space-between;
   flex: none;
   gap: var(--space-4);
-  height: var(--space-16);
-  padding: 0 var(--space-4);
+  padding: var(--space-3) var(--space-5);
   border-bottom: 1px solid var(--color-border-1);
 }
 
@@ -237,14 +251,15 @@ function confirmRename() {
   gap: var(--space-2);
 }
 
+/* 画线与「关掉 .tabs 自己的下边框」都由中台 .tabs-bar 负责，这里只补右侧帮助文字的布局，
+   不要再写 border-bottom——写了就是两条线（用户看到的「页签下面多一条灰线」） */
 .ct-design-tabs {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex: none;
   gap: var(--space-4);
-  padding: 0 var(--space-6);
-  border-bottom: 1px solid var(--color-border-1);
+  padding: 0 var(--space-5);
 }
 
 .ct-design-help {

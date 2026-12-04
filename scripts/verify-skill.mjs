@@ -79,6 +79,7 @@ const KNOWN_CHECKS = {
   17: '外壳滚动归属',
   18: '图标与文本对齐',
   19: '浮层选项口径',
+  20: '满屏弹层/页签单线/占位居中',
 }
 
 for (const dir of skillDirs) {
@@ -350,6 +351,25 @@ if (!/background:\s*var\(--color-fill-2\)/.test(selHoverBlock)) {
 const selSelectedHoverBlock = /\.sel-option\.is-selected:hover[\s\S]{0,200}?\}/.exec(pagesCssForSelect)?.[0] ?? ''
 if (/--color-primary-bg-hover/.test(selSelectedHoverBlock)) {
   fail('19', '`.sel-option.is-selected` 悬停不得加深底色（会变成第二种蓝，看着像又选了一行）')
+}
+
+/* ---------- 20 满屏弹层必须留边 + 占位文字居中 + 页签单线：三条规则要留在 skill 里 ----------
+   用户明确否掉「纯满屏不留空隙」的弹层；另两条是同一批验收里抓到的真实错位。
+   页面级写法由 verify-skill-examples 拦，这里守住「规则本身不被删」。 */
+const pagesSkillDoc = read(path.join(ROOT, '.github/skills/tb-ds-pages/SKILL.md'))
+const acceptDoc = read(path.join(ROOT, '.github/skills/tb-ds-pages/references/acceptance.md'))
+const componentsSkillDoc = read(path.join(ROOT, '.github/skills/tb-ds-components/SKILL.md'))
+if (!/calc\(100vw - 32px\)/.test(pagesSkillDoc)) {
+  fail('20', '`tb-ds-pages` §6 必须写明满屏弹层留边口径（宽 `calc(100vw - 32px)`、高 `calc(100vh - 24px)`）')
+}
+if (!/13\.1 满屏弹层必须留边/.test(acceptDoc)) {
+  fail('20', '`acceptance.md` 缺 §13.1「满屏弹层必须留边」验收脚本')
+}
+if (!/13\.2 页签条只能有一条线/.test(acceptDoc)) {
+  fail('20', '`acceptance.md` 缺 §13.2「页签条只能有一条线」验收脚本')
+}
+if (!/:deep\(\.tabs\)/.test(componentsSkillDoc) || !/display: flex; align-items: center/.test(componentsSkillDoc)) {
+  fail('20', '`tb-ds-components` §5 反模式必须同时写「自造页签容器要关 .tabs 线」与「模拟输入框用 flex 居中」')
 }
 
 /* ---------- 输出 ---------- */

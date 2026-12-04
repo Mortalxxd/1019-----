@@ -4346,3 +4346,26 @@ pm run skills:fix）
 ### 遗留
 - React 版 `DesignPage.tsx` 里的大屏 `screen` 文档是应用级状态（切页面不清空），Vue 版由 `PagesModule` 自持，行为一致但作用域在模块内 —— 若后续要把「保存草稿」接到外壳的 dirty 上，需要把 screen doc 提到 `DesignWorkspace`。
 - 应用发布模块 `emit('dirty')` 目前外壳未监听（发布是独立动作，不改变草稿）。
+---
+
+## 2026-12-04 · 应用设计的三个形态修正（满屏留边 / 页签双线 / 占位文字偏上）
+
+### 触发（用户原话）
+1.「为什么表单出现提示文字没有在框内居中对齐，文字偏上」
+2.「tab栏下出现额外的灰色分割线」
+3.「应用设计弹窗目前是满屏展示，请参考原低代码平台 低代码平台界面 这个路径下低代码平台的应用设计弹窗界面针对这种满屏弹窗的约束规则，以后请不要出现纯满屏不留空隙的设计」
+
+### 根因与修法
+1. **占位文字偏上**：`.ct-input-preview` 用 `display: block` + `height: 32px` + `line-height: 17.5px` 模拟输入框。block 元素的单行行盒只有 line-height 那么高，剩下 14.5px 全落在文字**下方**。改成 `display: flex; align-items: center`（textarea 保留 block + padding）。实测盒中心 592 / 文字中心 591.2，差 0.8px。
+2. **页签多一条灰线**：模块页签容器 `.ct-design-tabs` 自己写了 `border-bottom`，而 `.tabs` 自带的下边框没关 → 两条 1px 叠成「页签区深、右侧浅」。改用中台 `.tabs-bar`（它画线并关掉 `.tabs` 的线）。同时排查到 6 个模块也犯了同样的错（`ct-editor-tabs` / `ct-prop-tabs` / `ct-preview-toolbar` / `sc-prop-tabs` / `sc-editor-tabs`），逐个补 `:deep(.tabs) { border-bottom: 0 }`（`sc-outline-tabs` 原本就有）。实测：容器 1px、`.tabs` 0px。
+3. **满屏弹窗**：原平台口径是 `.st-modal-layer`（grid 居中）+ `.st-modal`（`width: calc(100vw - 32px)`、`height: calc(100vh - 24px)`、`--radius-xl`、`--shadow-hover`）+ `.st-modal-mask`。照抄到 `ct-designer-layer` / `.ct-designer` / `.ct-designer-mask`。实测 1408×876（左右 16 / 上下 12）、圆角 12px、二级阴影、遮罩 `rgba(30,31,36,0.35)`。
+
+### 固化（防复发）
+- `tb-ds-pages` §6 末补一行「满屏弹层也要留边」口径（行数已贴上限，合并到「校验器会拦」同段，保持 < 500 行）
+- `tb-ds-components` §5 反模式加两行：`display: block + 固定高 + line-height` 模拟输入框；自造页签容器画线却不关 `.tabs`
+- `acceptance.md` 新增 **§13**：满屏弹层留边 / 页签单线 / 占位文字居中的三段 Console 脚本与判定
+- `verify-skill` 新增**第 20 条**（规则必须留在 skill 里）；`verify-skill-examples` 新增两条页面级硬拦：`role="dialog"` 的自造层必须有尺寸约束、容器画了页签线必须同时关 `.tabs`
+- 负向验证：把弹层宽高改回 `100vw/100vh` → 立刻报「必须留边」；删掉 `:deep(.tabs){border-bottom:0}` → 立刻报「叠成怪线」
+
+### 教训
+「看起来正常」和「量过」是两件事。这三处都属于肉眼容易放过、一量就露的错位：block 行盒、双线叠色、铺满视口。

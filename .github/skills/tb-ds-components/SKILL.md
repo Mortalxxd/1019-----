@@ -185,6 +185,8 @@ const keyword = ref('')
 | 给子元素加 `margin-top` / 给组件传 `style="margin-top"` 拼模块间距 | 父级 `.stack` / `.stack-tight` / `.stack-loose`（`gap` 是唯一来源；多根组件还会吞掉 attrs，margin 静默失效） |
 | 应用 / 产品图标画成「浅色底 + 同色图标」 | `.app-icon is-<tone>`（渐变磁贴 + 白图形，见 `tb-ds-tokens` §1.1.1） |
 | 浮层选项（`Select` 下拉 / `Dropdown` 菜单 / 自动完成）文字用 `--color-text-2`、悬停底用 `--color-fill-1` | `--color-text-1` + 悬停 `--color-fill-2`（`Dropdown` 是基准口径：选项是「可选项」不是次要说明，`fill-1` 在白底弹窗上几乎看不出来）。**选中项悬停保持 `--color-primary-bg-subtle` 不变**：选中底已是反馈，再加深会出现第二种蓝，同一列看着像多选了一行 |
+| 用 `display: block` + 固定 `height` + `line-height` 模拟输入框 / 下拉（文字偏上） | `display: flex; align-items: center`（block 元素的单行行盒只有 line-height 那么高，剩下的全落在文字**下方**，看起来就是「占位文字贴着上边」；textarea 才用 block + padding） |
+| 自造页签容器时自己写 `border-bottom`，却不管 `.tabs` 的下边框 | 容器用中台 `.tabs-bar`（它画通栏线并关掉 `.tabs` 的线）；必须自造时补 `.xx :deep(.tabs) { border-bottom: 0 }`。否则两条 1px 叠成「页签区深、右侧浅」的一条怪线 |
 
 ## 6. 什么时候读 references
 

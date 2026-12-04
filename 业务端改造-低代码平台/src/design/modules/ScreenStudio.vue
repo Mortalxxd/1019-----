@@ -1513,6 +1513,7 @@ function handleBackground(event: Event) {
 
 .sc-editor-tabs :deep(.tabs) {
   height: 100%;
+  border-bottom: 0;
 }
 
 .sc-mode-switch {

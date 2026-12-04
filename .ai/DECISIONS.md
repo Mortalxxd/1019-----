@@ -2112,3 +2112,11 @@
   - 并行移植由多个 agent 完成，**必须逐个文件核对 git status**：本轮抓到一处越界改动（改了 `ProductListPage` / `WorkAppsPage` 并新增 `tileIcons.ts`，还引入 5 条 `<Icon :name="fn()">` 硬校验错误），已整体回退。
   - 大屏 `screen` 文档目前在 `PagesModule` 内（应用级语义一致），若要接外壳「保存草稿」需提升作用域。
 - 影响面：新增 `src/design/`（59 文件 / 24,118 行）；改 `App.vue`（不改）、`AppCatalogPage.vue`（`isDesign` / `openDesign` / `DesignWorkspace` 挂载）；`tones.ts` 增 `toneNameAt/toneNameOf`。
+---
+
+## D-186 满屏弹层必须留边（用户明确否掉纯满屏）
+
+- 背景：应用设计工作区首版做成 `position: fixed; inset: 0` 铺满视口。用户要求参考 `低代码平台界面` 里同一个弹窗的约束，并明确「以后请不要出现纯满屏不留空隙的设计」。
+- 口径（照原平台 `st-modal`，已实测）：外层 `display: grid; place-items: center` + 遮罩 `--color-mask`；面板 `width: calc(100vw - 32px)`、`height: calc(100vh - 24px)`、`border-radius: var(--radius-xl)`、`box-shadow: var(--shadow-hover)`、`overflow: hidden`。
+- 已知边界：这条约束**不适用于** `Modal` / `Drawer` 组件（它们自己管尺寸档）；只约束「页面自己造的全屏层」。确认类小弹窗、内容区是画布/编辑器的整屏型弹层同样适用——留 16/12 的边不会妨碍画布。
+- 强制手段：`verify-skill-examples` 对「模板里有 `role="dialog"` 但样式里没有 `calc(100vw - …)`」直接报错（已负向验证）；`acceptance.md` §13.1 给量测脚本。

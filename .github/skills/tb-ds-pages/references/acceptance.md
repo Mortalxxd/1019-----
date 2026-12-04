@@ -242,6 +242,74 @@ grep -noE 'icon="[a-z0-9-]+"' <生成的页面>      # 逐个对照 icons.md
 
 ---
 
+## 13. 满屏弹层、页签单线、占位文字居中（三个「看起来没问题其实错位」的项）
+
+### 13.1 满屏弹层必须留边
+
+```js
+// 弹层打开后跑：左右各留 16、上下各留 12 是基准；圆角 12、有阴影、外面有遮罩
+(() => {
+  const box = document.querySelector('.ct-designer, .st-modal, [class*="-modal"]:not([class*="mask"]):not([class*="layer"])');
+  if (!box) return '没找到弹层容器';
+  const r = box.getBoundingClientRect();
+  const cs = getComputedStyle(box);
+  const layer = box.parentElement;
+  const mask = layer?.querySelector('[class*="mask"]');
+  return {
+    gapX: Math.round((innerWidth - r.width) / 2),
+    gapY: Math.round((innerHeight - r.height) / 2),
+    radius: cs.borderRadius,
+    shadow: cs.boxShadow !== 'none',
+    mask: mask ? getComputedStyle(mask).backgroundColor : '无遮罩',
+  };
+})()
+```
+
+判定：`gapX = 16`、`gapY = 12`、`radius = 12px`、`shadow = true`、有遮罩。
+**`gapX / gapY` 为 0 就是纯满屏**——用户明确否掉这种形态（「以后请不要出现纯满屏不留空隙的设计」）。
+
+### 13.2 页签条只能有一条线
+
+```js
+// 任取一个页签容器：容器有 1px 下边框，且内部 .tabs 的下边框必须是 0
+(() => {
+  const wrap = document.querySelector('.tabs-bar, .ct-editor-tabs, .ct-prop-tabs, .ct-design-tabs, .sc-prop-tabs, .sc-editor-tabs');
+  if (!wrap) return '没找到页签容器';
+  const tabs = wrap.querySelector('.tabs');
+  return {
+    wrapBorder: getComputedStyle(wrap).borderBottomWidth,
+    tabsBorder: tabs ? getComputedStyle(tabs).borderBottomWidth : 'n/a',
+  };
+})()
+```
+
+判定：`wrapBorder = '1px'` 且 `tabsBorder = '0px'`。两个都是 1px 就是双线——视觉上表现为「页签下面有一条明显的线，往右突然变浅」。
+
+### 13.3 模拟输入框的占位文字要居中
+
+```js
+// 取一个「假输入框」（预览里用 div 画的），比对盒中心与文字行盒中心
+(() => {
+  const box = [...document.querySelectorAll('*')].find(
+    (el) => el.children.length === 0 && /^请输入/.test(el.textContent?.trim() ?? ''),
+  );
+  if (!box) return '没找到占位文字';
+  const r = box.getBoundingClientRect();
+  const rng = document.createRange();
+  rng.selectNodeContents(box);
+  const t = rng.getBoundingClientRect();
+  return {
+    display: getComputedStyle(box).display,
+    boxCenter: Math.round((r.top + r.height / 2) * 10) / 10,
+    textCenter: Math.round((t.top + t.height / 2) * 10) / 10,
+  };
+})()
+```
+
+判定：`display = 'flex'`，且两个中心相差 **≤ 1px**。差到 5px 以上就是 `display: block` + 固定高 + `line-height` 的老写法（行盒贴顶，文字看着偏上）。
+
+---
+
 ## 不通过时怎么反馈（给我 / 给 AI）
 
 把这条贴回去即可：

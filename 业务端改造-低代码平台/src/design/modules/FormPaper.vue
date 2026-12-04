@@ -409,7 +409,11 @@ function pickField(field: StudioField) {
   font-size: var(--font-size-caption);
 }
 
+/* 单行输入预览：必须 flex 居中。block + 固定高 + line-height 是「文字偏上」的经典写法——
+   行盒只有 17.5px，剩下的 14.5px 全落在文字下方 */
 .ct-input-preview {
+  display: flex;
+  align-items: center;
   height: 32px;
   padding: 0 var(--space-3);
   overflow: hidden;
@@ -423,6 +427,7 @@ function pickField(field: StudioField) {
 }
 
 .ct-input-preview.is-textarea {
+  display: block;
   height: auto;
   min-height: 76px;
   padding: var(--space-2) var(--space-3);

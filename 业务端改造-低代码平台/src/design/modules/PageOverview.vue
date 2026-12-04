@@ -300,4 +300,9 @@ function pickDevice(key: string) {
   font-size: var(--font-size-caption);
   line-height: var(--line-height-relaxed);
 }
+
+/* 容器已自己画通栏线，页签自身的下边框必须关掉，否则两条线叠成一深一浅 */
+.ct-preview-toolbar :deep(.tabs) {
+  border-bottom: 0;
+}
 </style>
