@@ -1085,3 +1085,12 @@ ode_modules 被 pnpm 剪包（typescript / vue-tsc / vite 等进了 .ignored）�
 - 实测三态（关闭 / 开弹窗 / 再关闭）：clientW 799 / offsetW 814 / 滚动条 15 / 卡片 left 250 完全一致。
 - skill：§0.3 滚动归属段 + acceptance §12（含脚本与反例）+ components §7-12 + verify-skill 第 17 条断言。
 - 待验收。
+
+### 状态（2026-12-04 14:15）· 第十九轮：图标与文本垂直对齐（D-183）
+
+- 实测三种形态：Alert 双行 0 / 单行 -0.5、Message 0~-0.7、Modal 0。
+- 真问题：图标盒高与文本行高「各写一个倍数」，`.mdl-icon` 25.5 vs `.mdl-title` 26 本就差 0.5px。
+- 修：统一为 `--alert-line` / `--msg-line` / `--mdl-title-line` 三个变量，图标与文本同源引用；单行 Alert 改 `align-items: center`。
+- 决定**不做** 0.5px 光学补偿（按行盒对齐为准，墨迹差是字体度量）。
+- skill：components §7-13 + acceptance 比对项 + verify-skill 第 18 条断言。
+- 待验收。

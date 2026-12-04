@@ -214,6 +214,7 @@ const keyword = ref('')
 10. **`Tabs` 的页签项不接受拖放**：原型「把卡片拖到页签上改归属」需要另起一个 drop 区（页签外面套容器监听 `dragover`/`drop`），`Tabs` 本身没有这个能力。
 11. **枚举不是缺口，是有语义的**：`Tag` 的 10 个色调各绑一个业务语义（见下面 §7.1），**没有「中性灰」这一档**——「历史 / 已归档 / 只读 / 草稿」用 `lime`，不要新造色调；`Alert` 的「信息」档就是 `tone="primary"`（规范站 Alert 页的 4 档写的是 primary/success/warning/danger，第一档标「信息」），**没有 `info`**。
 12. **浮层会锁 `body` 滚动**（`OverlayShell` 内部 `overflow: hidden`）：它已按 `innerWidth - clientWidth` 补 `padding-right` 防宽度抖，**页面不要再自己写 `body { overflow: hidden }`**——两套锁会互相覆盖，关弹窗时恢复错值。页面要避免背景抖动，正确做法是外壳锁高 + 内容区 `scrollbar-gutter: stable`（见 `tb-ds-pages` §0.3）。
+13. **「图标 + 文本」的垂直对齐只用一个基准：文本行盒。** 图标容器高度必须**引用文本的行高变量**（`.alert` 的 `--alert-line`、`.msg` 的 `--msg-line`、`.mdl` 的 `--mdl-title-line`），**不要两处各算一个倍数**（图标写 `calc(fs*1.5)`、文本写 `line-height: 1.5`，改字号时必错位，表现是「图标与文字顶对齐」这种很难归因的观感问题）。两种形态：多行时容器 `align-items: flex-start`（图标对齐标题首行）；**只有一行时改 `align-items: center`**（`.alert:not(:has(.alert-desc))` 已内置）。验收拿行盒量，**不要拿文字墨迹量**：中文含标点的长串墨迹中心天然比行盒中心低 0.5px 左右，按墨迹调会把这个伪差当成 bug 去补偿。
 
 ### 7.1 标签色调 = 业务语义（先按语义选，别按颜色偏好选）
 

@@ -2055,3 +2055,20 @@
   - `tb-ds-components` §7 加第 12 条：浮层已锁 body 并补偿 padding，页面不许再自己写 `body { overflow: hidden }`；
   - `verify-skill` 第 17 条断言：§0.3 必须含 `100dvh` / `min-height: 0` / `scrollbar-gutter: stable`，acceptance 必须含 §12 与反例。
 - 顺带确认：`studio.css`（`.st-app` + `.st-content`）与 `app-shell`（`.app-shell`，数据底座复用）本来就是对的，只有交付件的 `ct-` 壳写错。
+
+## D-183 「图标 + 文本」垂直对齐：统一到一个行高变量，验收按行盒不按墨迹
+
+- 背景：用户指出「只有标题的提示框，文字和图标顶对齐」。核查 Alert（双行 / 单行）、Message、Modal 标题三处。
+- 实测（`getComputedStyle` + canvas 墨迹，dev 5173）：
+  | 形态 | 图标盒高 | 文本行高 | 中心偏差 |
+  | --- | --- | --- | --- |
+  | Alert 双行 | 19.59 | 19.6 | 0 |
+  | Alert 单行 | 19.59 | 19.6 | -0.5 |
+  | Message | 21 | 21 | 0 ~ -0.7 |
+  | Modal 标题 | 26 | 26 | 0 |
+- **查出的真问题**：三处都是「图标盒高与文本行高各写一个倍数」——`.alert-icon: calc(14*1.4)` 与 `.alert-title: line-height 1.4` 靠巧合相等；`.msg-icon: calc(14*1.5)` 同样；而 `.mdl-icon: calc(17*1.5) = 25.5` 与 `.mdl-title: line-height 26px` **本来就差 0.5px**。一旦有人调字号或倍率，错位立刻出现，且症状表现为「图标顶对齐」这种极难归因的观感问题。
+- 决策：
+  1. 每个组件定义一个行高变量，**图标盒高与文本行高都引用它**：`--alert-line`（`calc(fs*1.4)`）、`--msg-line`（`calc(fs*1.5)`）、`--mdl-title-line`（26px，定义在 `.mdl` 上供图标与标题共同继承）。
+  2. 单行形态（无描述、无操作）容器改 `align-items: center`：`.alert:not(:has(.alert-desc)):not(:has(.alert-actions))`。多行仍 `flex-start`（图标对齐标题首行）。
+  3. **不做 0.5px 光学补偿**（用户确认）：按行盒对齐是正确基准；按墨迹量出来的「长串偏低 0.5px」是含标点的字体度量现象，补偿会让「信息 / 成功」这类两字标题反向错位，换字体与换语言也会失效。
+- skill：`tb-ds-components` §7-13（图标盒高必须引用行高变量 / 单行 center / **验收按行盒不按墨迹**）；`acceptance.md` 增加三组配对的高度比对项；`verify-skill` 第 18 条断言（`pages.css` 必须含 `--alert-line` 与单行 `align-items: center`）。

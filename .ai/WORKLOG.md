@@ -4224,3 +4224,23 @@ pm run skills:fix）
 ### 踩的坑
 - 用 `page.goto` 到**同一个 URL**（只有 hash 相同）不会重新加载，Vue 状态与 overlay 全留着 —— 以为「关闭后 body 仍 hidden 是泄漏」，其实是上一次测试的抽屉还开着。要验干净状态必须 `page.reload()`。
 - 第一次测「关闭」点了 `[role=dialog]` 里 aria-label 含「关闭」的按钮，没生效（按钮在可拖拽头部里被拦截）；改用 ESC 才关掉。自查时别只点一次就下结论。
+
+## 2026-12-04（对齐）— 图标与文本的垂直对齐（D-183）
+
+### 用户原话
+「需要核查一下，这种提示框，有标题和内容的，以及只有标题的的提示框，标题和左侧的图标的垂直对齐问题。目前发现只有标题的提示框，文字和图标顶对齐。」
+
+### 做了什么
+- 用 `getComputedStyle` 取图标盒高、文本行高，再用 canvas `actualBoundingBoxAsc/dDesc` 算墨迹中心，逐个量 Alert（双行 4 条 / 单行 2 条）、Message（7 条）、Modal（2 条）。
+- 结论：几何差 ≤0.7px；真隐患是三处「图标盒高与文本行高各写一个倍数」，`.mdl-icon`(25.5) 与 `.mdl-title`(26) 本来就差 0.5px。
+- 修：三个组件的行高变量（`--alert-line` / `--msg-line` / `--mdl-title-line`），图标盒高与文本行高同源；单行 Alert 加 `:has` 选择器改 `align-items: center`。
+- 决定不做 0.5px 光学补偿（用户确认）：墨迹差是字体度量，补偿会让两字标题反向错位。
+- skill：components §7-13 / acceptance 三组配对高度比对 / verify-skill 第 18 条断言。
+
+### 验证
+- dev 实测：Alert 双行 delta 0、单行 -0.5（`align: center` 已生效）、Message 0~-0.7、Modal 0（图标盒从 25.5 变 26）。
+- `verify-skill` 18 条断言通过。
+
+### 踩的坑
+- 一开始把 `--mdl-title-line` 定义在 `.mdl-title` 自己身上，而 `.mdl-icon` 是它的**兄弟**——CSS 变量只向下继承，图标读不到，行高退回继承值。变量必须定义在共同祖先 `.mdl` 上。
+- 第一次量「单行 alert 偏 1px」用的是截图 PNG 数像素（图标圆 530-547、文字墨迹 532-543），比 `getComputedStyle` 粗；像素法适合复核观感，判定对齐要用行盒数值。

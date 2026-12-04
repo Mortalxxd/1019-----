@@ -3769,6 +3769,9 @@ textarea {
 }
 
 .alert {
+  /* 图标盒高与标题行高必须引用同一个值：分两处各写一个倍数（`calc(fs*1.4)` + `line-height: 1.4`）
+     只要有人改了字号/倍率就会错位，而错位表现是「图标与文字顶对齐」这种很难归因的观感问题。 */
+  --alert-line: calc(var(--font-size-body) * 1.4);
   display: flex;
   align-items: flex-start;
   gap: 8px;
@@ -3777,13 +3780,19 @@ textarea {
   border-radius: var(--radius-md);
 }
 
+/* 只有标题（无描述、无操作）时整块只剩一行：改为居中，避免图标盒与行盒的任何高度差
+   被看成「图标顶对齐」。双行时仍对齐标题首行（flex-start + 等高盒）。 */
+.alert:not(:has(.alert-desc)):not(:has(.alert-actions)) {
+  align-items: center;
+}
+
 /* 图标容器高度对齐标题行高，保证同一行内图标与文字视觉垂直居中 */
 .alert-icon {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex: none;
-  height: calc(var(--font-size-body) * 1.4);
+  height: var(--alert-line);
 }
 
 .alert-body {
@@ -3795,7 +3804,7 @@ textarea {
   margin: 0;
   font-size: var(--font-size-body);
   font-weight: var(--font-weight-medium);
-  line-height: 1.4;
+  line-height: var(--alert-line);
 }
 
 .alert-desc {
@@ -3995,6 +4004,8 @@ textarea {
 }
 
 .msg {
+  /* 同 alert：图标盒高与文本行高引用同一个变量，别两处各算一个倍数 */
+  --msg-line: calc(var(--font-size-body) * 1.5);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -4017,13 +4028,13 @@ textarea {
   align-self: flex-start;
   flex: none;
   width: 20px;
-  height: calc(var(--font-size-body) * 1.5);
+  height: var(--msg-line);
 }
 
 .msg-text {
   flex: 1;
   min-width: 0;
-  line-height: 1.5;
+  line-height: var(--msg-line);
 }
 
 .msg-action {
@@ -4291,6 +4302,8 @@ textarea {
 
 /* 弹窗容器：顶部标题区 / 中间内容区 / 底部按钮区三段结构，圆角 8、外边框 color-fill-3 */
 .mdl {
+  /* 弹窗标题行高：图标盒高与标题行高都引用它，避免两处各算 1.5 倍导致 0.5px 错位 */
+  --mdl-title-line: 26px;
   position: relative;
   z-index: 1;
   display: flex;
@@ -4366,7 +4379,7 @@ textarea {
   align-items: center;
   justify-content: center;
   flex: none;
-  height: calc(var(--font-size-dialog-title) * 1.5);
+  height: var(--mdl-title-line);
 }
 
 .mdl-icon.is-primary {
@@ -4383,10 +4396,9 @@ textarea {
   margin: 0;
   overflow: hidden;
   color: var(--color-text-1);
-  /* 弹窗标题使用独立的 17px 档，行高固定 26 保证标题区 56px */
   font-size: var(--font-size-dialog-title);
   font-weight: var(--font-weight-medium);
-  line-height: 26px;
+  line-height: var(--mdl-title-line);
   text-overflow: ellipsis;
   white-space: nowrap;
 }

@@ -77,6 +77,7 @@ const KNOWN_CHECKS = {
   15: '块间距口径',
   16: '应用图标磁贴',
   17: '外壳滚动归属',
+  18: '图标与文本对齐',
 }
 
 for (const dir of skillDirs) {
@@ -322,6 +323,14 @@ const shellScrollParts = [
 ]
 for (const [re, label] of shellScrollParts) {
   if (!re.test(pagesSkill)) fail('17', `tb-ds-pages §0.3 缺少「${label}」——外壳滚动归属写不全，顶栏侧栏就会跟着滚`)
+}
+
+const iconAlignParts = [
+  [/--alert-line/, '图标盒高引用 `--alert-line`'],
+  [/align-items:\s*center/, '单行形态 `align-items: center`'],
+]
+for (const [re, label] of iconAlignParts) {
+  if (!re.test(read(path.join(ROOT, 'src/styles/pages.css')))) fail('18', `pages.css 缺少「${label}」——图标与文本会退回顶对齐`)
 }
 
 /* ---------- 输出 ---------- */
