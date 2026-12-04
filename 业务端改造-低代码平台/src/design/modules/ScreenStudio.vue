@@ -961,7 +961,7 @@ function handleBackground(event: Event) {
                 </div>
               </div>
               <div class="sc-actions">
-                <Button variant="tertiary" size="small" @click="addPage">＋新增页面</Button>
+                <Button variant="tertiary" size="small" icon="plus" @click="addPage">新增页面</Button>
               </div>
             </div>
 
@@ -1181,7 +1181,7 @@ function handleBackground(event: Event) {
           </template>
         </DataTable>
         <div class="sc-actions">
-          <Button variant="tertiary" size="small" @click="addParam">＋ 添加参数</Button>
+          <Button variant="tertiary" size="small" icon="plus" @click="addParam">添加参数</Button>
         </div>
         <p v-if="paramError" class="sc-error" role="alert">{{ paramError }}</p>
       </div>

@@ -778,8 +778,13 @@ const fieldEventList = computed(() => (props.field ? fieldEvents(props.field.typ
             <article v-for="item in fieldEventList" :key="item.key" class="ct-event-card">
               <header>
                 <strong>{{ item.label }}</strong>
-                <Button variant="tertiary" size="small" @click="toggleActionTarget(item.key)">
-                  {{ eventConfig(item.key) ? '编辑动作' : '＋ 添加动作' }}
+                <Button
+                  variant="tertiary"
+                  size="small"
+                  :icon="eventConfig(item.key) ? 'edit' : 'plus'"
+                  @click="toggleActionTarget(item.key)"
+                >
+                  {{ eventConfig(item.key) ? '编辑动作' : '添加动作' }}
                 </Button>
               </header>
               <small>

@@ -247,7 +247,7 @@ grep -noE 'icon="[a-z0-9-]+"' <生成的页面>      # 逐个对照 icons.md
 ### 13.1 满屏弹层必须留边
 
 ```js
-// 弹层打开后跑：左右各留 16、上下各留 12 是基准；圆角 12、有阴影、外面有遮罩
+// 弹层打开后跑：左右各留 60、上下各留 45 是基准（原平台 st-modal 最终口径）；圆角 12、有阴影、外面有遮罩
 (() => {
   const box = document.querySelector('.ct-designer, .st-modal, [class*="-modal"]:not([class*="mask"]):not([class*="layer"])');
   if (!box) return '没找到弹层容器';
@@ -265,7 +265,7 @@ grep -noE 'icon="[a-z0-9-]+"' <生成的页面>      # 逐个对照 icons.md
 })()
 ```
 
-判定：`gapX = 16`、`gapY = 12`、`radius = 12px`、`shadow = true`、有遮罩。
+判定：`gapX = 60`、`gapY = 45`、`radius = 12px`、`shadow = true`、有遮罩。
 **`gapX / gapY` 为 0 就是纯满屏**——用户明确否掉这种形态（「以后请不要出现纯满屏不留空隙的设计」）。
 
 ### 13.2 页签条只能有一条线
@@ -307,6 +307,29 @@ grep -noE 'icon="[a-z0-9-]+"' <生成的页面>      # 逐个对照 icons.md
 ```
 
 判定：`display = 'flex'`，且两个中心相差 **≤ 1px**。差到 5px 以上就是 `display: block` + 固定高 + `line-height` 的老写法（行盒贴顶，文字看着偏上）。
+
+### 13.4 带蒙层的弹层必须锁住背景滚动
+
+```js
+// 弹层打开状态下跑：把鼠标放在蒙层/弹层上滚轮，背景的滚动容器不许动
+(async () => {
+  const box = document.querySelector('.ct-main-body') ?? document.scrollingElement;
+  const before = box.scrollTop;
+  box.scrollTop = before; // 先归位
+  // 手动派发一次滚轮不会真的滚（合成事件不触发默认行为），所以这里看两个 overflow 是否被锁
+  return {
+    bodyOverflow: getComputedStyle(document.body).overflow,
+    boxOverflow: getComputedStyle(box).overflowY,
+    scrollTopBefore: before,
+  };
+})()
+```
+
+再配合**真实滚轮**（DevTools 里在蒙层上滚一下，或 Playwright `mouse.wheel`）：判定 `bodyOverflow = 'hidden'`、`boxOverflow = 'hidden'`，且滚轮后背景容器的 `scrollTop` **不变**；关闭弹层后两者恢复原值、背景能正常滚。
+
+常见错法：只写 `document.body.style.overflow = 'hidden'`。本项目外壳是 `.ct-app`（100vh + overflow hidden）+ `.ct-main-body`（唯一滚动容器），**锁 body 完全拦不住 `.ct-main-body`**。
+
+注意：`overflow: hidden` 的元素仍可被 `el.scrollTop = 400` 程序化滚动，所以「设 scrollTop 看变不变」不能作为判定依据，必须用真实滚轮。
 
 ---
 

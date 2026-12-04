@@ -31,7 +31,7 @@ function kindLabel(kind: string) {
 
 <template>
   <div class="sc-panel-body">
-    <Button variant="tertiary" long @click="emit('open', null)">＋ 新建数据绑定</Button>
+    <Button variant="tertiary" long icon="plus" @click="emit('open', null)">新建数据绑定</Button>
     <p v-if="!doc.bindings.length" class="sc-info">还没有绑定，图表与指标卡会显示「待绑定数据」。</p>
     <div
       v-for="binding in doc.bindings"

@@ -359,8 +359,8 @@ if (/--color-primary-bg-hover/.test(selSelectedHoverBlock)) {
 const pagesSkillDoc = read(path.join(ROOT, '.github/skills/tb-ds-pages/SKILL.md'))
 const acceptDoc = read(path.join(ROOT, '.github/skills/tb-ds-pages/references/acceptance.md'))
 const componentsSkillDoc = read(path.join(ROOT, '.github/skills/tb-ds-components/SKILL.md'))
-if (!/calc\(100vw - 32px\)/.test(pagesSkillDoc)) {
-  fail('20', '`tb-ds-pages` §6 必须写明满屏弹层留边口径（宽 `calc(100vw - 32px)`、高 `calc(100vh - 24px)`）')
+if (!/calc\(100vw - 120px\)/.test(pagesSkillDoc)) {
+  fail('20', '`tb-ds-pages` §6 必须写明满屏弹层留边口径（宽 `calc(100vw - 120px)`、高 `calc(100vh - 90px)`）')
 }
 if (!/13\.1 满屏弹层必须留边/.test(acceptDoc)) {
   fail('20', '`acceptance.md` 缺 §13.1「满屏弹层必须留边」验收脚本')

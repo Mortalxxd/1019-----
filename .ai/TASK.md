@@ -1133,3 +1133,16 @@ ode_modules 被 pnpm 剪包（typescript / vue-tsc / vite 等进了 .ignored）�
 - 满屏弹窗：照原平台改「留边 + 圆角 + 阴影 + 遮罩」，实测 1408×876。
 - 固化：`tb-ds-pages` §6 一行、`tb-ds-components` §5 两行反模式、`acceptance.md` §13、`verify-skill` 第 20 条、`verify-skill-examples` 两条硬拦（均负向验证）。
 - 待验收。
+### 状态（2026-12-04 17:45）· 第二十四轮：字符图标 / 双图标 / 弹层锁滚动
+
+- 页签「〈/〉」→ `icon: 'code'`；全仓扫出 9 处字符图标全部改 `icon` 属性，复扫 0 处。
+- 「‹ 全部租户」去掉文字里的箭头，只留 `icon="arrow-left"`。
+- `DesignWorkspace` 打开时锁 `body` + `.ct-main-body` 滚动（实测开弹窗滚轮背景不动、关闭恢复）。
+- 固化：components §5 三行、pages §6 一句、acceptance §13.4、verify-skill-examples 三条硬拦（负向验证）。
+- 待验收。
+### 订正（2026-12-04 17:55）· 弹窗留边 32/24 → 120/90
+
+- 原平台 `.st-modal` 有两条同名规则，最终生效的是 `100vw - 120px` / `100vh - 90px`（左右 60 / 上下 45）。
+- 已改 `.ct-designer` 并同步 skill / acceptance / 两个校验器。
+- 实测：1024×768 下与参考实现同为 904×678。
+- 待验收。

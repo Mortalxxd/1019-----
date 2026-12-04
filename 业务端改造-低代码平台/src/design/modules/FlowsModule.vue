@@ -339,7 +339,7 @@ function checkFlow() {
       @saved="emit('dirty')"
     >
       <template #leading>
-        <Button variant="text" @click="closeFlow">‹ 流程管理</Button>
+        <Button variant="text" icon="arrow-left" @click="closeFlow">流程管理</Button>
         <strong class="ct-fl-title">{{ flowPage.name }}</strong>
       </template>
       <template #actions>

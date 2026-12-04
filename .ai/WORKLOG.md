@@ -4369,3 +4369,54 @@ pm run skills:fix）
 
 ### 教训
 「看起来正常」和「量过」是两件事。这三处都属于肉眼容易放过、一量就露的错位：block 行盒、双线叠色、铺满视口。
+---
+
+## 2026-12-04 · 字符冒充图标 / 按钮双图标 / 弹层不锁背景滚动
+
+### 触发（用户原话）
+1.「为什么这个图标使用的是文字，skill是否有约束不能用文字代替图标？」
+2.「一个按钮为什么出现两个图标+文字，是否有相关约束」
+3.「排查弹窗打开后，滚动还能触发弹窗后的内容区的内容滚动，是否有相关带蒙层弹窗附带的约束条件？」
+
+### 根因
+1. `PageEditor.vue` 的源码视图页签写成 `{ key: 'source', label: '〈/〉' }`——拿字符当图标。字符不吃 token 尺寸、换字体变形、读屏念成「尖括号斜杠尖括号」。
+2. `TenantManagePage.vue` 的返回按钮 `<Button icon="arrow-left">‹ 全部租户</Button>`——`icon` 属性给了一个箭头，文字里又手打 `‹`，并排两个箭头。
+3. 全屏工作区是自造层，**没有锁背景滚动**。更关键：本项目外壳 `.ct-app` 是 100vh + overflow hidden，真正滚动的是 `.ct-main-body`——**只锁 body 完全拦不住它**。
+
+### 修法
+1. 页签改 `{ key: 'source', icon: 'code', ariaLabel: '源码视图' }`（实测两个页签都是纯 svg、无文本）。
+2. 全仓扫出 **9 处**字符当图标，逐个改成 `icon` 属性：`FlowsModule`（‹ 流程管理）、`ModelsModule` ×2（数据管理 →/编辑结构 →）、`PageConditionEditor`（＋ 添加条件）、`ScreenStudio` ×2（＋新增页面/＋ 添加参数）、`ScreenBindings`（＋ 新建数据绑定）、`DesignWorkspace`（{{ draftName }} ▾）、`PageFieldInspector`（＋ 添加动作，改 `:icon` 动态）。扫完 0 处。
+3. `DesignWorkspace` 打开时锁 `body` + `.ct-main-body` 的 `overflow`，关闭恢复；`body` 补 `padding-right = innerWidth - clientWidth`（`.ct-main-body` 已有 `scrollbar-gutter: stable`，宽度本就稳定，不补）。实测：开弹窗后真实滚轮 → 背景 `scrollTop` 保持 0；关闭后 → 正常滚到 600。
+
+### 固化
+- `tb-ds-components` §5 反模式加 3 行：字符当图标 / 按钮双图标 / 自造全屏弹层不锁滚动
+- `tb-ds-pages` §6 那行补「带蒙层弹层必须锁背景滚动：body + 真正滚动容器，只锁 body 没用」
+- `acceptance.md` 新增 **§13.4**（含一条重要提醒：`overflow:hidden` 的元素仍可被 `scrollTop` 程序化滚动，判定必须用真实滚轮）
+- `verify-skill-examples` 新增三条硬拦：`<Button>` 文字含 `‹›←→▾＋`、页签 `label` 是纯符号、`icon` + 文字箭头并存（负向验证：改回 `‹ 流程管理` 立刻报两条）
+
+### 教训
+「有约束」和「约束被执行」是两件事。skill 里早有「图标只有唯一来源 `src/icons/`」，但那句话一直没被写成可执行断言，所以移植时照样出现 9 处字符图标。**规则必须落成校验器里的一条正则，否则等于没写。**
+---
+
+## 2026-12-04 · 弹窗留边口径订正（32/24 → 120/90）
+
+### 触发（用户原话）
+「我实际查看，之前让你参考的应用设计弹窗，上下左右留白是这样的，但是你开发出来的弹窗留白是和这个不匹配的问题在哪里？」
+
+### 根因
+原平台 `.st-modal` 有两条同名规则：基础条 `100vw - 32px / 100vh - 24px`，后面一条覆盖成 `100vw - 120px / 100vh - 90px`。我第一次只读了基础条就照抄，做出 16/12 的紧凑留白。
+
+### 修法
+`.ct-designer` 改成 `calc(100vw - 120px)` / `calc(100vh - 90px)`（并补 `max-width/max-height`）。
+
+### 实测对照
+| 视口 | 参考实现 | 我的实现 |
+| --- | --- | --- |
+| 1024×768 | 904×678（gap 60/45） | **904×678（gap 60/45）** |
+| 1440×900 | — | 1320×810（gap 60/45） |
+
+### 同步
+`tb-ds-pages` §6、`tb-ds-components` §5、`acceptance.md` §13.1 判定、`verify-skill` 第 20 条、`verify-skill-examples` 6b2c，全部改到 120/90。
+
+### 教训
+**抄口径前先确认产物里实际生效的是哪条规则。** 同名 CSS 规则可以有多份，后写的覆盖前面的；只读源码里第一处匹配就抄，会抄到作废的那份。

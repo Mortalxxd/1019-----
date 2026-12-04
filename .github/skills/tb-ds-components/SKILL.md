@@ -187,6 +187,9 @@ const keyword = ref('')
 | 浮层选项（`Select` 下拉 / `Dropdown` 菜单 / 自动完成）文字用 `--color-text-2`、悬停底用 `--color-fill-1` | `--color-text-1` + 悬停 `--color-fill-2`（`Dropdown` 是基准口径：选项是「可选项」不是次要说明，`fill-1` 在白底弹窗上几乎看不出来）。**选中项悬停保持 `--color-primary-bg-subtle` 不变**：选中底已是反馈，再加深会出现第二种蓝，同一列看着像多选了一行 |
 | 用 `display: block` + 固定 `height` + `line-height` 模拟输入框 / 下拉（文字偏上） | `display: flex; align-items: center`（block 元素的单行行盒只有 line-height 那么高，剩下的全落在文字**下方**，看起来就是「占位文字贴着上边」；textarea 才用 block + padding） |
 | 自造页签容器时自己写 `border-bottom`，却不管 `.tabs` 的下边框 | 容器用中台 `.tabs-bar`（它画通栏线并关掉 `.tabs` 的线）；必须自造时补 `.xx :deep(.tabs) { border-bottom: 0 }`。否则两条 1px 叠成「页签区深、右侧浅」的一条怪线 |
+| 用字符当图标：`＋ 新增`、`‹ 返回`、`数据管理 →`、`{{ name }} ▾`、页签 `label: '〈/〉'` | 一律走 `<Icon>` 或 `Button` 的 `icon` 属性：`icon="plus"` / `icon="arrow-left"` / `icon="edit"`；页签项写 `{ key, icon: 'code', ariaLabel: '源码视图' }`。字符不是图标——尺寸不跟字号走、换字体就变形、读屏念成「加号」 |
+| 一个按钮里既有 `icon` 属性、文字里又手打箭头或加号（`<Button icon="arrow-left">‹ 全部租户</Button>`） | 一个按钮**只留一个图标**：要么 `icon="arrow-left"` + 纯文字，要么纯文字。两个箭头并排是明显的重复 |
+| 自造全屏弹层铺满视口、且不锁背景滚动 | 见 `tb-ds-pages` §6：留边（`calc(100vw - 120px)` / `calc(100vh - 90px)`）+ 打开时把 `body` **和外壳的滚动容器**（本项目是 `.ct-main-body`）都置 `overflow: hidden`，关闭恢复；只锁 `body` 拦不住真正的滚动容器 |
 
 ## 6. 什么时候读 references
 

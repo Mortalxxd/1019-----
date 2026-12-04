@@ -100,7 +100,7 @@ function addRule() {
       </div>
 
       <div class="ct-prop-actions">
-        <Button variant="tertiary" size="small" @click="addRule">＋ 添加条件</Button>
+        <Button variant="tertiary" size="small" icon="plus" @click="addRule">添加条件</Button>
       </div>
     </div>
   </div>

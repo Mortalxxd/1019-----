@@ -394,7 +394,7 @@ const filtered = computed(() =>
 
 **条件渲染的实际代价**（说服自己别偷这个懒）：面板被销毁重建后，表单填一半切回来是空的、表格分页回第 1 页、滚动位置丢失；同时非活动面板不占位，弹窗高度塌回当前页签，切页签整窗跳动。
 
-**校验器会拦**：面板元素上带 `v-if` 比较页签变量、整份文件走 `v-if` 链、对面板用 `display: none` / `opacity: 0`、叠放规则没写 `>`（最后一条是提示）。**满屏弹层也要留边**：宽 `calc(100vw - 32px)`、高 `calc(100vh - 24px)`、`--radius-xl` 圆角、`--shadow-hover` + `--color-mask` 遮罩；禁止 `inset: 0` 铺满（验收见 `acceptance.md` §13）。
+**校验器会拦**：面板元素上带 `v-if` 比较页签变量、整份文件走 `v-if` 链、对面板用 `display: none` / `opacity: 0`、叠放规则没写 `>`（最后一条是提示）。**满屏弹层也要留边**：宽 `calc(100vw - 120px)`、高 `calc(100vh - 90px)`（左右 60 / 上下 45）、`--radius-xl` 圆角、`--shadow-hover` + `--color-mask` 遮罩；禁止 `inset: 0` 铺满。**带蒙层的弹层必须锁背景滚动**：打开时把 `body` 和外层那个真正的滚动容器（本项目是 `.ct-main-body`）一起置 `overflow: hidden`，关闭恢复；只锁 `body` 拦不住它（验收见 `acceptance.md` §13）。
 
 ## 7. 生成完先自查（26 条，缺一条就别交付）
 

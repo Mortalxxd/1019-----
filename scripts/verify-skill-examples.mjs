@@ -407,9 +407,29 @@ for (const { file, label, abs } of targets) {
   }
 
   /* 6b2c 自造全屏弹层必须留边：`role="dialog"` 的自造层铺满视口是明确否掉的形态
-     （原平台口径：宽 calc(100vw - 32px)、高 calc(100vh - 24px)、圆角 xl、二级阴影 + 遮罩）。 */
+     （原平台最终口径：宽 calc(100vw - 120px)、高 calc(100vh - 90px)、圆角 xl、二级阴影 + 遮罩）。 */
   if (/role="dialog"/.test(tpl) && !/calc\(100vw\s*-/.test(styleText) && !/width:\s*min\(/.test(styleText)) {
-    fail(label, '自造全屏弹层必须留边（宽 `calc(100vw - 32px)`、高 `calc(100vh - 24px)`），不许 `inset: 0` 铺满')
+    fail(label, '自造全屏弹层必须留边（宽 `calc(100vw - 120px)`、高 `calc(100vh - 90px)`），不许 `inset: 0` 铺满')
+  }
+
+  /* 6b2d 图标位不许用字符冒充：`＋ 新增` / `‹ 返回` / `→` / `▾` 这类符号既不吃 token 尺寸、
+     换字体就变形、读屏还会念成「加号」。一律走 Icon 或 Button 的 icon 属性。 */
+  for (const m of tpl.matchAll(/<Button\b[^>]*>([^<]*)<\/Button>/g)) {
+    const text = m[1].trim()
+    if (text && /[‹›←→▾▸＋+★☆]/.test(text)) {
+      fail(label, `<Button> 的文字里出现符号「${text}」：图标请用 icon="…"（或 <Icon>），不要手打箭头/加号`)
+    }
+  }
+  for (const m of tpl.matchAll(/\{\s*key:\s*'[^']*',\s*label:\s*'([^']*)'/g)) {
+    if (/^[\s‹›←→〈〉/<>▾▸＋+\-—·]+$/.test(m[1])) {
+      fail(label, `页签 label「${m[1]}」是符号：图标页签写 { key, icon: '…', ariaLabel: '…' }，不要拿字符当图标`)
+    }
+  }
+  /* 6b2e 一个按钮只能有一个图标：既给 icon 属性、文字里又手打箭头 = 并排两个箭头 */
+  for (const m of tpl.matchAll(/<Button\b[^>]*\sicon="[^"]*"[^>]*>([^<]*)<\/Button>/g)) {
+    if (/[‹›←→▾▸]/.test(m[1])) {
+      fail(label, '按钮同时有 icon 属性和文字里的箭头符号——一个按钮只留一个图标')
+    }
   }
 
   /* 6b3 尺寸档默认 normal：`small` / `size="small"` 会让同一屏出现两套高度

@@ -682,7 +682,7 @@ const sourceDialogTitle = computed(() =>
               <Tag tone="sky">{{ model.fields.length }} 个字段</Tag>
               <div class="ct-model-card-foot">
                 <Button variant="text" size="small" @click="openModel(model)">模型设计</Button>
-                <Button variant="text" size="small" @click="openData(model)">数据管理 →</Button>
+                <Button variant="text" size="small" @click="openData(model)">数据管理</Button>
               </div>
             </article>
           </div>
@@ -694,7 +694,7 @@ const sourceDialogTitle = computed(() =>
                 {{ field.label }}
                 <span>{{ field.type }}</span>
               </div>
-              <Button variant="text" size="small" @click="openModel(model)">编辑结构 →</Button>
+              <Button variant="text" size="small" @click="openModel(model)">编辑结构</Button>
             </article>
           </div>
 

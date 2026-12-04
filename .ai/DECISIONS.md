@@ -2120,3 +2120,19 @@
 - 口径（照原平台 `st-modal`，已实测）：外层 `display: grid; place-items: center` + 遮罩 `--color-mask`；面板 `width: calc(100vw - 32px)`、`height: calc(100vh - 24px)`、`border-radius: var(--radius-xl)`、`box-shadow: var(--shadow-hover)`、`overflow: hidden`。
 - 已知边界：这条约束**不适用于** `Modal` / `Drawer` 组件（它们自己管尺寸档）；只约束「页面自己造的全屏层」。确认类小弹窗、内容区是画布/编辑器的整屏型弹层同样适用——留 16/12 的边不会妨碍画布。
 - 强制手段：`verify-skill-examples` 对「模板里有 `role="dialog"` 但样式里没有 `calc(100vw - …)`」直接报错（已负向验证）；`acceptance.md` §13.1 给量测脚本。
+---
+
+## D-187 图标位禁止用字符，按钮只留一个图标，弹层必须锁背景滚动
+
+- **字符不算图标**：`＋ 新增`、`‹ 返回`、`数据管理 →`、`{{ name }} ▾`、页签 `label: '〈/〉'` 一律改 `icon` 属性或 `<Icon>`。理由：字符尺寸跟字号走（不是 16/20 那套 token）、换字体就变形、读屏会把符号念出来。SKILL 里「图标只有唯一来源 `src/icons/`」这句话此前只是原则，现已落成 `verify-skill-examples` 的正则硬拦（`<Button>` 文本含符号、页签 label 是纯符号）。
+- **一个按钮只留一个图标**：`<Button icon="arrow-left">‹ 全部租户</Button>` 这种「属性一个、文字再打一个」是明确的重复。同时有 `icon` 属性 + 文字含 `‹›←→` 直接报错。
+- **带蒙层的弹层必须锁背景滚动**：锁的对象不能只有 `body`。本项目外壳 `.ct-app`（100vh + overflow hidden）之下有唯一滚动容器 `.ct-main-body`，必须一起锁；关闭时恢复原值。`body` 还要补 `padding-right = innerWidth - clientWidth`，否则锁定时滚动条消失会让整页横向抖一下（与 D-182 同一套补偿思路）。
+- **验收方法**：`overflow: hidden` 的元素仍接受 `el.scrollTop = 400`，所以「设一下看变不变」是假验证，必须用真实滚轮（Playwright `mouse.wheel` 或人手滚），已写进 acceptance §13.4。
+### D-186 订正：留边是 120px / 90px，不是 32px / 24px
+
+- 用户实测反馈「上下左右留白和你做的不匹配」后复查产物 CSS，发现原平台 `.st-modal` 有**两条同名规则**：
+  1. 基础条：`width: calc(100vw - 32px); height: calc(100vh - 24px)`
+  2. **覆盖条**（在 `studio.css` 第 4957 行，后加载生效）：`width: calc(100vw - 120px); height: calc(100vh - 90px); max-width/max-height` 同值
+- 我第一次只读到第 1 条就抄了，于是做出「左右 16 / 上下 12」——比参考紧得多。**教训：抄口径前先看产物里实际生效的是哪条**（同名规则可以有多份，后写的覆盖前面的）。
+- 正确口径：左右各 60、上下各 45。实测对齐：1024×768 视口下参考 904×678、我的 904×678（完全一致）；1440×900 下 1320×810。
+- 同步范围：`DesignWorkspace.vue`、`tb-ds-pages` §6、`tb-ds-components` §5、`acceptance.md` §13.1（判定改为 gapX=60 / gapY=45）、`verify-skill` 第 20 条、`verify-skill-examples` 6b2c。

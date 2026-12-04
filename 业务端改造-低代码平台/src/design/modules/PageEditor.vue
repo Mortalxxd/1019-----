@@ -47,7 +47,7 @@ const dragOver = ref(false)
 
 const modeTabs = [
   { key: 'visual', icon: 'grid', ariaLabel: '组件视图' },
-  { key: 'source', label: '〈/〉', ariaLabel: '源码视图' },
+  { key: 'source', icon: 'code', ariaLabel: '源码视图' },
 ]
 
 const editorTabs = [

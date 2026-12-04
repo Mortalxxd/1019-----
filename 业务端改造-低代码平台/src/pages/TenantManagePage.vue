@@ -257,7 +257,7 @@ function orderProduct() {
            <p class="page-desc">{{ detail.id }} · 查看已开通产品与实例状态</p>
         </div>
         <div class="ct-pagetop-actions">
-           <Button icon="arrow-left" @click="closeDetail">‹ 全部租户</Button>
+           <Button icon="arrow-left" @click="closeDetail">全部租户</Button>
           <Button @click="toAccount">账号体系</Button>
            <Button variant="primary" icon="plus" @click="orderProduct">开通产品</Button>
         </div>

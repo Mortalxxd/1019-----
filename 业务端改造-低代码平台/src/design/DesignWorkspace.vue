@@ -6,7 +6,7 @@
  * 内容区按模块切换。各模块自持状态（页面 / 模型 / 流程 / 接口各自一份 mock 种子），
  * 通过 `dirty` 事件回传「有未保存修改」，避免把一个巨型 store 塞进外壳。
  */
-import { computed, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, ref, watch } from 'vue'
 import { Button, Icon, Input, Modal, Tabs, message } from '@jiaotongbang/ds-vue'
 import type { WsApp } from '../data/apps'
 import type { ProtoApp } from './data/data'
@@ -68,6 +68,42 @@ watch(
   },
 )
 
+/**
+ * 带蒙层的弹层必须锁住背景滚动。
+ * 本交付件的外壳里唯一滚动容器是 `.ct-main-body`（`.ct-app` 已 100vh + overflow hidden），
+ * 所以只锁 body 拦不住它——这也是「弹窗开着，滚轮仍把背后内容滚走」的直接原因。
+ * `.ct-main-body` 已有 `scrollbar-gutter: stable`，宽度本就不抖；body 才需要补 padding-right。
+ */
+let releaseScrollLock: (() => void) | null = null
+
+function lockBackgroundScroll() {
+  if (releaseScrollLock) return
+  const targets = [document.body, document.querySelector<HTMLElement>('.ct-main-body')].filter(
+    (el): el is HTMLElement => Boolean(el),
+  )
+  const saved = targets.map((el) => ({ el, overflow: el.style.overflow, paddingRight: el.style.paddingRight }))
+  const gap = window.innerWidth - document.documentElement.clientWidth
+  for (const el of targets) {
+    el.style.overflow = 'hidden'
+    if (gap > 0 && el === document.body) el.style.paddingRight = `${gap}px`
+  }
+  releaseScrollLock = () => {
+    for (const s of saved) {
+      s.el.style.overflow = s.overflow
+      s.el.style.paddingRight = s.paddingRight
+    }
+    releaseScrollLock = null
+  }
+}
+
+watch(
+  () => props.open,
+  (open) => (open ? lockBackgroundScroll() : releaseScrollLock?.()),
+  { immediate: true },
+)
+
+onBeforeUnmount(() => releaseScrollLock?.())
+
 function close() {
   if (dirty.value) {
     message.warning('有未保存的修改，已保留草稿内容')
@@ -126,7 +162,7 @@ function confirmRename() {
               <span :class="dirty ? 'is-pending' : 'is-saved'">{{ dirty ? '有未保存修改' : '草稿已保存' }}</span>
             </div>
           </div>
-          <Button variant="text" @click="openRename">{{ draftName }} ▾</Button>
+          <Button variant="text" icon="edit" @click="openRename">{{ draftName }}</Button>
         </div>
         <div class="ct-designer-actions">
           <Button variant="secondary" icon="play" @click="message.info('预览将在使用端打开当前页面')">预览</Button>
@@ -166,8 +202,9 @@ function confirmRename() {
 </template>
 
 <style scoped>
-/* 满屏弹窗也要留边：参考原平台 `.st-modal`——宽 `100vw - 32`、高 `100vh - 24`、
-   圆角 xl、二级阴影，外面压一层遮罩。纯 inset:0 铺满是明确不做的形态 */
+/* 满屏弹窗也要留边：以原平台**最终生效**的规则为准——
+   宽 `100vw - 120px`、高 `100vh - 90px`（左右各 60、上下各 45），圆角 xl、二级阴影 + 遮罩。
+   注意原平台 `st-modal` 有两条同名规则，32/24 那条被这条覆盖，抄的时候别抄到作废的那条。 */
 .ct-designer-layer {
   position: fixed;
   inset: 0;
@@ -186,8 +223,10 @@ function confirmRename() {
   position: relative;
   display: flex;
   flex-direction: column;
-  width: calc(100vw - 32px);
-  height: calc(100vh - 24px);
+  width: calc(100vw - 120px);
+  height: calc(100vh - 90px);
+  max-width: calc(100vw - 120px);
+  max-height: calc(100vh - 90px);
   min-width: 0;
   min-height: 0;
   overflow: hidden;
