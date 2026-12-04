@@ -2072,3 +2072,15 @@
   2. 单行形态（无描述、无操作）容器改 `align-items: center`：`.alert:not(:has(.alert-desc)):not(:has(.alert-actions))`。多行仍 `flex-start`（图标对齐标题首行）。
   3. **不做 0.5px 光学补偿**（用户确认）：按行盒对齐是正确基准；按墨迹量出来的「长串偏低 0.5px」是含标点的字体度量现象，补偿会让「信息 / 成功」这类两字标题反向错位，换字体与换语言也会失效。
 - skill：`tb-ds-components` §7-13（图标盒高必须引用行高变量 / 单行 center / **验收按行盒不按墨迹**）；`acceptance.md` 增加三组配对的高度比对项；`verify-skill` 第 18 条断言（`pages.css` 必须含 `--alert-line` 与单行 `align-items: center`）。
+
+## D-184 选择器下拉的选项色：对齐 Dropdown 口径（text-1 + hover fill-2）
+
+- 背景：用户指出选择器下拉面板「默认文字颜色用主文字色，悬停的灰色背景加一阶的灰色」。
+- 核查发现是**两个浮层口径不一致**：`.ds-dropdown-item` 早就是 `color: var(--color-text-1)` + hover `--color-fill-2`；而 `.sel-option` 是 `color: var(--color-text-2)` + hover `--color-fill-1`。
+- 决策：
+  1. `.sel-option` 文字色 `--color-text-2` → **`--color-text-1`**（选项是「可选项」不是次要说明，用 text-2 整列发灰）；
+  2. 悬停/键盘高亮底 `--color-fill-1` → **`--color-fill-2`**（`fill-1` #f6f7fb 与白底弹窗几乎同色，看不出鼠标在哪一项）；
+  3. 顺带补 `.sel-option.is-selected:hover` → `--color-primary-bg-hover`（原来选中项悬停底色冻结，没有任何反馈）。
+- 实测（dev 5173）：选项 `color` = `rgb(30,31,36)`（= `--color-text-1`），悬停项 `backgroundColor` = `rgb(239,240,243)`（= `--color-fill-2`），移开后恢复透明。
+- skill：`tb-ds-components` §5 反模式加一行（并写明 **`Dropdown` 是基准口径**）；`acceptance.md` 加验收项（取 `.sel-option` 的 color / 悬停 backgroundColor 比对）；`verify-skill` **第 19 条断言**（`.sel-option` 块必须是 `color: var(--color-text-1)`、`:hover` 块必须是 `background: var(--color-fill-2)`）。
+- 未动：侧栏 `Menu` 仍是 `text-2` + `fill-1`——那是常驻导航，用 text-2 表达一级/二级层级是既有设计，与「浮层候选列表」不是同一类。（这条区别写进了 skill 反模式行，防止下次有人拿这条规则去改侧栏。）

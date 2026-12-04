@@ -6342,15 +6342,18 @@
   height: 32px;
   padding: 0 8px;
   border-radius: var(--radius-sm);
-  color: var(--color-text-2);
+  /* 选项文字用主文字色：下拉是「可选项列表」，不是次要说明，用 text-2 会显得整列发灰 */
+  color: var(--color-text-1);
   font-size: var(--font-size-body);
   cursor: pointer;
   transition: background-color 0.18s ease, color 0.18s ease;
 }
 
+/* 悬停 / 键盘高亮：比原来深一阶（fill-1 → fill-2）。
+   fill-1 与弹窗白底几乎分不出来，用户看不出「鼠标在哪一项」。 */
 .sel-option:hover,
 .sel-option.is-hover {
-  background: var(--color-fill-1);
+  background: var(--color-fill-2);
   color: var(--color-text-1);
 }
 
@@ -6358,6 +6361,12 @@
   background: var(--color-primary-bg-subtle);
   color: var(--color-primary-solid);
   font-weight: var(--font-weight-medium);
+}
+
+/* 选中项也要有悬停反馈：底色用主色浅底再深一档，不要和未选中项共用灰底 */
+.sel-option.is-selected:hover,
+.sel-option.is-selected.is-hover {
+  background: var(--color-primary-bg-hover);
 }
 
 .sel-option.is-disabled {

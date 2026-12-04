@@ -4244,3 +4244,25 @@ pm run skills:fix）
 ### 踩的坑
 - 一开始把 `--mdl-title-line` 定义在 `.mdl-title` 自己身上，而 `.mdl-icon` 是它的**兄弟**——CSS 变量只向下继承，图标读不到，行高退回继承值。变量必须定义在共同祖先 `.mdl` 上。
 - 第一次量「单行 alert 偏 1px」用的是截图 PNG 数像素（图标圆 530-547、文字墨迹 532-543），比 `getComputedStyle` 粗；像素法适合复核观感，判定对齐要用行盒数值。
+
+## 2026-12-04（浮层）— 选择器下拉的选项文字与悬停底（D-184）
+
+### 用户原话
+「选择器的下拉弹窗需要优化一下，默认文字颜色用主文字颜色，悬停的灰色背景加一阶的灰色。」
+
+### 排查
+- `.sel-option`：`color: var(--color-text-2)` + `:hover background: var(--color-fill-1)`。
+- `.ds-dropdown-item`：`color: var(--color-text-1)` + `:hover background: var(--color-fill-2)`。
+- 即两个浮层口径不一致，Select 的悬停底 `fill-1`(#f6f7fb) 与白底弹窗几乎同色。
+
+### 改了什么
+- `.sel-option` 文字 → `--color-text-1`；`:hover` / `.is-hover` 底 → `--color-fill-2`。
+- 新增 `.sel-option.is-selected:hover` → `--color-primary-bg-hover`（选中项原来悬停没反馈）。
+- skill：components §5 反模式一行（Dropdown 是基准）+ acceptance 比对项 + verify-skill 第 19 条断言。
+
+### 验证
+- dev 实测：`color: rgb(30,31,36)`、悬停 `backgroundColor: rgb(239,240,243)`、移开 `rgba(0,0,0,0)`。
+- `verify-skill` 19 条断言通过。
+
+### 遗留判断
+- 侧栏 `Menu` 保持 `text-2` + `fill-1`：它是常驻导航，靠色阶表达一级/二级层级，与浮层候选列表不同类。这条已写进 skill，避免下次被「顺手统一」。

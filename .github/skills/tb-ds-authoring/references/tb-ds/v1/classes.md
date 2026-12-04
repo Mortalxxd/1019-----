@@ -2,7 +2,7 @@
 
 > **本文件由 `scripts/build-skill-classes.mjs` 生成，不要手改。**
 > 来源：`src/styles/pages.css`（唯一实现层）+ `packages/ds-vue/src/components/*.vue`（使用方）
-> 源码指纹：`sha1:9bfb4e4d38aa`
+> 源码指纹：`sha1:04ea03e140d2`
 > 规模：样式里出现 **704** 个中台类名；组件实际在用 **403** 个；样式有但组件没用 **301** 个（多为页面骨架类）
 
 ## 0. 先说结论：类名不是 API
@@ -354,7 +354,7 @@
 | `is-ghost` | `Collapse` | 4 |
 | `is-group-active` | `Menu` | 7 |
 | `is-horizontal` | `Layout` `Menu` | 11 |
-| `is-hover` | `Select` | 14 |
+| `is-hover` | `Select` | 13 |
 | `is-icon-only` | `Tabs` | 2 |
 | `is-in-range` | `DateRangePicker` | 2 |
 | `is-info` | `Badge` | 1 |
@@ -422,7 +422,7 @@
 | `sel` | `Select` | 19 |
 | `sel-arrow` | `Select` | 3 |
 | `sel-dropdown` | `Select` | 1 |
-| `sel-option` | `Select` | 5 |
+| `sel-option` | `Select` | 3 |
 | `sel-search` | `Select` | 2 |
 | `sel-state` | `Select` | 1 |
 | `sel-tag-close` | `Select` | 2 |

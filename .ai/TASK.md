@@ -1094,3 +1094,12 @@ ode_modules 被 pnpm 剪包（typescript / vue-tsc / vite 等进了 .ignored）�
 - 决定**不做** 0.5px 光学补偿（按行盒对齐为准，墨迹差是字体度量）。
 - skill：components §7-13 + acceptance 比对项 + verify-skill 第 18 条断言。
 - 待验收。
+
+### 状态（2026-12-04 14:05）· 第二十轮：选择器下拉选项色（D-184）
+
+- 根因：Select 与 Dropdown 两个浮层口径不一致（Select 用 text-2 + fill-1，Dropdown 用 text-1 + fill-2）。
+- 改：`.sel-option` 文字 text-1、hover fill-2、选中项 hover 用 primary-bg-hover。
+- 实测：color #1e1f24、hover bg #eff0f3，移开恢复透明。
+- skill：components §5 反模式（Dropdown 为基准）+ acceptance 验收项 + verify-skill 第 19 条断言。
+- 未动侧栏 Menu（常驻导航的层级色是既有设计）。
+- ✅ 验收通过（2026-12-04 14:08）。
