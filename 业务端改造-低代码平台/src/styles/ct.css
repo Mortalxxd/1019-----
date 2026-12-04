@@ -29,7 +29,13 @@ body,
 .ct-app {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  /* 外壳锁视口高度：滚动只发生在 .ct-main-body 里。
+     写成 min-height: 100vh 会被内容撑高，然后 document 接管滚动 ——
+     顶栏、侧栏、面包屑都会跟着滚走，且弹窗锁 body 时滚动条消失引起宽度抖动。 */
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
   background: var(--color-bg);
 }
 
@@ -331,6 +337,8 @@ body,
   flex: 1 1 auto;
   flex-direction: column;
   min-width: 0;
+  /* flex 子项默认 min-height: auto，不写 0 就会被内容撑开，滚动条又会跑回 document */
+  min-height: 0;
   background: var(--color-bg);
 }
 
@@ -360,9 +368,14 @@ body,
 }
 
 /* 内容区留白：上下 32 / 左右 40（与规范 .content 同口径） */
+/* 内容区是唯一的滚动容器：顶栏 / 侧栏 / 面包屑固定，只有这里滚。
+   scrollbar-gutter: stable 让滚动条位置常驻 —— 弹窗打开锁 body 时宽度不变，避免整页横向抖动。 */
 .ct-main-body {
   flex: 1 1 auto;
   min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
   padding: var(--space-7) var(--space-8) var(--space-8);
 }
 

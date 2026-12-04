@@ -4198,3 +4198,29 @@ pm run skills:fix）
 - 第一次 `git push/fetch` 报 `OpenSSL SSL_connect: SSL_ERROR_SYSCALL`：全局 `http.proxy=127.0.0.1:10808` 对 `gitlab.staq360.com`、`github.com` 都不转发。用 `git -c http.proxy= -c https.proxy=` 绕过即可；若要长期生效可加 `git config --global http.https://<host>/.proxy ""`。
 - `git ls-files` 默认把中文路径转义成 `\346\226\271` 八进制，PowerShell 的 `Test-Path` 会直接报「路径非法」。仓库级 `git config core.quotepath false` 解决。
 - `git rm --pathspec-from-file` 读到带 BOM 的 UTF-8 会把首行路径变成 `\.deploy_spec/...` 匹配失败；用 `System.Text.UTF8Encoding($false)` + NUL 分隔写文件才稳。
+
+## 2026-12-04（外壳）— 只有内容区滚 + 弹窗不改宽度（D-182）
+
+### 用户原话
+「滚动条的展示，需求是内容区进行内容滚动，目前顶部标题区，左侧目录都在跟随滚动……同时需要注意，滚动条不要因为弹窗的弹出而隐藏，导致打开弹窗和关闭弹窗，背景的内容宽度变化。」
+
+### 排查（实测数据）
+- `document.scrollHeight 2336 / clientHeight 768`：滚动落在 document 上。
+- 滚 800px 后：`.ct-hostbar` top=-800、`.ct-aside` top=-736、`.ct-main-head`（面包屑）top=-736 —— 顶栏、侧栏、面包屑全部被卷走。
+- 根因：`.ct-app { min-height: 100vh }` 被内容撑高；`.ct-main-body` 没有 `overflow-y`；flex 链上缺 `min-height: 0`。
+
+### 改了什么
+- `ct.css`：`.ct-app` → `height:100vh/100dvh + min-height:0 + overflow:hidden`；`.ct-main` 加 `min-height:0`；`.ct-main-body` 加 `min-height:0 + overflow-y:auto + scrollbar-gutter:stable`。
+- `OverlayShell.vue`：`lockBodyScroll` 记录并补 `padding-right = innerWidth - clientWidth`，解锁恢复；避免「锁 body → 滚动条消失 → 背景宽 15px」。
+- `global.css`：在 html/body reset 处写注释解释**为什么不加** `html { scrollbar-gutter: stable }`（整屏不滚的外壳会被永久挤窄）。
+- skill：`tb-ds-pages` §0.3 滚动归属段；`acceptance.md` §12（表格 + Console 脚本 + 判定 + 反例）；`tb-ds-components` §7-12；`verify-skill` 第 17 条断言。
+
+### 验证
+- 滚 900px：顶栏 top 0、侧栏 64、面包屑 64 **不变**；docScrollH = clientH = 768（document 不滚）。
+- 关闭 / 打开弹窗 / 再关闭：`clientW 799`、`offsetW 814`、滚动条 15、卡片 `left 250` 四组数字**完全一致**；`gutter` 恒为 `stable`。
+- ESC 关闭后 `body.style.overflow` 从 `hidden` 恢复为空值（锁计数正常释放）。
+- `verify-skill` 17 条断言通过；`verify-skill-examples` 交付件 0 问题。
+
+### 踩的坑
+- 用 `page.goto` 到**同一个 URL**（只有 hash 相同）不会重新加载，Vue 状态与 overlay 全留着 —— 以为「关闭后 body 仍 hidden 是泄漏」，其实是上一次测试的抽屉还开着。要验干净状态必须 `page.reload()`。
+- 第一次测「关闭」点了 `[role=dialog]` 里 aria-label 含「关闭」的按钮，没生效（按钮在可拖拽头部里被拦截）；改用 ESC 才关掉。自查时别只点一次就下结论。

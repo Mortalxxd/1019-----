@@ -2033,3 +2033,25 @@
   4. **skill**：`tb-ds-tokens` 新增 **§1.1.1 应用图标磁贴（唯一画法）** 并把原「装饰色」条目拆开——图标归磁贴、非图标装饰块才用 `-bg`/`-text`；`tb-ds-pages` §1.1-3 与自查第 24 条改成 `.app-icon is-<tone>`；`tb-ds-components` §5 反模式加一行；`acceptance.md` 增加「取 `backgroundImage` 必须是 linear-gradient、`color` 是白」的实测项；`verify-skill` 加第 16 条断言（tokens 必须写 `--app-tile-` / `.app-icon` / 上浅下深，pages 必须提 `.app-icon`）。
 - 未做（用户明确划界）：`src/低代码平台界面`（studio）的 `.st-app-icon` 不动；它引同一份 `--app-tile-*`，所以会跟着变深一点点，但类名与结构不动。
 - 遗留：参考图的紫/蓝偏亮（`#7C6AFE` / `#388BFD`），我方取 `--color-tag-purple-solid`（`#8E4EC6`）与 `blue`（`#1A66FF`），色相接近但明度略低——这是沿用既有色板的结果，若要完全对齐参考图需另立「磁贴专用色阶」，暂不做。
+
+## D-182 外壳滚动归属：只有内容区滚，且滚动条不因浮层而消失
+
+- 背景：用户指出交付件的「应用管理」是**整页滚**（顶栏、侧栏、面包屑跟着走），并要求「弹窗开关不能因滚动条消失而改变背景宽度」。
+- 实测（dev 5181，1024×768）：
+  - `document.scrollHeight 2336 / clientHeight 768` → document 在滚；
+  - 滚 800px 后 `.ct-hostbar` top = **-800**、`.ct-aside` top = -736、面包屑 top = -736 —— 三者全被卷走；
+  - 当天花板原因：`.ct-app { min-height: 100vh }`（被内容撑高）＋ `.ct-main-body` 没有 `overflow-y`。
+- 决策（三层骨架，缺一层就整页滚）：
+  1. 外壳：`height: 100vh; height: 100dvh; min-height: 0; overflow: hidden`（`.ct-app`）；
+  2. 中间 flex 层：`min-height: 0`（`.ct-main`；`.ct-body` 原本已有）；
+  3. 内容区：`flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-gutter: stable`（`.ct-main-body`）。
+- 滚动条抖动（第二个问题）：
+  - 内容区 `scrollbar-gutter: stable` → 筛选后列表变短、浮层打开时卡片宽度不变（实测 `clientW 799 / offsetW 814 / scrollbarW 15 / cardLeft 250` 在「关闭态 / 打开弹窗 / 再关闭」三态完全一致）；
+  - `OverlayShell.lockBodyScroll` 增加宽度补偿：锁前记录 `innerWidth - clientWidth`，锁时补 `padding-right`，解锁恢复原值（兜老浏览器与「整页真的会滚」的页面）；
+  - **明确不加** `html { scrollbar-gutter: stable }`：整屏不滚的外壳会被它永久挤窄 15px。这条取舍写在 `global.css` 该位置的注释里，防止后人又加回来。
+- 规范侧：
+  - `tb-ds-pages` §0.3 增加一段「滚动归属」（三层 + 反例 + 指向验收）；
+  - `references/acceptance.md` 新增 §12「外壳滚动归属与滚动条稳定」：三层表格、Console 实测脚本（判定 `docScrolls=false / fixed=true / gutter=stable`）、弹窗开关宽度比对、三条反例代码；
+  - `tb-ds-components` §7 加第 12 条：浮层已锁 body 并补偿 padding，页面不许再自己写 `body { overflow: hidden }`；
+  - `verify-skill` 第 17 条断言：§0.3 必须含 `100dvh` / `min-height: 0` / `scrollbar-gutter: stable`，acceptance 必须含 §12 与反例。
+- 顺带确认：`studio.css`（`.st-app` + `.st-content`）与 `app-shell`（`.app-shell`，数据底座复用）本来就是对的，只有交付件的 `ct-` 壳写错。

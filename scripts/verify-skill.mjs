@@ -76,6 +76,7 @@ const KNOWN_CHECKS = {
   14: '浮层 open 绑定',
   15: '块间距口径',
   16: '应用图标磁贴',
+  17: '外壳滚动归属',
 }
 
 for (const dir of skillDirs) {
@@ -306,6 +307,22 @@ for (const [re, label] of ICON_TILE_PARTS) {
   if (!re.test(tokensSkill)) fail('16', `tb-ds-tokens 缺少「${label}」——应用图标磁贴口径就断在这`)
 }
 if (!/\.app-icon/.test(pagesSkill)) fail('16', 'tb-ds-pages 没提 `.app-icon`（卡片图腾会退回浅底彩图标）')
+
+const acceptanceMdRest = path.join(SKILLS_DIR, 'tb-ds-pages/references/acceptance.md')
+if (fs.existsSync(acceptanceMdRest)) {
+  const acc = read(acceptanceMdRest)
+  if (!/外壳滚动归属/.test(acc)) fail('17', 'references/acceptance.md 缺少「外壳滚动归属与滚动条稳定」验收项')
+  if (!/scrollbar-gutter:\s*stable/.test(acc)) fail('17', 'acceptance.md 必须写明内容区 `scrollbar-gutter: stable`（否则开关弹窗宽度抖）')
+  if (!/min-height:\s*100vh/.test(acc)) fail('17', 'acceptance.md 必须点出 `min-height: 100vh` 这个错法（写成它就会整页滚）')
+}
+const shellScrollParts = [
+  [/100dvh/, '外壳 `height: 100dvh`'],
+  [/min-height:\s*0/, '中间层 `min-height: 0`'],
+  [/scrollbar-gutter:\s*stable/, '内容区 `scrollbar-gutter: stable`'],
+]
+for (const [re, label] of shellScrollParts) {
+  if (!re.test(pagesSkill)) fail('17', `tb-ds-pages §0.3 缺少「${label}」——外壳滚动归属写不全，顶栏侧栏就会跟着滚`)
+}
 
 /* ---------- 输出 ---------- */
 if (problems.length) {

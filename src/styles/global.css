@@ -550,6 +550,14 @@ body {
   padding: 0;
 }
 
+/* 说明：**不要**给 html 加 `scrollbar-gutter: stable`。
+   本仓库的外壳（`.app-shell` / `.ct-app`）是「锁视口高度 + 内容区自己滚」，html 本身不滚；
+   stable 会在不滚动的页面上也预留一条 15px 空白，等于把整个应用挤窄。
+   浮层锁 body 造成的宽度抖动改由两处解决：
+   ① 外壳内容区自己 `scrollbar-gutter: stable`（如 `.ct-main-body`）；
+   ② `OverlayShell` 锁滚动时按 `innerWidth - clientWidth` 补 `padding-right`。
+   只有在「整页真的会 document 滚动」的老页面里才用 `overflow-y: scroll` 强制常驻滚动条。 */
+
 body {
   background: var(--color-bg);
   color: var(--color-text-1);

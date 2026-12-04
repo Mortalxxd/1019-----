@@ -15,19 +15,29 @@ const FOCUSABLE_SELECTOR = [
   '[tabindex]:not([tabindex="-1"])',
 ].join(',')
 
-/* 多个浮层嵌套时只锁一次，全部关闭后恢复原值 */
+/* 多个浮层嵌套时只锁一次，全部关闭后恢复原值。
+   锁体滚动时**必须补回滚动条宽度**：否则滚动条消失 → 背景内容宽 15px，
+   开/关弹窗整页横向抖一下（典型 UX 缺陷）。`html { scrollbar-gutter: stable }`
+   已经留了位子，这里的 gap 会是 0；老浏览器/未启用 gutter 时靠 padding 兜底。 */
 let lockCount = 0
 let originalOverflow = ''
+let originalPaddingRight = ''
 
 function lockBodyScroll() {
   if (lockCount === 0) {
+    const gutter = window.innerWidth - document.documentElement.clientWidth
     originalOverflow = document.body.style.overflow
+    originalPaddingRight = document.body.style.paddingRight
     document.body.style.overflow = 'hidden'
+    if (gutter > 0) document.body.style.paddingRight = `${gutter}px`
   }
   lockCount += 1
   return () => {
     lockCount = Math.max(0, lockCount - 1)
-    if (lockCount === 0) document.body.style.overflow = originalOverflow
+    if (lockCount === 0) {
+      document.body.style.overflow = originalOverflow
+      document.body.style.paddingRight = originalPaddingRight
+    }
   }
 }
 

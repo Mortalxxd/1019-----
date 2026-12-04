@@ -181,6 +181,65 @@ grep -noE 'icon="[a-z0-9-]+"' <生成的页面>      # 逐个对照 icons.md
 
 ---
 
+## 12. 外壳滚动归属与滚动条稳定
+
+**要的效果**：顶栏、侧栏、面包屑**永远不动**，只有内容区滚；开/关弹窗时背景宽度**一像素都不变**。
+
+### 12.1 三层缺一层就整页滚
+
+| 层 | 必须写 | 写错的后果 |
+| --- | --- | --- |
+| 外壳（`.app-shell` / `.xx-app`） | `height: 100vh; height: 100dvh; overflow: hidden` | 写成 `min-height: 100vh` → 内容把外壳撑高，`document` 接管滚动，顶栏侧栏一起滚走（**这是最常见的错法**） |
+| 中间 flex 层（body / main） | `min-height: 0`（必要时加 `overflow: hidden`） | flex 子项默认 `min-height: auto` 不收缩，内容照样把外壳撑开 |
+| 内容区（唯一滚动容器） | `flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-gutter: stable` | 缺 `gutter` → 筛选后列表变短、开弹窗时卡片横向跳 15px |
+
+### 12.2 实测脚本（粘进 Console）
+
+```js
+(() => {
+  const pick = (s) => { const el = document.querySelector(s); return el ? Math.round(el.getBoundingClientRect().top) : null; };
+  const scroller = [...document.querySelectorAll('*')].find((el) => {
+    const cs = getComputedStyle(el);
+    return /auto|scroll/.test(cs.overflowY) && el.scrollHeight > el.clientHeight + 1 && el.clientHeight > 200;
+  });
+  if (!scroller) return '⚠️ 找不到内容区滚动容器：滚动多半落在 document 上';
+  const before = { docScrollH: document.documentElement.scrollHeight, docClientH: document.documentElement.clientHeight, topbar: pick('header, .topbar, .ct-hostbar, .st-header'), aside: pick('aside, .ct-aside, .st-side'), crumb: pick('.ct-main-head, .st-crumb') };
+  scroller.scrollTop = 800;
+  const after = { topbar: pick('header, .topbar, .ct-hostbar, .st-header'), aside: pick('aside, .ct-aside, .st-side'), crumb: pick('.ct-main-head, .st-crumb'), width: scroller.clientWidth };
+  const docScrolls = before.docScrollH > before.docClientH + 1;
+  const fixed = after.topbar === before.topbar && after.aside === before.aside && after.crumb === before.crumb;
+  return { docScrolls, fixed, before, after, gutter: getComputedStyle(scroller).scrollbarGutter };
+})()
+```
+
+**判定**：
+- `docScrolls` 必须是 **false**（整页不滚）；
+- `fixed` 必须是 **true**（顶栏 / 侧栏 / 面包屑 top 不变）；
+- `gutter` 必须是 `stable`。
+
+### 12.3 弹窗开关不抖动
+
+打开任意弹窗，再关掉，两次都取 `document.body.clientWidth` 与主内容容器的 `clientWidth` + 子卡片 `left`：**三个数必须完全一致**。
+
+- 内容区已 `scrollbar-gutter: stable`，且外壳锁高（document 不滚）→ 锁 body 不会让任何东西变宽。
+- **不要**给 `html` 加 `scrollbar-gutter: stable`：整屏不滚的外壳会被它永久挤窄 15px（本仓库踩过，见 `global.css` 该位置的注释）。
+- 页面**不要**自己写 `body { overflow: hidden }` 锁滚动：`OverlayShell` 已经按 `innerWidth - clientWidth` 补 `padding-right`，自己再写一套会和它打架。
+
+### 12.4 已知反例（照抄就会错）
+
+```css
+/* ❌ 外壳被内容撑高，滚动条跑到 document 上 */
+.xx-app { min-height: 100vh; }
+
+/* ❌ 中间层没写 min-height: 0，flex 不收缩 */
+.xx-main { flex: 1 1 auto; }
+
+/* ❌ 内容区会滚，但滚动条出现/消失时宽度会跳 */
+.xx-main-body { overflow-y: auto; }
+```
+
+---
+
 ## 不通过时怎么反馈（给我 / 给 AI）
 
 把这条贴回去即可：

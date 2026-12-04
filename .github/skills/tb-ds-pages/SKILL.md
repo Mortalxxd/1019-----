@@ -87,6 +87,8 @@ npm run skills:check-page -- --dir <交付页面目录> --against .page-inventor
 
 判据：**外壳里出现 `48px`、`216px` 这类自造尺寸，或顶栏用主色实底当选中态，就是写错**。
 
+**滚动归属（写错就整页滚，顶栏与侧栏一起跑）：** 外壳 `height: 100vh; height: 100dvh; overflow: hidden`；中间 flex 层 `min-height: 0`；内容区（唯一滚动容器）`flex: 1 1 auto; min-height: 0; overflow-y: auto; scrollbar-gutter: stable`。写成 `min-height: 100vh` 就是这条最常见的错——内容把外壳撑高，document 接管滚动。逐项验收与实测脚本见 `references/acceptance.md` §12。
+
 **侧栏 vs 全局菜单，二选一（别两套叠着上）：**
 
 | 一级目录的形态 | 用什么 | 例 |
@@ -98,7 +100,7 @@ npm run skills:check-page -- --dir <交付页面目录> --against .page-inventor
 
 **一级目录多到放不下时：** 少于 8 个正常排布；8 个及以上或窄屏，用**横向滚动 + 右缘 32px 渐隐**（`mask-image: linear-gradient(to right, black calc(100% - 32px), transparent)`，mask 只用不透明度通道，`black` 不算配色），或把末尾几项折进「更多」。**禁止硬切**——半截字（`应F`）比溢出更像坏了。
 
-> 侧栏 210 是**业务后台**口径。规范站自己的文档导航是 `--doc-sidebar-width`（268），因为它要放「中文名 + 英文名」双语标签（如「日期区间 DateRangePicker」），210 下实测 20 项被截断。**不要把文档站的 268 抄到业务后台上**，也不要把 210 套到文档站。
+> 侧栏 210 是**业务后台**口径；规范站自己的文档导航是 `--doc-sidebar-width`（268），别互相抄。
 
 ### 0.4 基础 reset 和字体：**别再手抄，组件库已经带**
 
@@ -223,7 +225,6 @@ const filtered = computed(() =>
 **症状**：两个内容块之间**贴死 0px**——按钮行压在上一个输入框底边上、结果框贴着「执行试算」按钮、说明段顶着表单。**成因**：容器自己没有纵向间距，靠子元素的 `margin` 顶开；而 reset 已把 `h1~h6 / p / pre` 的 margin 归零，组件根（`Textarea`、`DataTable` 这类多根组件）也不继承外部 `margin` —— 于是「有 margin 的碰巧有间距，没 margin 的立刻贴死」，同一页里一半正常一半 0px。
 
 **写法**：
-
 ```vue
 <!-- 竖排多块：父级给 gap，子元素一律不带 margin -->
 <div class="stack-tight">        <!-- 12px；跨区块用 .stack(16) / .stack-loose(24) -->
@@ -236,7 +237,6 @@ const filtered = computed(() =>
 1. **间距只写在容器上**：`.stack`（16，区块之间）/ `.stack-tight`（12，区块内元素）/ `.stack-loose`（24，大区段）。三个类都自带 `display:flex; flex-direction:column`，单独用即可。节奏三档：页头 → 首个卡片 24、卡片之间 24、卡片内区块 16、区块内元素 12。
 2. **`gap` 只管「行列之间」，管不到列内部**。`grid-template-columns: repeat(auto-fit, …)` 的多列布局里，每一列如果自己还堆了「标题 + 输入 + 按钮行 + 结果」，**那一列也要 `class="stack-tight"`**——本次事故就是这样：外层 `gap: 12px` 看着有间距，列内四块全贴死。
 3. **禁止三种拼法**：子元素 `margin-top` / `margin-bottom`；给组件传 `style="margin-*"`（多根组件吞 attrs，静默失效）；`> * + *` 或 `+ *` 批量加 margin（一处改动波及全站，与 reset 打架）。只有「贴边框的微调」（如单元格副行 `margin: 0`）才允许写 margin——判断标准是「这块留白属于块与块的关系吗」，是就必须走 gap。
-
 **自检**：从上往下扫一遍，凡是「按钮行 / 结果区 / 说明段 / 第二个输入框」紧贴上边界的地方，就是漏了父级 gap。批量扫法见 `references/acceptance.md` 的「间距体检」脚本。
 
 ## 1. 七类页面 → 组件映射

@@ -213,6 +213,7 @@ const keyword = ref('')
 9. **`Dropdown` 的触发器是 `<span role="button">`**：不要在里面再放 `<Button>`（会渲染出两层按钮，快照里出现两个同名可点区域）。放 `<span>` + `<Icon name="…" />`。
 10. **`Tabs` 的页签项不接受拖放**：原型「把卡片拖到页签上改归属」需要另起一个 drop 区（页签外面套容器监听 `dragover`/`drop`），`Tabs` 本身没有这个能力。
 11. **枚举不是缺口，是有语义的**：`Tag` 的 10 个色调各绑一个业务语义（见下面 §7.1），**没有「中性灰」这一档**——「历史 / 已归档 / 只读 / 草稿」用 `lime`，不要新造色调；`Alert` 的「信息」档就是 `tone="primary"`（规范站 Alert 页的 4 档写的是 primary/success/warning/danger，第一档标「信息」），**没有 `info`**。
+12. **浮层会锁 `body` 滚动**（`OverlayShell` 内部 `overflow: hidden`）：它已按 `innerWidth - clientWidth` 补 `padding-right` 防宽度抖，**页面不要再自己写 `body { overflow: hidden }`**——两套锁会互相覆盖，关弹窗时恢复错值。页面要避免背景抖动，正确做法是外壳锁高 + 内容区 `scrollbar-gutter: stable`（见 `tb-ds-pages` §0.3）。
 
 ### 7.1 标签色调 = 业务语义（先按语义选，别按颜色偏好选）
 

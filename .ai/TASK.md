@@ -1075,3 +1075,13 @@ ode_modules 被 pnpm 剪包（typescript / vue-tsc / vite 等进了 .ignored）�
 - skill：`tb-ds-tokens` §1.1.1（唯一画法）+ 装饰色拆分；`tb-ds-pages` §1.1-3 / 自查 24；`tb-ds-components` §5；`acceptance.md` 实测项；`verify-skill` 第 16 条断言。
 - 待验收（我的应用 / 产品管理 / 应用管理卡片墙 / 详情 hero / 代码接入弹窗）。
 - ✅ **首次纳入版本管理（2026-12-04 13:20）**：`f1e4bf1` 已推送，983 文件 / 33.2 MB，交付物入库；`dist/`、`.deploy_spec/` 已从索引清除并加入 `.gitignore`。
+
+### 状态（2026-12-04 13:55）· 第十八轮：外壳滚动归属 + 滚动条稳定（D-182）
+
+- 实测：交付件整页滚（docScrollH 2336 / clientH 768），滚 800px 后顶栏 top -800、侧栏与面包屑 -736。
+- 根因：`.ct-app { min-height: 100vh }` + `.ct-main-body` 无 `overflow-y`；`min-height: auto` 的 flex 链把外壳撑开。
+- 修：三层骨架（外壳 `100dvh + overflow:hidden`、中间层 `min-height:0`、内容区 `overflow-y:auto + scrollbar-gutter:stable`）。
+- 弹窗抖动：`OverlayShell` 锁 body 时按 `innerWidth - clientWidth` 补 `padding-right`；明确不加 `html { scrollbar-gutter: stable }`（会把整屏外壳挤窄 15px）。
+- 实测三态（关闭 / 开弹窗 / 再关闭）：clientW 799 / offsetW 814 / 滚动条 15 / 卡片 left 250 完全一致。
+- skill：§0.3 滚动归属段 + acceptance §12（含脚本与反例）+ components §7-12 + verify-skill 第 17 条断言。
+- 待验收。

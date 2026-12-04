@@ -2,7 +2,7 @@
 
 > **本文件由 `scripts/build-skill-tokens.mjs` 生成，不要手改。**
 > 唯一真源：`src/styles/global.css`；由 `npm run skills:build` 生成，改动请改源码后重跑
-> 源码指纹：`sha1:a373cf44446d`
+> 源码指纹：`sha1:7dbcb5ae5d91`
 > 规模：亮色 **236** 个变量 / 暗色覆盖 **119** 条
 
 ## 0. 用法硬规则

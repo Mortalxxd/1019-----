@@ -2,7 +2,7 @@
 
 > **本文件由 `scripts/build-skill-index.mjs` 生成，不要手改。**
 > 来源：`packages/ds-vue/src/index.ts` + 87 个 SFC + `vue/src/data/nav.ts` + `vue/src/pages/registry.ts`；由 `npm run skills:build` 生成
-> 源码指纹：`sha1:66a22499dde7`
+> 源码指纹：`sha1:7ee7dcf6cc04`
 > 规模：**83** 个组件从 barrel 导出（另有 0 个仅深路径可用、4 个内部件）/ **500** 个 props / **48** 个组件有 emits / **3** 个组件有 v-model
 
 ## 0. 导入方式
