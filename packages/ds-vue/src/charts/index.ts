@@ -1,0 +1,6 @@
+export { default as Chart } from '../components/Chart.vue'
+export { CHART_HEIGHTS } from './token'
+export type { ChartThemeName } from './token'
+export type { ChartType, ChartDatum } from './spec'
+export { buildChartSpec } from './spec'
+export { chartPalette, chartPaletteDark } from '../data/colors'

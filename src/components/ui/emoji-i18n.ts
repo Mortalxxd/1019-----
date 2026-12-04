@@ -1,0 +1,30 @@
+/** 表情面板中文词条，键名与组件内部使用的 i18n 结构一致 */
+export const emojiI18n = {
+  categories: {
+    activity: '活动',
+    custom: '自定义',
+    flags: '旗帜',
+    foods: '食物与饮品',
+    frequent: '经常使用',
+    nature: '动物与自然',
+    objects: '物品',
+    people: '表情与人物',
+    places: '出行与地点',
+    symbols: '符号',
+  },
+  clear: '清除',
+  pick: '选择一个表情',
+  search: '搜索表情',
+  searchNoResultsSubtitle: '没有找到相关表情',
+  searchNoResultsTitle: '换个关键词试试',
+  searchResult: '搜索结果',
+  skins: {
+    '1': '默认',
+    '2': '浅色',
+    '3': '中等偏浅',
+    '4': '中等',
+    '5': '中等偏深',
+    '6': '深色',
+    choose: '选择默认肤色',
+  },
+};

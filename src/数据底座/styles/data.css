@@ -1,0 +1,1559 @@
+/* 数据底座：外壳、页面骨架与平台专属组合（颜色/字号/圆角全部引用语义变量） */
+
+.db-shell {
+  background: var(--color-bg);
+}
+
+/* ---------------- 左侧目录 ---------------- */
+.db-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 20px;
+  padding-bottom: 16px;
+}
+
+.db-side-caption {
+  padding: 0 12px;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: 1.6;
+}
+
+/* 旧版后台界面（legacy 入口）仍用它；交付站已改用 <Menu> 的 .ds-menu-item */
+.db-nav-item {
+  height: 36px;
+  padding: 0 14px;
+  line-height: 36px;
+}
+
+.db-side-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+  padding: 12px 14px 0;
+  border-top: 1px solid var(--color-border-1);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: 1.6;
+}
+
+/* ---------------- 内容区 ---------------- */
+.db-main {
+  position: relative;
+  min-width: 0;
+}
+
+.content.db-content {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.db-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.db-page-head-main {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.db-page-title {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-3);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+}
+
+.db-page-desc {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: 1.6;
+}
+
+.db-page-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+}
+
+/* ---------------- 指标卡 ---------------- */
+.db-stat-row {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 16px;
+}
+
+/* 工作台页头插画：铺在内容区右上角，指标卡在其上方遮挡一部分 */
+.db-workbench {
+  position: relative;
+  isolation: isolate;
+}
+
+.db-workbench-hero {
+  position: absolute;
+  z-index: 0;
+  top: -16px;
+  right: 100px;
+  width: min(40%, 1180px);
+  pointer-events: none;
+  mask-image: linear-gradient(to left, #000 64%, transparent 100%);
+}
+
+.db-workbench-hero img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+:root[data-theme='dark'] .db-workbench-hero {
+  opacity: 0.55;
+}
+
+/* 工作台：四个区块标题 18px；空态铺满卡片、去掉灰底与虚线外框；标题与说明间距 4px */
+.db-workbench .lc-card {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.db-workbench .lc-card-head {
+  margin-bottom: 12px;
+}
+
+.db-workbench .lc-card-title {
+  font-size: calc(var(--font-size-body) + 4px);
+}
+
+.db-workbench .lc-empty {
+  flex: 1 1 auto;
+  gap: 0;
+  border: 0;
+  background: transparent;
+}
+
+.db-workbench .lc-empty-illustration {
+  display: inline-flex;
+  margin-bottom: 8px;
+}
+
+.db-workbench .lc-empty-illustration img {
+  display: block;
+  width: 64px;
+  height: 64px;
+}
+
+.db-workbench .lc-empty strong {
+  margin-bottom: 4px;
+}
+
+.db-workbench .lc-empty .ds-btn {
+  margin-top: 12px;
+}
+
+.db-workbench > :not(.db-workbench-hero) {
+  position: relative;
+  z-index: 1;
+}
+
+.db-stat {
+  text-decoration: none;
+}
+
+.dsc.db-stat {
+  border-color: var(--color-border-1);
+  gap: 0;
+}
+
+.db-stat .dsc-value {
+  font-size: var(--font-size-title-3);
+}
+
+.db-stat .dsc-sub {
+  margin-top: 8px;
+}
+
+.db-stat:hover {
+  border-color: var(--color-primary-border-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.db-stat .dsc-head {
+  align-items: flex-start;
+}
+
+.db-stat-icon {
+  display: inline-flex;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  margin: -6px -2px -6px 0;
+}
+
+.db-stat-icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.db-stat .dsc-value.is-warning {
+  color: var(--color-warning-text);
+}
+
+/* ---------------- 区块 ---------------- */
+.db-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.db-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.db-search {
+  width: 240px;
+}
+
+.db-filter {
+  width: 168px;
+}
+
+.db-toolbar-end {
+  flex: 1;
+}
+
+.db-count {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+/* 仪表盘卡片内的空态收窄，避免单条「暂无…」撑出半屏 */
+.db-columns .lc-empty {
+  min-height: 148px;
+  padding: 20px 16px;
+}
+
+.db-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.db-muted {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: 1.6;
+}
+
+.db-hint {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  line-height: 1.6;
+}
+
+.db-hint > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--color-primary-solid);
+}
+
+/* ---------------- 表格通用件（固定列 / 省略 / 分页 / 行操作菜单） ---------------- */
+
+.db-table-wrap {
+  overflow-x: auto;
+}
+
+/* 文本列统一省略：内容包一层 span，超出用省略号，悬停由 title 展示全文。
+   必须是 inline-block 而不是 block：block 会占满整行并贴在单元格**左侧**，
+   于是右对齐列（数字、得分）的文字停在「内容区左边 + max-width」处，
+   与表头的右对齐位置错开一整段留白；inline-block 跟随单元格的 text-align，
+   左/中/右对齐都能与表头严格对齐。 */
+.db-cell-ellipsis {
+  display: inline-block;
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* 操作列不参与省略，按钮始终左对齐 */
+.db-table-wrap .ds-table td.is-right .ds-table-actions,
+.db-table-wrap .ds-table td.is-right .db-cell-actions {
+  display: flex;
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+.ds-table-empty {
+  padding: 48px 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-body);
+  text-align: center;
+}
+
+.db-pager {
+  margin-top: 16px;
+}
+
+.db-row-menu {
+  position: fixed;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  min-width: 168px;
+  padding: 4px;
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.db-row-menu > button {
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.db-row-menu > button:hover {
+  background: var(--color-fill-2);
+}
+
+.db-row-menu > button.is-danger {
+  color: var(--color-danger-text);
+}
+
+.lc-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-3);
+  cursor: pointer;
+}
+
+.lc-menu-trigger:hover {
+  background: var(--color-fill-2);
+  color: var(--color-text-1);
+}
+
+/* ---------------- 数据源 ---------------- */
+.db-source-table .db-row {
+  cursor: pointer;
+}
+
+/* 表格：单元格不换行（与中台表格规范一致），只有字段清单列允许换行 */
+.content.db-content .ds-table td {
+  white-space: nowrap;
+}
+
+.db-link {
+  padding: 0;
+  font-weight: var(--font-weight-medium);
+}
+
+/* 表格行内文字操作去掉按钮左右内边距（与中台表格里的链接式操作一致），避免操作列过宽 */
+.content.db-content .ds-table .db-link {
+  padding: 0;
+}
+
+.db-detail {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.db-detail-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.db-section-title {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+/* 字段与类型是唯一允许换行的列：长字段清单必须能读全。
+   特异性必须压过上面的 `.content.db-content .ds-table td`（0,3,1），
+   否则 nowrap 会赢：字段清单被拉成一行、溢出到「字段数」列上，
+   并把滚动容器撑到远超表格实际宽度，右侧留出大片空白。 */
+.content.db-content .ds-table td.db-fields {
+  max-width: 460px;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.6;
+}
+
+/* ---------------- 表单与弹窗 ---------------- */
+.db-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 20px;
+}
+
+.db-form-full {
+  grid-column: 1 / -1;
+}
+
+.db-test {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.db-test-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------------- 编排节点 ---------------- */
+.db-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.db-flow-node {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-2);
+}
+
+.db-flow-node-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.db-flow-node-head strong {
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.db-flow-step {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--color-primary-bg-subtle);
+  color: var(--color-primary-text);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ---------------- 占位页 ---------------- */
+.db-plan {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.db-plan li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.db-plan svg {
+  color: var(--color-success-text);
+}
+
+/* ---------------- 分类 chips ---------------- */
+.db-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.db-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border-1);
+  border-radius: 999px;
+  background: var(--color-bg-2);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  cursor: pointer;
+}
+
+.db-chip:hover {
+  border-color: var(--color-primary-border-hover);
+  color: var(--color-primary-text);
+}
+
+.db-chip.is-active {
+  border-color: var(--color-primary-solid);
+  background: var(--color-primary-bg-subtle);
+  color: var(--color-primary-text);
+}
+
+.db-chip-count {
+  color: var(--color-text-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.db-chip.is-active .db-chip-count {
+  color: var(--color-primary-text);
+}
+
+/* ---------------- 主从布局（左列表 + 右详情） ---------------- */
+.db-master-detail {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.db-master-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.db-dataset-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: -4px;
+}
+
+.db-dataset-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: var(--radius-md);
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  cursor: pointer;
+}
+
+.db-dataset-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.db-dataset-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.db-dataset-item:hover {
+  background: var(--color-fill-1);
+}
+
+.db-dataset-item.is-active {
+  background: var(--color-primary-bg-subtle);
+  color: var(--color-primary-text);
+}
+
+.db-dataset-item input[type='checkbox'] {
+  width: 14px;
+  height: 14px;
+  accent-color: var(--color-primary-solid);
+}
+
+.db-dataset-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: var(--font-weight-medium);
+}
+
+.db-dataset-count {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  white-space: nowrap;
+}
+
+.db-dataset-desc {
+  margin: 0 0 12px;
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  line-height: 1.7;
+}
+
+.db-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin-bottom: 12px;
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.db-facts i {
+  margin-right: 6px;
+  color: var(--color-text-3);
+  font-style: normal;
+}
+
+.db-dataset-actions {
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border-1);
+}
+
+.db-dataset-note {
+  margin: 10px 0 0;
+}
+
+.db-table-ops {
+  white-space: nowrap;
+  text-align: center;
+}
+
+.db-table-ops .ds-btn + .ds-btn {
+  margin-left: 8px;
+}
+
+/* 固定列背景统一由 pages.css 的 `.ds-table td/th.is-fixed-right` 负责（td 白底、th 灰底）。
+   这里**不能**再整列改背景：`.content.db-content .ds-table .is-fixed-right` 的特异性
+   高于 `.ds-table th.is-fixed-right`，会把操作列表头从 --color-bg-4 顶成背景色，
+   导致「操作」表头与其它灰色表头不一致。 */
+
+/* ---------------- 弹窗内的补充组合 ---------------- */
+.db-textarea {
+  min-height: 72px;
+  padding: 8px 12px;
+  resize: vertical;
+  line-height: 1.6;
+}
+
+.db-form-gap {
+  margin-top: 16px;
+}
+
+.db-dialog-actions {
+  justify-content: flex-end;
+  margin-top: 16px;
+}
+
+.db-read-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+}
+
+.db-grant-tabs {
+  margin-bottom: 12px;
+}
+
+.db-grant-toolbar {
+  margin-bottom: 12px;
+}
+
+.db-inline-form {
+  margin-top: 16px;
+  padding: 16px;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-2);
+}
+
+/* 三条新增路径 */
+.db-path-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.db-path-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-2);
+  color: var(--color-text-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.db-path-card:hover {
+  border-color: var(--color-primary-border-hover);
+}
+
+.db-path-card.is-active {
+  border-color: var(--color-primary-solid);
+  background: var(--color-primary-bg-subtle);
+}
+
+.db-path-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.db-path-desc {
+  font-size: var(--font-size-caption);
+  line-height: 1.6;
+}
+
+.db-path-meta {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: 1.6;
+}
+
+/* 关系图谱：交互画布 */
+.db-graph-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.db-graph-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.db-graph-search {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 240px;
+  height: 32px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-white);
+  color: var(--color-text-3);
+}
+
+.db-graph-search input {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--color-text-1);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+}
+
+.db-graph-search input::placeholder {
+  color: var(--color-text-4);
+}
+
+.db-graph-matches {
+  position: absolute;
+  z-index: 20;
+  top: 38px;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin: 0;
+  padding: 4px;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+  box-shadow: var(--shadow-hover);
+  list-style: none;
+}
+
+.db-graph-matches button {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 6px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-1);
+  font-family: inherit;
+  font-size: var(--font-size-caption);
+  text-align: left;
+  cursor: pointer;
+}
+
+.db-graph-matches button:hover {
+  background: var(--color-hover-bg);
+  color: var(--color-primary-solid);
+}
+
+.db-graph-matches small {
+  flex: none;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.db-graph-zoom {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-white);
+}
+
+.db-graph-zoom button {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 26px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--color-text-2);
+  cursor: pointer;
+}
+
+.db-graph-zoom button:hover {
+  background: var(--color-hover-bg);
+  color: var(--color-primary-solid);
+}
+
+.db-graph-zoom span {
+  min-width: 44px;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  text-align: center;
+}
+
+.db-graph-stage {
+  position: relative;
+  height: 420px;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background-color: var(--color-bg-2);
+  background-image: radial-gradient(var(--color-fill-4) 1px, transparent 0);
+  background-size: 16px 16px;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+
+.db-graph-stage:active {
+  cursor: grabbing;
+}
+
+.db-graph-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 主题域分组 */
+.db-graph-group rect {
+  fill: var(--color-tag-blue-bg);
+  fill-opacity: 0.45;
+  stroke: var(--color-tag-blue-border);
+  stroke-dasharray: 5 4;
+  stroke-width: 1;
+}
+
+.db-graph-group text {
+  fill: var(--color-tag-blue-text);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+.db-graph-group.is-green rect { fill: var(--color-tag-green-bg); stroke: var(--color-tag-green-border); }
+.db-graph-group.is-green text { fill: var(--color-tag-green-text); }
+.db-graph-group.is-purple rect { fill: var(--color-tag-purple-bg); stroke: var(--color-tag-purple-border); }
+.db-graph-group.is-purple text { fill: var(--color-tag-purple-text); }
+.db-graph-group.is-amber rect { fill: var(--color-tag-amber-bg); stroke: var(--color-tag-amber-border); }
+.db-graph-group.is-amber text { fill: var(--color-tag-amber-text); }
+.db-graph-group.is-red rect { fill: var(--color-tag-red-bg); stroke: var(--color-tag-red-border); }
+.db-graph-group.is-red text { fill: var(--color-tag-red-text); }
+.db-graph-group.is-cyan rect { fill: var(--color-tag-cyan-bg); stroke: var(--color-tag-cyan-border); }
+.db-graph-group.is-cyan text { fill: var(--color-tag-cyan-text); }
+
+/* 节点卡片 */
+.db-graph-node {
+  cursor: pointer;
+  outline: none;
+}
+
+.db-graph-node .db-graph-card {
+  fill: var(--color-bg-white);
+  stroke: var(--color-border-1);
+  stroke-width: 1;
+}
+
+.db-graph-node:hover .db-graph-card {
+  stroke: var(--color-primary-border-hover);
+}
+
+.db-graph-node:focus-visible .db-graph-card {
+  stroke: var(--color-primary-solid);
+  stroke-width: 2;
+}
+
+.db-graph-node.is-selected .db-graph-card {
+  stroke: var(--color-primary-solid);
+  stroke-width: 2;
+  fill: var(--color-primary-bg-subtle);
+}
+
+.db-graph-node .db-graph-avatar {
+  fill: var(--color-tag-blue-bg);
+  stroke: var(--color-tag-blue-border);
+}
+
+.db-graph-node .db-graph-avatar-text {
+  fill: var(--color-tag-blue-text);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-semibold);
+  text-anchor: middle;
+}
+
+.db-graph-node .db-graph-title {
+  fill: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.db-graph-node .db-graph-meta,
+.db-graph-node .db-graph-badge {
+  fill: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.db-graph-node.is-green .db-graph-avatar { fill: var(--color-tag-green-bg); stroke: var(--color-tag-green-border); }
+.db-graph-node.is-green .db-graph-avatar-text { fill: var(--color-tag-green-text); }
+.db-graph-node.is-purple .db-graph-avatar { fill: var(--color-tag-purple-bg); stroke: var(--color-tag-purple-border); }
+.db-graph-node.is-purple .db-graph-avatar-text { fill: var(--color-tag-purple-text); }
+.db-graph-node.is-amber .db-graph-avatar { fill: var(--color-tag-amber-bg); stroke: var(--color-tag-amber-border); }
+.db-graph-node.is-amber .db-graph-avatar-text { fill: var(--color-tag-amber-text); }
+.db-graph-node.is-red .db-graph-avatar { fill: var(--color-tag-red-bg); stroke: var(--color-tag-red-border); }
+.db-graph-node.is-red .db-graph-avatar-text { fill: var(--color-tag-red-text); }
+.db-graph-node.is-cyan .db-graph-avatar { fill: var(--color-tag-cyan-bg); stroke: var(--color-tag-cyan-border); }
+.db-graph-node.is-cyan .db-graph-avatar-text { fill: var(--color-tag-cyan-text); }
+
+.db-graph-node.is-dim {
+  opacity: 0.4;
+}
+
+/* 关系连线 */
+.db-graph-edge-hit {
+  fill: none;
+  stroke: transparent;
+  stroke-width: 14;
+}
+
+.db-graph-edge-line {
+  fill: none;
+  stroke: var(--color-primary-solid);
+  stroke-opacity: 0.8;
+  stroke-width: 1.6;
+}
+
+.db-graph-edge.is-weak .db-graph-edge-line {
+  stroke: var(--color-warning-solid);
+  stroke-opacity: 0.9;
+  stroke-dasharray: 6 4;
+}
+
+.db-graph-edge.is-focus .db-graph-edge-line {
+  stroke: var(--color-primary-solid);
+  stroke-opacity: 1;
+  stroke-width: 2.4;
+}
+
+.db-graph-edge.is-weak.is-focus .db-graph-edge-line {
+  stroke: var(--color-warning-text);
+}
+
+.db-graph-edge.is-dim {
+  opacity: 0.32;
+}
+
+.db-graph-edge-label rect {
+  fill: var(--color-bg-white);
+  stroke: var(--color-border-1);
+  stroke-width: 1;
+}
+
+.db-graph-edge-label text {
+  fill: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  text-anchor: middle;
+}
+
+.db-graph-edge-label.is-focus rect {
+  stroke: var(--color-primary-border);
+}
+
+.db-graph-edge-label.is-focus text {
+  fill: var(--color-primary-text);
+  font-weight: var(--font-weight-medium);
+}
+
+/* 图例与状态 */
+.db-graph-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.db-graph-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.db-graph-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.db-graph-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-tag-blue-solid);
+}
+
+.db-graph-dot.is-green { background: var(--color-tag-green-solid); }
+.db-graph-dot.is-purple { background: var(--color-tag-purple-solid); }
+.db-graph-dot.is-amber { background: var(--color-tag-amber-solid); }
+.db-graph-dot.is-red { background: var(--color-tag-red-solid); }
+.db-graph-dot.is-cyan { background: var(--color-tag-cyan-solid); }
+
+.db-graph-status {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* 选中表详情 */
+.db-graph-detail {
+  margin-top: 14px;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.db-graph-detail-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--color-border-1);
+  background: var(--color-fill-1);
+}
+
+.db-graph-detail-head strong {
+  margin-right: 8px;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.db-graph-detail-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0;
+}
+
+.db-graph-detail-fields,
+.db-graph-detail-links {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 0;
+  padding: 12px 14px;
+  list-style: none;
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.db-graph-detail-links {
+  border-left: 1px solid var(--color-border-1);
+}
+
+.db-graph-detail-fields li,
+.db-graph-detail-links li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.db-graph-detail-fields code,
+.db-graph-detail-fields small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.db-graph-pk {
+  padding: 0 4px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-bg-subtle);
+  color: var(--color-primary-text);
+  font-size: var(--font-size-caption);
+}
+
+/* ---------------- 语义与指标 ---------------- */
+.db-segment {
+  align-self: flex-start;
+}
+
+.db-semantic {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+  align-items: start;
+}
+
+.db-semantic-filter {
+  grid-column: 1 / -1;
+}
+
+.db-semantic-filter,
+.db-semantic-side {
+  min-width: 0;
+}
+
+.db-filter-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 10px;
+}
+
+.db-filter-group:last-of-type {
+  margin-bottom: 6px;
+}
+
+.db-filter-label {
+  flex: none;
+  min-width: 36px;
+  color: var(--color-text-1);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+.db-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.db-mini-segment .tabs-item {
+  height: 26px;
+  padding: 0 10px;
+  font-size: var(--font-size-caption);
+}
+
+.db-semantic-toolbar {
+  margin-bottom: 12px;
+}
+
+.db-relation-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 12px 0 0;
+  border-top: 1px solid var(--color-border-1);
+  list-style: none;
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.db-relation-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.db-relation-list strong {
+  color: var(--color-text-1);
+  font-weight: var(--font-weight-medium);
+}
+
+.db-use-flow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.db-use-title {
+  color: var(--color-text-1);
+  font-weight: var(--font-weight-medium);
+}
+
+.db-use-arrow {
+  color: var(--color-text-3);
+}
+
+.db-object-switch {
+  margin-bottom: 12px;
+}
+
+.db-object-props {
+  margin: 12px 0;
+}
+
+.db-prop-key {
+  margin-left: 4px;
+  font-size: var(--font-size-caption);
+}
+
+.db-object-actions {
+  margin-top: 4px;
+}
+
+.db-graph-filter {
+  margin-bottom: 12px;
+}
+
+.db-block-gap {
+  margin-top: 12px;
+}
+
+.db-id-sub {
+  display: block;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.db-service-table .ds-table td,
+.db-service-ops {
+  white-space: nowrap;
+}
+
+/* 这一行列多，按中台表格规范收窄内边距，尽量在 1440 内容宽内不横滚 */
+.db-service-table th,
+.db-service-table td {
+  padding-left: 10px;
+  padding-right: 10px;
+}
+
+.db-service-ops {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+.db-code {
+  margin: 0;
+  padding: 16px;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  line-height: 1.6;
+  overflow: auto;
+  max-height: 60vh;
+  tab-size: 2;
+}
+
+.db-textarea-wrap {
+  display: block;
+  padding: 0;
+}
+
+/* ---------------- 级联 / 接入 / 质量 ---------------- */
+.db-cascade-config-head {
+  margin-bottom: 12px;
+}
+
+.db-cascade-inline {
+  margin-top: 16px;
+}
+
+.db-access-states {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.db-quality {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.db-quality-rail {
+  min-width: 0;
+}
+
+.db-quality-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.db-quality-datasets {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: -4px;
+}
+
+.db-quality-dataset {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 2px 8px;
+  padding: 8px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.db-quality-dataset:hover {
+  background: var(--color-fill-1);
+}
+
+.db-quality-dataset.is-active {
+  background: var(--color-primary-bg-subtle);
+}
+
+.db-quality-dataset-name {
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.db-quality-score {
+  color: var(--color-success-text);
+  font-size: var(--font-size-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.db-quality-score.is-empty {
+  color: var(--color-text-3);
+}
+
+.db-quality-dataset-meta {
+  grid-column: 1 / -1;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.db-quality-kpi {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.db-quality-kpi > div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-2);
+}
+
+.db-quality-kpi-label {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.db-quality-kpi strong {
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-3);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.2;
+}
+
+.db-quality-kpi small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: 1.5;
+}
+
+.db-quality-members {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.db-quality-member-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 10px;
+}
+
+.db-quality-member {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-2);
+  text-align: left;
+  cursor: pointer;
+}
+
+.db-quality-member:hover {
+  border-color: var(--color-primary-border-hover);
+}
+
+.db-quality-member.is-active {
+  border-color: var(--color-primary-solid);
+  background: var(--color-primary-bg-subtle);
+}
+
+.db-quality-member-name {
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.db-quality-facts {
+  margin-bottom: 4px;
+}
+
+/* ---------------- 响应式 ---------------- */
+@media (max-width: 1440px) {
+  .db-path-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 1280px) {
+  .db-stat-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .db-columns,
+  .db-detail,
+  .db-master-detail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .db-semantic {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .db-semantic-side {
+    grid-column: 1 / -1;
+  }
+
+  .db-quality {
+    grid-template-columns: 220px minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .content.db-content {
+    padding: 24px 20px;
+  }
+
+  .db-stat-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .db-form-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .db-quality {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .db-quality-kpi {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

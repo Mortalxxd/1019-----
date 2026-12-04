@@ -1,0 +1,8 @@
+{
+  "name": "交通帮大屏导入",
+  "id": "jtb-screen-importer-local",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page"
+}

@@ -1,0 +1,535 @@
+
+/* ============ API 管理（能力类型 / 分组 / 列表 三栏） ============ */
+.lc-api-shell {
+  display: flex;
+  align-items: stretch;
+  min-height: 520px;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+  overflow: hidden;
+}
+
+.lc-api-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: none;
+  width: 172px;
+  padding: var(--space-3) 10px;
+  border-right: 1px solid var(--color-border-1);
+  background: var(--color-bg-1);
+}
+
+.lc-api-rail-title {
+  padding: var(--space-1) var(--space-2) var(--space-2);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.lc-api-type {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-2);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.lc-api-type:hover {
+  background: var(--color-fill-1);
+  color: var(--color-text-1);
+}
+
+.lc-api-type.is-active {
+  background: var(--color-primary-bg-subtle);
+  color: var(--color-primary-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.lc-api-rail-foot {
+  margin: auto 0 0;
+  padding: 12px 8px 0;
+  border-top: 1px solid var(--color-border-1);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: 1.6;
+}
+
+.lc-api-groups {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: none;
+  width: 200px;
+  padding: var(--space-3) 10px;
+  border-right: 1px solid var(--color-border-1);
+}
+
+.lc-api-groups-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 0 6px;
+}
+
+.lc-api-groups-head strong {
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+.lc-api-group-add {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-3);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.lc-api-group-add:hover {
+  background: var(--color-fill-2);
+  color: var(--color-text-1);
+}
+
+.lc-api-group-form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.lc-api-group-form .inp {
+  flex: 1;
+  min-width: 0;
+}
+
+.lc-api-group-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+}
+
+.lc-api-group {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-2);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.lc-api-group:hover {
+  background: var(--color-fill-1);
+  color: var(--color-text-1);
+}
+
+.lc-api-group.is-active {
+  background: var(--color-primary-bg-subtle);
+  color: var(--color-primary-text);
+  font-weight: var(--font-weight-medium);
+}
+
+.lc-api-count {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.lc-api-group.is-active .lc-api-count {
+  color: var(--color-primary-text);
+}
+
+.lc-api-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-4);
+}
+
+.lc-api-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.lc-api-head h2 {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-2);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+}
+
+.lc-api-head p {
+  margin: 4px 0 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+}
+
+.lc-api-pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-bg-subtle);
+  color: var(--color-primary-text);
+  font-size: var(--font-size-caption);
+  white-space: nowrap;
+}
+
+.lc-api-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.lc-api-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.lc-api-search {
+  margin-left: auto;
+  width: 240px;
+  max-width: 100%;
+}
+
+.lc-api-table {
+  flex: 1;
+  min-height: 240px;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  overflow: auto;
+}
+
+.lc-api-table .ds-table {
+  table-layout: fixed;
+  min-width: 0;
+}
+
+.lc-api-table .ds-table th:nth-child(1) { width: 52px; }
+.lc-api-table .ds-table th:nth-child(2) { width: 24%; }
+.lc-api-table .ds-table th:nth-child(3) { width: 29%; }
+.lc-api-table .ds-table th:nth-child(4) { width: 76px; }
+.lc-api-table .ds-table th:nth-child(5) { width: 118px; }
+.lc-api-table .ds-table th:nth-child(6) { width: 142px; }
+
+.lc-api-table .ds-table th,
+.lc-api-table .ds-table td {
+  padding-left: 12px;
+  padding-right: 12px;
+  white-space: nowrap;
+}
+
+.lc-api-table .ds-table td:nth-child(2) .lc-api-name {
+  max-width: 172px;
+}
+
+.lc-api-table .ds-table td:nth-child(3) .lc-api-mono,
+.lc-api-table .ds-table td:nth-child(3) .lc-api-path {
+  max-width: 196px;
+}
+
+.lc-api-table .ds-table-actions {
+  gap: 0;
+}
+
+.lc-api-table .ds-table-actions .ds-btn-text {
+  padding: 0 4px;
+}
+
+.lc-api-table .lc-menu > summary {
+  width: 24px;
+  height: 24px;
+  margin-left: 2px;
+}
+
+.lc-api-name {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.lc-api-name strong {
+  overflow: hidden;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lc-api-name small {
+  overflow: hidden;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lc-api-mono {
+  overflow: hidden;
+  color: var(--color-text-1);
+  font-size: var(--font-size-caption);
+  text-overflow: ellipsis;
+}
+
+.lc-api-path {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: 4px;
+  min-width: 0;
+}
+
+.lc-api-path-text {
+  overflow: hidden;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.lc-api-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-white);
+  color: var(--color-text-2);
+  font-family: inherit;
+  font-size: var(--font-size-caption);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.lc-api-switch:hover {
+  border-color: var(--color-border-3);
+  color: var(--color-text-1);
+}
+
+.lc-api-switch.is-on {
+  border-color: var(--color-success-border);
+  background: var(--color-success-bg-subtle);
+  color: var(--color-success-text);
+}
+
+.lc-api-empty {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  align-items: center;
+  padding: 56px var(--space-4);
+  text-align: center;
+}
+
+.lc-api-empty strong {
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.lc-api-empty p {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.lc-api-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+/* 能力配置弹窗 */
+.lc-api-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.lc-api-editor-tabs {
+  gap: var(--space-6);
+}
+
+.lc-api-json-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.lc-api-json-grid > p {
+  grid-column: 1 / -1;
+}
+
+.lc-api-mock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.lc-api-mock-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.lc-api-mock-result {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-1);
+}
+
+.lc-api-mock-result strong {
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+.lc-api-mock-result.is-ok {
+  border-color: var(--color-success-border);
+  background: var(--color-success-bg-subtle);
+  color: var(--color-success-text);
+}
+
+.lc-api-mock-result.is-error {
+  border-color: var(--color-danger-border);
+  background: var(--color-danger-bg-subtle);
+  color: var(--color-danger-text);
+}
+
+.lc-api-mock-result pre {
+  max-height: 220px;
+  margin: 0;
+  overflow: auto;
+  color: var(--color-text-1);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-caption);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.lc-api-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  align-items: flex-start;
+}
+
+.lc-api-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.lc-api-step .inp {
+  flex: 1;
+  min-width: 0;
+}
+
+.lc-api-step-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--color-fill-2);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.lc-api-usage {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.lc-api-usage li {
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-border-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+}
+
+.lc-api-usage li:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 1180px) {
+  .lc-api-rail {
+    width: 148px;
+  }
+
+  .lc-api-groups {
+    width: 168px;
+  }
+
+  .lc-api-search {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .lc-api-json-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* 窄屏优先保证名称、标识、状态、操作四列可读 */
+  .lc-api-table th:nth-child(5),
+  .lc-api-table td:nth-child(5) {
+    display: none;
+  }
+}

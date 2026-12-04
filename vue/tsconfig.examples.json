@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["src/*"],
+      "@ds-vue": ["../packages/ds-vue/src/index.ts"],
+      "@ds-vue/*": ["../packages/ds-vue/src/*"],
+      "@jiaotongbang/ds-vue": ["../packages/ds-vue/src/index.ts"],
+      "@jiaotongbang/ds-vue/*": ["../packages/ds-vue/src/*"],
+      "vue": ["./node_modules/vue"],
+      "vue-router": ["./node_modules/vue-router"],
+      "@visactor/vchart": ["./node_modules/@visactor/vchart"],
+      "@tiptap/*": ["./node_modules/@tiptap/*"]
+    }
+  },
+  "include": [
+    "../.github/skills/tb-ds-pages/examples/**/*.vue",
+    "src/examples/**/*.vue",
+    "../packages/ds-vue/src/**/*.ts",
+    "../packages/ds-vue/src/**/*.vue"
+  ]
+}

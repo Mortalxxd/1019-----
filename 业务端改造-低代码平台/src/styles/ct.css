@@ -1,0 +1,1404 @@
+/**
+ * 本交付件的骨架样式（前缀 ct-，已登记 AGENTS.md §2.8）。
+ *
+ * 只放布局骨架与外壳外观：顶栏 / 侧栏 / 页头 / 宫格磁贴 / 分区面板 / 占位页。
+ * 颜色 / 字号 / 间距 / 圆角 / 阴影一律走中台语义变量，不写任何字面值。
+ * 通用控件（按钮 / 输入 / 表格 / 弹窗 …）一律用 ds-vue 组件，这里不重定义它们的样式。
+ *
+ * 外壳尺寸与状态口径照 .ai 里的中台规范（与规范站 global.css 的 .topbar / .sidebar 同口径）：
+ *   顶栏 height=--topbar-height(64)、底色 --color-bg-deep、一级目录三态用 --color-on-solid-*
+ *   侧栏 width=--sidebar-width(210)、padding 16/12、底色 --color-surface、右侧 1px --color-border
+ */
+
+/* ---------- 0. 基础 reset 不在这里写 ----------
+   reset（box-sizing / body 排版 / 表单控件字体继承 / 焦点环）随组件库发布：
+   packages/ds-vue/styles/ds-vue.css 的开头就是它，源文件是 src/styles/global.css 的 @reset 段。
+   骨架 CSS 一旦自己抄一遍，就一定会抄漏一条——本文件抄过两次：
+     2026-12-03 上午漏 box-sizing（四周 8px 白边 / 提示条 62px / 表格行 65px），
+     2026-12-03 下午漏 button,input,select,textarea 的 font-family:inherit（磁贴文字变 Arial 13.33px）。 */
+
+/* 本交付件唯一需要补的一条：整页撑满视口 */
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+/* ---------- 1. 宿主外框顶栏（规范：固定 64px 深色，一级目录只切模块） ---------- */
+
+.ct-app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--color-bg);
+}
+
+.ct-hostbar {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  height: var(--topbar-height);
+  background: var(--color-bg-deep);
+  border-bottom: 1px solid var(--color-bg-deep);
+}
+
+.ct-hostbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: 0 0 auto;
+  height: 100%;
+  padding-left: var(--space-6);
+}
+
+.ct-hostbar-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-solid);
+  color: var(--color-white);
+}
+
+.ct-hostbar-name {
+  color: var(--color-white);
+  font-size: var(--font-size-title-2);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+/* 一级目录：常规 90% 白字无底色 / 悬停 12% 白底 + 纯白 / 选中 22% 白底 + 纯白 + 3px 主题色贴底线 */
+.ct-hostbar-nav {
+  display: flex;
+  align-items: stretch;
+  flex: 1 1 auto;
+  align-self: stretch;
+  height: 100%;
+  min-width: 0;
+  margin-left: var(--space-8);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  /* 目录多到放不下时横向滚动；右缘渐隐，避免最后一个页签被硬切成半个字
+     （mask 只用不透明度通道，black 在这里不是配色，不受「颜色只用语义变量」约束） */
+  -webkit-mask-image: linear-gradient(to right, black calc(100% - 32px), transparent);
+  mask-image: linear-gradient(to right, currentColor calc(100% - 32px), transparent);
+}
+
+.ct-hostbar-nav::-webkit-scrollbar {
+  display: none;
+}
+
+.ct-hostbar-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  flex: 0 0 auto;
+  height: 100%;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-on-solid-text);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.ct-hostbar-tab:hover {
+  background: var(--color-on-solid-fill);
+  color: var(--color-white);
+}
+
+.ct-hostbar-tab.is-active {
+  background: var(--color-on-solid-fill-strong);
+  color: var(--color-white);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ct-hostbar-tab.is-active::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--color-primary-solid);
+}
+
+.ct-hostbar-tab:focus-visible {
+  outline: 2px solid var(--color-on-solid-border);
+  outline-offset: -4px;
+}
+
+.ct-hostbar-side {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: var(--space-3);
+  height: 100%;
+  margin-left: auto;
+  padding-right: var(--space-6);
+}
+
+/* 顶栏上的次要动作：只有文字，深底上用白色系，悬停给 12% 白底 */
+.ct-hostbar-action {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 28px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-on-solid-text);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.ct-hostbar-action:hover {
+  background: var(--color-on-solid-fill);
+  color: var(--color-white);
+}
+
+/* 主题切换：两段式开关（规范 .theme-switch 同口径），只表达状态，不改布局 */
+.ct-theme-switch {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--color-on-solid-border);
+  border-radius: var(--radius-md);
+  background: var(--color-on-solid-fill);
+}
+
+.ct-theme-item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: 26px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-on-solid-text);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.ct-theme-item:hover {
+  background: var(--color-on-solid-fill);
+  color: var(--color-white);
+}
+
+.ct-theme-item.is-active {
+  background: var(--color-on-solid-fill-strong);
+  color: var(--color-white);
+  font-weight: var(--font-weight-medium);
+}
+
+.ct-theme-item:focus-visible {
+  outline: 2px solid var(--color-on-solid-border);
+  outline-offset: 1px;
+}
+
+/* 用户区：整块可点，点开是菜单浮层 */
+.ct-hostbar-user {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 100%;
+  padding: 0 var(--space-2);
+  border: 0;
+  background: transparent;
+  color: var(--color-on-solid-text);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ct-hostbar-user:hover {
+  background: var(--color-on-solid-fill);
+  color: var(--color-white);
+}
+
+/* ---------- 2. 统一管理中心外壳（侧栏口径同规范 .sidebar） ---------- */
+
+.ct-body {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.ct-aside {
+  display: flex;
+  flex: 0 0 var(--sidebar-width);
+  flex-direction: column;
+  width: var(--sidebar-width);
+  padding: var(--space-4) var(--space-3);
+  border-right: 1px solid var(--color-border-2);
+  background: var(--color-surface);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ct-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  margin-bottom: var(--space-4);
+  padding: var(--space-1) var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ct-brand:hover {
+  background: var(--color-hover-bg);
+}
+
+.ct-brand-mark {
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex: 0 0 32px;
+  gap: 2px;
+  width: 32px;
+  height: 32px;
+  padding-bottom: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-solid);
+}
+
+.ct-brand-mark i {
+  width: 3px;
+  border-radius: var(--radius-sm);
+  background: var(--color-white);
+}
+
+.ct-brand-mark i:nth-child(1) {
+  height: 8px;
+}
+
+.ct-brand-mark i:nth-child(2) {
+  height: 14px;
+}
+
+.ct-brand-mark i:nth-child(3) {
+  height: 11px;
+}
+
+.ct-brand-text {
+  display: flex;
+  flex-direction: column;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-tight);
+}
+
+.ct-brand-text small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-regular);
+}
+
+.ct-nav {
+  flex: 1 1 auto;
+  min-height: 0;
+}.ct-main {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--color-bg);
+}
+
+.ct-main-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 auto;
+  gap: var(--space-3);
+  height: var(--space-8);
+  padding: 0 var(--space-7);
+  border-bottom: 1px solid var(--color-border-2);
+  background: var(--color-surface);
+}
+
+.ct-crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.ct-crumb b {
+  color: var(--color-text-1);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* 内容区留白：上下 32 / 左右 40（与规范 .content 同口径） */
+.ct-main-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: var(--space-7) var(--space-8) var(--space-8);
+}
+
+/* ---------- 3. 卡片内节奏 ----------
+   卡片内部纵向节奏统一用 flex + gap，不要给子组件传 class 求 margin：
+   DataTable 这类多根组件不继承 attrs，margin 会静默失效（本次「筛选区贴住表格」就是这个坑）。 */
+/* 纵向块容器。中台已有同口径骨架 `.stack` / `.stack-tight` / `.stack-loose`（随 ds-vue.css 发布），
+   新写的页面请直接用中台类；这两个 ct- 类保留给早期页面，不再新增使用。 */
+.ct-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.ct-stack-tight {
+  gap: var(--space-3);
+}
+
+/* 页签属于卡片头：贴在卡片顶边（卡片本身无内边距），下面是卡片正文。
+   不要放卡片外（会跟卡片之间多一条 24px 缝），也不要放卡片 padding 之内（顶部多 24px 留白）。 */
+.ct-card-panel {
+  padding: 0;
+}
+
+/* 页签条用中台的 .tabs-bar（ds-vue 已带）：它自己画通栏分割线，并把页签的下边框关掉。
+   这里不要再写 `xx-card-tabs` 之类自己的容器 —— 早先 `.ct-card-tabs` 自己加了
+   `border-bottom: --color-border`，页签又带一层 `--color-fill-2`，两条 1px 叠成 2px 双线。 */
+
+.ct-card-body {
+  padding: var(--space-4) var(--space-6) var(--space-6);
+}
+
+/* ---------- 4. 分区面板 + 宫格磁贴 ---------- */
+
+.ct-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.ct-panel-head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+}
+
+.ct-panel-title {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ct-panel-count {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.ct-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+  gap: var(--space-3);
+}
+
+/* 入口磁贴是「图标 + 名称」复合件，中台没有对应组件，按平台独有骨架处理 */
+.ct-tile {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+  padding: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ct-tile:hover {
+  border-color: var(--color-border-2);
+  background: var(--color-hover-bg);
+}
+
+.ct-tile:focus-visible {
+  outline: 2px solid var(--color-primary-border);
+  outline-offset: 2px;
+}
+
+/* 同上：应用图标磁贴（产品管理 / 我的应用的行内磁贴）。尺寸 28，圆角随尺寸收敛。 */
+.ct-tile-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-lg);
+  background: var(--app-tile-blue);
+  color: var(--color-white);
+}
+
+.ct-tile-name {
+  min-width: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ct-tile-name small {
+  display: block;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+/* ---------- 5. 页头与页脚 ---------- *//* 页头：左侧标题块与右侧动作区**垂直居中**对齐；上下不留多余留白
+   （h1/p 的浏览器默认 margin 已由 .page-title / .page-desc 归零，间距只剩 8px）。 */
+.ct-pagetop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.ct-pagetop-actions {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ct-pagefoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.ct-pagefoot-range {
+  margin-left: var(--space-2);
+}
+
+/* ---------- 6. 待办浮层 ---------- */
+
+.ct-todo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 300px;
+}
+
+.ct-todo h3 {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ct-todo-item {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-fill-2);
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ct-todo-item:hover {
+  background: var(--color-hover-bg);
+}
+
+.ct-todo-item strong {
+  color: var(--color-text-1);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+.ct-todo-item small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+/* 用户菜单浮层 */
+.ct-usermenu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 160px;
+}
+
+.ct-usermenu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 36px;
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-1);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ct-usermenu-item:hover {
+  background: var(--color-hover-bg);
+}
+
+/* ---------- 7. 占位页 ---------- */
+
+.ct-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-5);
+  color: var(--color-text-3);
+  text-align: center;
+}
+
+.ct-placeholder h2 {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-3);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* ==================================================================
+ * 应用管理模块（原型 views/workspace/pages/AppCatalog.vue）
+ * 只写骨架：卡片墙 / 工作空间切换 / 弹层内的行式表单分组。
+ * 颜色、间距、圆角、字号一律走中台变量，通用控件一律用 ds-vue。
+ * ================================================================== */
+
+/* ---------- 侧栏：工作空间切换 + 底部说明 ---------- */
+.ct-ws-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  margin-bottom: var(--space-4);
+  padding: var(--space-2);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+  color: var(--color-text-1);
+  text-align: left;
+  cursor: pointer;
+}
+
+.ct-ws-switch:hover {
+  border-color: var(--color-border-2);
+}
+
+.ct-ws-switch-mark {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-bg-subtle);
+  color: var(--color-primary-solid);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ct-ws-switch .ct-brand-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.ct-ws-aside-foot {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-4);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+/* ---------- KPI ---------- */
+.ct-ws-kpis {
+  display: grid;
+  /* 4 张卡要在一行排满：内容区 734px 时 4×160 + 3×gap 仍放得下，再窄才换行 */
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-4);
+}
+
+/* ---------- 范围页签的拖放区 ---------- */
+.ct-ws-dropbar {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.ct-ws-dropzone {
+  padding: var(--space-1) var(--space-2);
+  border: 1px dashed var(--color-border-2);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  cursor: default;
+}
+
+.ct-ws-dropzone.is-over {
+  border-color: var(--color-primary-solid);
+  background: var(--color-primary-bg-subtle);
+  color: var(--color-primary-solid);
+}
+
+/* ---------- 筛选行 ---------- */
+.ct-ws-filters {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.ct-ws-search {
+  flex: 0 1 320px;
+  min-width: 220px;
+}
+
+.ct-ws-select {
+  flex: 0 0 140px;
+}
+
+.ct-ws-viewbar {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ---------- 卡片墙 ---------- */
+.ct-ws-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: var(--space-4);
+}
+
+.ct-ws-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ct-ws-card:hover {
+  border-color: var(--color-border-2);
+  box-shadow: var(--shadow-sm);
+}
+
+.ct-ws-card.is-dragging {
+  opacity: 0.5;
+}
+
+.ct-ws-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+/* 应用图标磁贴：渐变圆角方块 + 纯白图形（底色由 data/tones.ts 的 --app-tile-<tone> 行内下发）。
+   中台同口径骨架是 `.app-icon`，新写的页面直接用 `.app-icon is-<tone>`，这两个 ct- 类保留给现有模板。
+   不要改回「浅色底 + 同色图标」——那是 Tag 的画法，两者混在一页会明显不统一。 */
+.ct-ws-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-xl);
+  background: var(--app-tile-blue);
+  color: var(--color-white);
+}
+
+.ct-ws-icon.is-lg {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+}
+
+.ct-ws-card-title {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-3);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+}
+
+.ct-ws-card-desc {
+  min-height: 44px;
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.ct-ws-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ct-ws-card-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-1);
+}
+
+/* 「搭建下一个应用」引导卡：与卡片同高同列的虚线块 */
+.ct-ws-new {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 200px;
+  padding: var(--space-4);
+  border: 1px dashed var(--color-border-2);
+  border-radius: var(--radius-lg);
+  background: transparent;
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.ct-ws-new:hover {
+  border-color: var(--color-primary-solid);
+  color: var(--color-primary-solid);
+}
+
+.ct-ws-new-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+}
+
+.ct-ws-empty-actions {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.ct-ws-foot {
+  margin-top: var(--space-2);
+}
+
+/* ---------- 弹层内容骨架 ---------- */
+.ct-ws-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+/* 弹层内多页签：面板常驻挂载 + 同格叠放，高度取最高页签，切换不跳也不丢表单值（AGENTS.md H1–H5）
+   只有被 .ct-ws-panels 包住的面板才叠放；单独用 .ct-ws-panel 当普通容器不受影响 */
+.ct-ws-panels {
+  display: grid;
+  flex: 0 1 auto;
+  min-height: 0;
+}
+
+.ct-ws-panels > .ct-ws-panel {
+  grid-area: 1 / 1;
+  min-width: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.ct-ws-panels > .ct-ws-panel:not(.is-active) {
+  visibility: hidden;
+}
+
+/* 弹窗内的二级页签：不再向外撑高度，交给外层面板滚 */
+.ct-ws-panels.is-nested {
+  flex: 0 0 auto;
+}
+
+.ct-ws-panel h3 {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* 访问地址：等宽、可换行的地址文本（部署页签里那串 https://…） */
+.ct-ws-url {
+  min-width: 0;
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  word-break: break-all;
+}
+
+.ct-ws-panel-head {  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.ct-ws-panel-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ct-ws-hero {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+}
+
+.ct-ws-hero > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.ct-ws-hero h2 {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-3);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ct-ws-hero p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.ct-ws-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border-1);
+}
+
+.ct-ws-row:last-child {
+  border-bottom: 0;
+}
+
+.ct-ws-hint {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: 1.6;
+}
+
+.ct-ws-drawer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.ct-ws-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--space-3);
+  margin: 0;
+}
+
+.ct-ws-meta div {
+  min-width: 0;
+}
+
+.ct-ws-meta dt {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.ct-ws-meta dd {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+}
+
+/* 弹层里的两列布局：窄弹窗仍是一列（§3.1） */
+.ct-ws-grid2 {
+  display: grid;
+  /* 列数随弹窗宽度自适应：≥600 两列，窄弹窗自然落到一行一个，不靠写死宽度 */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--space-3);
+}
+
+.ct-ws-env {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-3);
+}
+
+.ct-ws-env article {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+}
+
+.ct-ws-env h4 {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+/* 选项片（应用类型 / 创建方式 / 权限面板） */
+.ct-ws-choice {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.ct-ws-choice-item {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+  color: var(--color-text-1);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  cursor: pointer;
+}
+
+.ct-ws-choice-item.is-active {
+  border-color: var(--color-primary-solid);
+  background: var(--color-primary-bg-subtle);
+  color: var(--color-primary-solid);
+}
+
+.ct-ws-iconrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ct-ws-proposal {
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+}
+
+.ct-ws-proposal ul {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-4);
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+}
+
+.ct-ws-proposal p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+/* 行式字段：标签在左、控件在右铺满 */
+.ct-frm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.ct-frm-label {
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+.ct-frm-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* 弹层内的表单：标签压在控件上方（与中台 Form 的 vertical 布局同口径），
+   标签不再抢固定宽度的列，长标签不换行，控件吃满自己的栅格 */
+.ct-ws-panel .ct-frm-row,
+.ct-frm .ct-frm-row,
+.ct-flow .ct-frm-row {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-2);
+}
+
+.ct-ws-panel .ct-frm-row > span,
+.ct-frm .ct-frm-row > span,
+.ct-flow .ct-frm-row > span {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+.ct-frm-row > span {
+  flex: 0 0 96px;
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+}
+
+.ct-frm-row > span em {
+  margin-left: 2px;
+  color: var(--color-danger-solid);
+  font-style: normal;
+}
+
+.ct-frm-row > *:not(span) {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ct-frm-hint {
+  flex: 0 0 auto !important;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.ct-frm-error {
+  margin: 0;
+  color: var(--color-danger-solid);
+  font-size: var(--font-size-caption);
+}
+
+/* 代码块 / 画布 / 字段映射 */
+.ct-ws-code {
+  max-height: 220px;
+  margin: 0;
+  padding: var(--space-3);
+  overflow: auto;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.ct-ws-canvas {
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.ct-ws-canvas-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border-1);
+  background: var(--color-fill-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.ct-ws-canvas-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 260px;
+  padding: var(--space-6);
+  color: var(--color-text-3);
+  text-align: center;
+}
+
+.ct-ws-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.ct-ws-steps .is-done {
+  color: var(--color-text-2);
+}
+
+.ct-ws-steps .is-active {
+  color: var(--color-primary-solid);
+  font-weight: var(--font-weight-medium);
+}
+
+.ct-ws-fieldmap {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.ct-ws-fieldmap-head,
+.ct-ws-fieldmap-row {
+  display: grid;
+  grid-template-columns: 48px minmax(120px, 1fr) minmax(120px, 1fr) 96px 72px;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ct-ws-fieldmap-head {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.ct-ws-fieldmap-row strong {
+  color: var(--color-text-2);
+  font-weight: var(--font-weight-regular);
+  font-size: var(--font-size-body);
+}
+
+.ct-ws-notice {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+}
+
+.ct-ws-notice-foot {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-4);
+}
+
+/* 卡片右上角的「更多」图标（Dropdown 的触发器是 span[role=button]，
+   这里只放图标，不要再套 <Button>——否则出现 button 嵌套 button） */
+.ct-ws-card-more {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  color: var(--color-text-3);
+  cursor: pointer;
+}
+
+.ct-ws-card-more:hover {
+  background: var(--color-fill-2);
+  color: var(--color-text-1);
+}
+
+/* ---------- 固定版本流程（只读画布 + 节点属性面板，照原型 ws-flow-* ） ---------- */
+.ct-flow {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.ct-flow-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+/* 流程定义：左标签右下拉，独占一行 */
+.ct-flow-pick {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+}
+
+.ct-flow-pick > span { flex: 0 0 auto; white-space: nowrap; }
+.ct-flow-pick > .sel { flex: 0 1 320px; }
+
+.ct-flow-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: var(--space-4);
+  min-height: 0;
+}
+
+@media (max-width: 900px) {
+  .ct-flow-workspace { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* 画布：节点自上而下排，靠左侧连接线表达顺序 */
+.ct-flow-canvas {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-fill-1);
+}
+
+.ct-flow-node {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.ct-flow-node:hover { border-color: var(--color-primary-border); }
+
+.ct-flow-node.is-selected {
+  border-color: var(--color-primary-solid);
+  box-shadow: 0 0 0 2px var(--color-primary-bg-subtle);
+}
+
+.ct-flow-node.is-start,
+.ct-flow-node.is-end {
+  background: var(--color-fill-1);
+}
+
+.ct-flow-node-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.ct-flow-node-head b {
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+.ct-flow-node-head em {
+  padding: 0 var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-tag-blue-bg);
+  color: var(--color-tag-blue-text);
+  font-size: var(--font-size-caption);
+  font-style: normal;
+}
+
+.ct-flow-node small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+/* 节点属性面板 */
+.ct-flow-props {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+.ct-flow-props h3 {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-semibold);
+}
+
+/* 三个只读面板常驻叠放：切页签不重建、不跳高 */
+.ct-flow-panels { display: grid; min-height: 0; }
+
+.ct-flow-panels > .ct-flow-panel {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.ct-flow-panels > .ct-flow-panel:not(.is-active) { visibility: hidden; }
+
+.ct-flow-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+}
+
+.ct-flow-note {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}

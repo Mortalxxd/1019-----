@@ -1,0 +1,1510 @@
+/**
+ * 大屏设计的骨架样式（前缀 sc-）。
+ *
+ * 只写「工作区骨架」：工具栏、三栏、画布、组件框、属性表单、底栏。
+ * 组件的品牌色、画布底色、图表配色全部来自大屏主题（行内样式），不在这里写死，
+ * 换主题时这套样式不需要跟着改。
+ */
+
+.sc-studio {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  background: var(--color-fill-1);
+  /* 强调文字（选中态 / 悬停态）统一取主题 9 阶；暗底下 9 阶过暗，沿用 10 阶，
+     与 studio.css 里 `.st-shell` 的 `--st-accent-text` 同一口径 */
+  --sc-accent-text: var(--color-primary-solid);
+}
+
+:root[data-theme='dark'] .sc-studio {
+  --sc-accent-text: var(--color-primary-text);
+}
+
+/* ---------------- 工具栏 ---------------- */
+
+.sc-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+}
+
+.sc-toolbar strong {
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+.sc-toolbar .sel-wrap {
+  width: 168px;
+}
+
+.sc-spacer {
+  flex: 1 1 auto;
+}
+
+.sc-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: none;
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--color-border-1);
+  background: var(--color-primary-bg-subtle);
+}
+
+.sc-banner small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.sc-tag {
+  padding: 1px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-solid);
+  color: var(--color-on-solid-text);
+  font-size: var(--font-size-caption);
+}
+
+.sc-warn {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-warning-bg-subtle);
+  color: var(--color-warning-text);
+  font-size: var(--font-size-caption);
+}
+
+.sc-warn button {
+  border: 0;
+  background: transparent;
+  color: var(--sc-accent-text);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+/* ---------------- 三栏 ---------------- */
+
+.sc-workspace {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: grid;
+  /* 右栏宽度由 --sc-inspector-w 驱动（默认 360px，与表单设计器的属性面板同宽）；
+     拖拽手柄绝对定位在「画布 | 右栏」的接缝上，不占用网格轨道 */
+  grid-template-columns: 248px minmax(320px, 1fr) var(--sc-inspector-w, 360px);
+}
+
+/* 右栏宽度拖拽手柄：8px 命中区压住接缝 4px，悬停 / 聚焦才显色，与表单设计器同款 */
+.sc-inspector-resizer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: calc(var(--sc-inspector-w, 360px) - 4px);
+  z-index: 2;
+  width: 8px;
+  cursor: col-resize;
+  background: transparent;
+}
+
+.sc-inspector-resizer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  width: 2px;
+  border-radius: 1px;
+  background: transparent;
+  transition: background-color 0.16s ease;
+}
+
+.sc-inspector-resizer:hover::after,
+.sc-inspector-resizer:focus-visible::after {
+  background: var(--color-primary-border);
+}
+
+.sc-inspector-resizer:focus-visible {
+  outline: none;
+}
+
+.sc-left,
+.sc-right {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow: auto;
+  background: var(--color-bg-white);
+  border-right: 1px solid var(--color-border-1);
+}
+
+.sc-right {
+  border-right: 0;
+  border-left: 1px solid var(--color-border-1);
+  overflow: hidden;
+}
+
+.sc-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.sc-tabs {
+  display: flex;
+  flex: none;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border-1);
+}
+
+.sc-tabs button {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: var(--space-2) var(--space-1);
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  cursor: pointer;
+}
+
+.sc-tabs button.is-active {
+  border-bottom-color: var(--color-primary-solid);
+  color: var(--sc-accent-text);
+  font-weight: 600;
+}
+
+/* ---------------- 组件库 / 页面大纲 ---------------- */
+
+.sc-palette-panel {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* 左栏页签：与表单编辑器同一规格（文字 + 底部蓝条，项高 --size-control） */
+.sc-outline-tabs {
+  display: flex;
+  flex: none;
+  gap: 0;
+  padding: var(--space-2) var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border-1);
+}
+
+.sc-palette-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 0 12px 18px;
+}
+
+.sc-palette-title {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 18px;
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+.sc-palette-title span {
+  color: var(--color-text-3);
+  font-weight: 400;
+}
+
+.sc-palette-group {
+  margin: 20px 0;
+}
+
+.sc-palette-group h4 {
+  margin: 0 0 9px;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  font-weight: 400;
+}
+
+.sc-palette {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+/* 组件卡：图标在左、文字在右（与表单组件库同一套规格） */
+.sc-palette-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: grab;
+}
+
+.sc-palette-item span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sc-palette-item:hover {
+  border-color: var(--color-primary-border);
+  color: var(--sc-accent-text);
+}
+
+.sc-palette-icon {
+  color: var(--color-text-3);
+}
+
+.sc-palette-item:hover .sc-palette-icon {
+  color: var(--sc-accent-text);
+}
+
+.sc-palette-note {
+  margin: 26px 2px;
+  color: var(--color-text-4);
+  font-size: var(--font-size-caption);
+  line-height: 1.9;
+}
+
+.sc-layer,
+.sc-binding-item {
+  position: relative;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  word-break: break-word;
+}
+
+.sc-layer.is-active {
+  border-color: var(--color-primary-solid);
+  background: var(--color-primary-bg-subtle);
+}
+
+.sc-layer small,
+.sc-binding-item small {
+  display: block;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.sc-layer-actions {
+  display: flex;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.sc-layer-actions button {
+  padding: 0 var(--space-1);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-white);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  cursor: pointer;
+}
+
+.sc-primary {
+  padding: var(--space-2);
+  border: 1px dashed var(--color-primary-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-bg-subtle);
+  color: var(--sc-accent-text);
+  font-size: var(--font-size-caption);
+  cursor: pointer;
+}
+
+.sc-link-danger {
+  border: 0;
+  background: transparent;
+  color: var(--color-danger-text);
+  font-size: var(--font-size-caption);
+  cursor: pointer;
+}
+
+/* ---------------- 画布 ---------------- */
+
+.sc-stage {
+  overflow: hidden;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  min-width: 0;
+  background: var(--color-fill-2);
+}
+
+.sc-canvas-wrap {
+  position: relative;
+  flex: none;
+  box-shadow: var(--shadow-md);
+}
+
+.sc-canvas {
+  position: relative;
+  transform-origin: 0 0;
+  overflow: hidden;
+}
+
+.sc-canvas.is-grid {
+  background-image: linear-gradient(rgba(143, 170, 209, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(143, 170, 209, 0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* 组件库拖入时的落点提示 */
+.sc-canvas.is-dropping {
+  outline: 2px dashed var(--color-primary-border-subtle);
+  outline-offset: -4px;
+}
+
+.sc-mask {
+  position: absolute;
+  inset: 0;
+  background: #000;
+  pointer-events: none;
+}
+
+.sc-component {
+  position: absolute;
+  box-sizing: border-box;
+  overflow: hidden;
+  user-select: none;
+  touch-action: none;
+  cursor: move;
+}
+
+.sc-component.is-locked {
+  cursor: not-allowed;
+}
+
+.sc-component.is-selected {
+  outline: 1px solid var(--color-primary-solid);
+  outline-offset: 1px;
+}
+
+.sc-handle {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 1px solid var(--color-primary-solid);
+  border-radius: 2px;
+  background: var(--color-bg-white);
+  cursor: nwse-resize;
+}
+
+.sc-handle.is-nw { left: -5px; top: -5px; }
+.sc-handle.is-n { left: calc(50% - 4px); top: -5px; cursor: ns-resize; }
+.sc-handle.is-ne { right: -5px; top: -5px; cursor: nesw-resize; }
+.sc-handle.is-e { right: -5px; top: calc(50% - 4px); cursor: ew-resize; }
+.sc-handle.is-se { right: -5px; bottom: -5px; }
+.sc-handle.is-s { left: calc(50% - 4px); bottom: -5px; cursor: ns-resize; }
+.sc-handle.is-sw { left: -5px; bottom: -5px; cursor: nesw-resize; }
+.sc-handle.is-w { left: -5px; top: calc(50% - 4px); cursor: ew-resize; }
+
+/* ---------------- 组件内容 ---------------- */
+
+.sc-cmp {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sc-cmp-bare {
+  background: transparent;
+}
+
+/* 裸内容只有在显式配了背景图时才铺底（大屏顶部标题底板） */
+.sc-cmp-bare.has-backdrop {
+  overflow: visible;
+}
+
+.sc-cmp-head {
+  flex: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-cmp-divider {
+  flex: none;
+}
+
+.sc-cmp-above-head {
+  flex: none;
+  padding: 0 0 4px;
+  font-size: 13px;
+}
+
+.sc-cmp-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.sc-cmp-text,
+.sc-cmp-clock {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px;
+  white-space: pre-wrap;
+  text-align: center;
+}
+
+.sc-cmp-panel {
+  flex: 1 1 auto;
+  margin: 2px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-md);
+  opacity: 0.5;
+}
+
+.sc-cmp-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.sc-cmp-empty {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.sc-cmp-button {
+  width: 100%;
+  height: 100%;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  cursor: pointer;
+}
+
+.sc-cmp-filter {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+}
+
+.sc-cmp-filter small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.sc-cmp-metric {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: var(--space-2);
+}
+
+.sc-cmp-metric-main {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 6px;
+}
+
+.sc-cmp-metric strong {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.sc-cmp-metric span {
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+.sc-cmp-compare {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 2px;
+  font-size: var(--font-size-caption);
+}
+
+.sc-cmp-progress {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-3);
+}
+
+.sc-cmp-progress-value {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.sc-cmp-progress-value small {
+  margin-left: 4px;
+  font-size: 14px;
+  opacity: 0.75;
+}
+
+.sc-cmp-progress-track {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--color-fill-3);
+  overflow: hidden;
+}
+
+.sc-cmp-progress-fill {
+  height: 100%;
+  border-radius: 4px;
+}
+
+.sc-cmp-note {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.sc-cmp-ranking {
+  margin: 0;
+  padding: var(--space-2);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: auto;
+}
+
+.sc-cmp-ranking li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 2fr auto;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.sc-cmp-ranking b {
+  color: var(--sc-accent-text);
+}
+
+.sc-cmp-ranking-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sc-cmp-ranking i {
+  height: 6px;
+  border-radius: 3px;
+  opacity: 0.7;
+}
+
+.sc-cmp-ranking em {
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+}
+
+.sc-cmp-table {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  flex: 1 1 auto;
+}
+
+.sc-cmp-table-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.sc-cmp-table table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.sc-cmp-table th,
+.sc-cmp-table td {
+  padding: 6px 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  text-align: left;
+  white-space: nowrap;
+}
+
+.sc-cmp-table th {
+  position: sticky;
+  top: 0;
+  background: inherit;
+  font-weight: 600;
+  opacity: 0.8;
+}
+
+.sc-cmp-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: 4px 8px;
+  font-size: var(--font-size-caption);
+}
+
+.sc-cmp-chart {
+  flex: 1 1 auto;
+  min-height: 0;
+  position: relative;
+}
+
+.sc-chart {
+  position: absolute;
+  inset: 0;
+}
+
+/* 区域地图没有边界时只给示意图占位（原型同此：区域示意 · 请上传真实获权 GeoJSON 边界） */
+.sc-chart-map-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  text-align: center;
+}
+
+/* 区域地图：自绘 SVG（原型同此），viewBox 1000×400 由外层等比缩放 */
+.sc-map {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sc-map svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.sc-map-region {
+  transition: fill-opacity 0.15s ease;
+}
+
+.sc-map-region.is-clickable {
+  cursor: pointer;
+}
+
+.sc-map-region.is-clickable:hover {
+  fill-opacity: 0.82;
+}
+
+.sc-map-label {
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ---------------- 属性表单 ---------------- */
+
+.sc-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  margin-bottom: var(--space-2);
+}
+
+.sc-grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+}
+
+.sc-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.sc-info {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+
+.sc-muted {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+
+/* 模板 / AI 的候选：与正文区分开，但不用卡片阴影，避免和弹窗层级打架 */
+.sc-candidate {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+
+.sc-candidate b {
+  color: var(--color-text-1);
+  font-weight: var(--font-weight-medium);
+}
+
+.sc-candidate p,
+.sc-candidate ul {
+  margin: 0;
+}
+
+.sc-candidate ul {
+  padding-left: var(--space-4);
+}
+
+/* 候选里的操作明细按原型用等宽 JSON 展示 */
+.sc-candidate-pre {
+  margin: 0;
+  padding: var(--space-2);
+  max-height: 220px;
+  overflow: auto;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-white);
+  color: var(--color-text-2);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+
+/* 遮罩强度已改用中台 Slider（D-105），原来的原生 range 骨架样式已删除 */
+
+/* 获权范围：两个企业横向排 */
+.sc-scope-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+/* 组件树：根容器 → 列 → 组件，与原型 `.component-tree` 的层级一致 */
+.sc-tree {
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.sc-tree-container {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-fill-1);
+}
+
+.sc-tree-container b {
+  color: var(--color-text-1);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+.sc-tree-column {
+  padding: var(--space-1) var(--space-2) var(--space-2) var(--space-5);
+  border-left: 2px solid var(--color-border-2);
+  margin: 0 var(--space-3) var(--space-2) var(--space-4);
+}
+
+.sc-tree-column-title {
+  padding: var(--space-1) 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.sc-tree-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-bottom: 1px solid var(--color-border-1);
+  font-size: var(--font-size-caption);
+}
+
+.sc-tree-item:last-child {
+  border-bottom: 0;
+}
+
+.sc-tree-item.is-active {
+  background: var(--color-primary-bg-subtle);
+}
+
+.sc-tree-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-1);
+  font-size: var(--font-size-caption);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+.sc-tree-label:hover {
+  color: var(--color-primary-solid);
+}
+
+.sc-tree-ops {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.sc-layer-meta {
+  flex: none;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  white-space: nowrap;
+}
+
+.sc-layer-ops {
+  flex: none;
+  display: flex;
+  gap: var(--space-1);
+}
+
+.sc-error {
+  margin: 0 0 var(--space-2);
+  color: var(--color-danger-text);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+
+.sc-inspector-empty {
+  padding: var(--space-8) var(--space-4);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  text-align: center;
+}
+
+/* 颜色字段已改用中台 ColorPicker（D-104），原来的「色块 + 色板宫格」样式已删除 */
+
+.sc-dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+/* ---------------- 检查结果 ---------------- */
+
+.sc-checks-summary {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+.sc-checks h4 {
+  margin: var(--space-2) 0 var(--space-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.sc-checks ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+
+.sc-checks li.is-error {
+  color: var(--color-danger-text);
+}
+
+/* ---------------- 底栏 ---------------- */
+
+.sc-footer {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: none;
+  padding: var(--space-2) var(--space-4);
+  border-top: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.sc-zoom {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.sc-zoom .sel-wrap {
+  width: 96px;
+}
+
+.sc-footer-note {
+  margin-left: auto;
+}
+
+/* ---------------- 表单控件预览（大屏画布内只读） ---------------- */
+
+.sc-fv {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  padding: 6px 2px;
+  /* 设计态只做呈现，交互动画留给画布本身（拖拽 / 选中） */
+  pointer-events: none;
+}
+
+.sc-fv-label {
+  flex: none;
+  font-size: var(--font-size-caption);
+  opacity: 0.85;
+}
+
+.sc-fv-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: flex-start;
+}
+
+.sc-fv-body > * {
+  width: 100%;
+}
+
+.sc-fv-range {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sc-fv-range > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.sc-fv-range-sep {
+  flex: none;
+  font-size: var(--font-size-caption);
+  opacity: 0.7;
+}
+
+.sc-fv-rating {
+  display: flex;
+  gap: 4px;
+  color: var(--color-warning-border-hover);
+}
+
+.sc-fv-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 56px;
+  height: 100%;
+  padding: var(--space-2);
+  border: 1px dashed var(--color-on-solid-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-on-solid-fill);
+  color: var(--color-on-solid-text-strong);
+  font-size: var(--font-size-caption);
+}
+
+.sc-fv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 100%;
+  font-size: var(--font-size-caption);
+}
+
+.sc-fv-list-head,
+.sc-fv-list-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 88px 56px;
+  gap: 8px;
+  align-items: center;
+  padding: 4px 6px;
+  color: var(--color-on-solid-text-strong);
+}
+
+.sc-fv-list-head {
+  border-bottom: 1px solid var(--color-on-solid-border);
+}
+
+.sc-fv-list-row {
+  border-radius: var(--radius-sm);
+  background: var(--color-on-solid-fill);
+}
+
+.sc-fv-list-action {
+  opacity: 0.75;
+  text-decoration: underline;
+}
+
+.sc-fv-richtext {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.sc-fv-richtext-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  border: 1px solid var(--color-on-solid-border);
+  border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+  background: var(--color-on-solid-fill);
+  color: var(--color-on-solid-text-strong);
+  font-size: var(--font-size-caption);
+  opacity: 0.85;
+}
+
+/* 示例数据角标：只出现在设计态未绑定的数据组件上 */
+.sc-demo-badge {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  z-index: 2;
+  padding: 1px 6px;
+  border: 1px solid var(--color-on-solid-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-on-solid-fill);
+  color: var(--color-on-solid-text-strong);
+  font-size: var(--font-size-caption);
+  line-height: 1.6;
+  pointer-events: none;
+}
+
+/* 页面大纲：原型只有组件名称，一处一个可点项 */
+.sc-outline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 12px 18px;
+  overflow: auto;
+}
+
+.sc-outline-list button {
+  display: block;
+  width: 100%;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+.sc-outline-list button:hover {
+  background: var(--color-fill-1);
+}
+
+.sc-outline-list button.is-active {
+  background: var(--color-primary-bg-subtle);
+  color: var(--sc-accent-text);
+}
+
+/* 组件状态：禁用交互 */
+.sc-component.is-disabled {
+  cursor: default;
+}
+
+/* 右栏「位置与尺寸」块（原型 .uv-box-settings） */
+.sc-box-settings {
+  flex: none;
+  padding: var(--space-3) var(--space-3) 0;
+}
+
+.sc-box-settings h4 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-1);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+/* 右栏页签（组件设置 / 数据与交互）：固定在顶部，不随内容滚动 */
+.sc-prop-tabs {
+  display: flex;
+  align-items: center;
+  flex: none;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+}
+
+/* 只有内容区滚动，滚动条不覆盖顶部胶囊 */
+.sc-prop-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+
+
+.sc-checkset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-3);
+}
+
+.sc-fv-required {
+  margin-left: 2px;
+  color: var(--color-danger-border);
+  font-style: normal;
+}
+
+.sc-fv-desc {
+  flex: none;
+  font-size: var(--font-size-caption);
+  opacity: 0.7;
+}
+
+/* ---------------- 编辑器头 / 中间页签（原型 editor-bar / editor-tabs） ---------------- */
+
+.sc-editor-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+  height: 52px;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+}
+
+.sc-editor-divider {
+  width: 1px;
+  height: 18px;
+  background: var(--color-fill-4);
+}
+
+.sc-editor-bar .sc-tag {
+  flex: none;
+}
+
+.sc-editor-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* 中间页签：居中 + 底部蓝条；左侧是「组件视图 / 源码视图」切换 */
+.sc-editor-tabs {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  flex: none;
+  height: 40px;
+  border-bottom: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+}
+
+.sc-editor-tabs .tabs {
+  height: 100%;
+}
+
+.sc-mode-switch {
+  position: absolute;
+  left: var(--space-2);
+  top: 5px;
+  display: flex;
+  gap: 4px;
+}
+
+.sc-mode-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-3);
+  cursor: pointer;
+}
+
+.sc-mode-switch button.is-active {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-bg-subtle);
+  color: var(--sc-accent-text);
+}
+
+.sc-mode-switch button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+/* ---------------- 画布区：面包屑 + 画布工具条 ---------------- */
+
+.sc-stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--color-bg-1);
+}
+
+.sc-canvas-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: none;
+  height: 42px;
+  padding: 0 var(--space-4);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  /* 按钮改成描边后整行更宽：窗口窄时横向滚动而不是裁掉右侧入口 */
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sc-canvas-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.sc-canvas-bar-label {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* 「已选 xxx」贴在本行最右侧 */
+.sc-canvas-bar-selected {
+  flex: none;
+  margin-left: auto;
+  color: var(--color-text-2);
+  white-space: nowrap;
+}
+
+.sc-canvas-bar-spacer {
+  flex: 1 1 auto;
+}
+
+.sc-zoom {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  white-space: nowrap;
+}
+
+.sc-zoom .sel-wrap {
+  width: 78px;
+}
+
+.sc-devices {
+  display: flex;
+  gap: var(--space-1);
+}
+
+/* 设备切换就是两个小号三级按钮：只裁宽度，描边与悬停交给 `.ds-btn-tertiary` */
+.sc-devices button {
+  width: 28px;
+  padding: 0;
+  color: var(--color-text-3);
+}
+
+/* 当前设备用主色描边区分；类名不叫 is-active，否则会撞上 `.ds-btn.is-active` 的灰色按下态 */
+.sc-devices .ds-btn.is-current,
+.sc-devices .ds-btn.is-current:not(:disabled):hover {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-bg-subtle);
+  color: var(--sc-accent-text);
+}
+
+.sc-stage-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4px var(--space-4) var(--space-5);
+}
+
+/* 子元素按容器宽度收缩，min-content 不再把中间栏撑出右栏 */
+.sc-stage > * {
+  min-width: 0;
+}
+
+.sc-section {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+.sc-section h4 {
+  margin: 0 0 var(--space-3);
+  color: var(--color-text-1);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+.sc-page-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin: var(--space-2) 0;
+}
+
+.sc-page-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-sm);
+}
+
+.sc-page-row.is-active {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-bg-subtle);
+}
+
+.sc-page-row-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-1);
+  font-size: var(--font-size-caption);
+  text-align: left;
+  cursor: pointer;
+}
+
+.sc-page-row-name em {
+  margin-left: var(--space-2);
+  color: var(--sc-accent-text);
+  font-style: normal;
+}
+
+.sc-page-row-actions {
+  display: flex;
+  flex: none;
+  gap: 2px;
+}
+
+/* 页面参数编辑行 */
+.sc-param-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border-1);
+}
+
+/* 参数行字段多：输入框可伸缩，类型/勾选/移除按内容占位，窄了就整体换行 */
+.sc-param-row > .inp {
+  flex: 1 1 132px;
+  min-width: 112px;
+}
+
+.sc-param-row > .sel-wrap {
+  flex: 0 0 96px;
+}
+
+/* 左栏页签铺满栏宽，文字不换行（两个等宽页签） */
+.sc-outline-tabs .tabs {
+  width: 100%;
+  border-bottom: 0;
+}
+
+.sc-outline-tabs .tabs.is-sm .tabs-item {
+  flex: 1 1 0;
+  min-width: 0;
+  align-items: flex-end;
+  height: 40px;
+  /* 文字与底部蓝条间距 10px：底部内边距 12 - 指示条 2（与表单编辑器一致） */
+  padding: 0 var(--space-2) 12px;
+  white-space: nowrap;
+  justify-content: center;
+}
+
+/* 颜色控件在右栏铺满整格：外层是 inline-flex，被 blockify 成 flex 后会收缩回
+   「色板 + 色值 + 箭头」的内容宽（min-width 132px），与相邻输入框宽度不齐 */
+.sc-right .ds-colorpicker-trigger {
+  flex: 1 1 auto;
+  min-width: 0;
+  width: 100%;
+}
+
+/* 右栏胶囊：整体在栏内水平居中；两档等宽 —— 四字按五字的宽度取齐，切换时白胶囊不跳。
+   inline-grid + grid-auto-columns:1fr 在「宽度由内容决定」的容器里会把两列拉成同一宽度 */
+.sc-right .tabs.is-segment {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: fit-content;
+  margin: 0 auto;
+  padding: 2px;
+}
+
+.sc-right .tabs.is-segment .tabs-item {
+  min-width: 0;
+  height: var(--size-control-mini);
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-caption);
+  white-space: nowrap;
+}

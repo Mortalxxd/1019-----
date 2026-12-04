@@ -1,0 +1,15 @@
+﻿<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="currentColor"
+>
+  <path
+    fill-rule="evenodd"
+    d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-16a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2z M6.9 8h5.2a.9 .9 0 0 1 0 1.8h-5.2a.9 .9 0 0 1 0 -1.8z M6.9 12h5.2a.9 .9 0 0 1 0 1.8h-5.2a.9 .9 0 0 1 0 -1.8z M17 7.8a2.6 2.6 0 1 0 0 5.2a2.6 2.6 0 0 0 0 -5.2z"
+  />
+  <path d="M6.9 8h5.2a.9 .9 0 0 1 0 1.8h-5.2a.9 .9 0 0 1 0 -1.8z" fill="var(--icon-accent)" />
+  <path d="M6.9 12h5.2a.9 .9 0 0 1 0 1.8h-5.2a.9 .9 0 0 1 0 -1.8z" fill="var(--icon-accent)" />
+  <path d="M17 7.8a2.6 2.6 0 1 0 0 5.2a2.6 2.6 0 0 0 0 -5.2z" fill="var(--icon-accent)" />
+</svg>

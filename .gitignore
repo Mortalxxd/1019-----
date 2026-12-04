@@ -1,0 +1,26 @@
+node_modules
+node_modules
+.studio-dist
+.data-platform-dist
+.legacy-dist
+# dev server / prototype static server temp logs and scripts
+.tmp-dev.log
+.tmp-proto*.mjs
+# Claude Code 的 skills 目录是指向 .github/skills 的目录联接（本机生成，非副本）
+# 重建：npm run skills:link
+.claude/skills
+# 独立业务端代码（gitlab.staq360.com/ai/lowcodeplatforms，仅本地用于测试 skill 效果）
+# 自带 .git，与中台仓库无关联；整体删除即彻底移除
+lowcodeplatforms/
+
+# 业务端改造示范件的中间产物（单文件 HTML 才是交付物）
+业务端改造-低代码平台/dist
+
+# 页面清点表（skills:inventory 生成，属过程产物）
+.page-inventory/
+
+# 构建中间产物：交付物是各入口的单文件 HTML（根目录「交通帮中台设计规范.html」等），
+# dist 里是每次构建的 chunk，体积以 GB 计，永不入库
+dist/
+# 规范站单文件的发布副本（与根目录单文件同内容，避免双份 10MB）
+.deploy_spec/

@@ -1,0 +1,5942 @@
+/* ============================================================================
+   濞达絽绨奸崬顒勬儘娴ｆ悂鎸柛娆忓簻缁辨瑩骞愭径濠傛枾闁?10 濞戞搩浜滈崣鍡涘矗閿濆娅㈤柡瀣缁辨俺鐭?妤犵偛鍟胯ぐ瀛橆殽閵婏妇浠?
+   缂備焦鎸婚悗顖涚▔鎼粹€虫枾闁?.platform-shell 濞戞挴鍋撻柤鐤彧缁辫鲸锛愬鍡楊棌/閻庢稒顨呰ぐ?闂傚倻顥愮粣?闁革箑妫滈～妤呭礂閵娾晛鍔ラ柛?global.css 闁汇劌瀚銏＄▕婢跺﹤缍侀梺鎻掗獜缁?
+   闂侇偅姘ㄩ弫銈夊箳瑜屽▎銏″緞瀹ュ洦鏆忓☉鎿冨幖瑜?ds-* / inp / sel / tabs / tag / ds-table / mdl闁挎稑鏈﹢浼村棘閸ワ附顐介柛娆樹簻閸熸捇鐛崘鎻掗叡濡ょ姰鍔嶉悘锕傚Υ?
+   ============================================================================ */
+
+/* 濞达絽绨奸崬顒勬儘娴ｆ悂鎸柛娆愬濞堟垿濡村畝鍕ㄥ亾婢跺鍘?/ 鐎殿噣缂氶惃鐔煎棘閸パ呮憻闁靛棗绉剁划鐑樼▔閳ь剟宕ｉ弽锕€鐦滃Λ鐗堫焾婢?09 闂傚啳顔愮槐?
+   闁哄棙顨夋竟濠冪▔?09 闂傚啯婀圭紞鏃€绋夐悜妯荤€悗娑欘殔椤曨喖袙閺傚灝顔婂☉鎾崇Х閸愬鏁嶉崼銏狀唺 3:1闁挎稑顧€缁辨繈宕氶崶褍鐓傞柡鍡橆殙婢瑰﹥绋夋繝姘兼毌闁煎浜滅换渚€鎯冮崟顐㈢箒閻犲鍟弸鍐偓娑欍仠閳?*/
+:root {
+  --st-accent-text: var(--color-primary-solid);
+}
+
+:root[data-theme='dark'] {
+  --st-accent-text: var(--color-primary-text);
+}
+
+.st-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--color-bg);
+}
+
+/* 闁哄牜浜濈€垫洘绋夐鐐查叡缂侇偉顕ч幃鏇㈡儍閸曨偄鏂ч柣銏㈠枑鐢埖绂掗崼鏇犲笡閻?13.33px闁挎稑鐬肩划鐑樼▔閳ь剛绱掕婢规瑥顫㈤敐鍡樼€悗娑欘殔瑜?*/
+.st-shell button,
+.st-shell input,
+.st-shell select,
+.st-shell textarea {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+.st-topbar-module {
+  display: flex;
+  align-items: center;
+  height: var(--size-control);
+  margin-left: var(--space-3);
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-on-solid-fill);
+  color: var(--color-on-solid-text);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+/* 标题栏右上角的账号：侧栏的账号块整体移到这里，菜单向下展开 */
+.st-topbar-account {
+  position: relative;
+}
+
+.st-topbar-account > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-control);
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  color: var(--color-on-solid-text);
+  cursor: pointer;
+  list-style: none;
+}
+
+/* 展开 / 收起沿用选择器的节奏：默认向下，展开时翻转 180° 并转到强调色 */
+.st-account-caret {
+  flex: none;
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.st-topbar-account[open] > summary .st-account-caret {
+  color: var(--color-white);
+  transform: rotate(180deg);
+}
+
+.st-topbar-account > summary::-webkit-details-marker {
+  display: none;
+}
+
+.st-topbar-account > summary:hover {
+  background: var(--color-on-solid-fill);
+}
+
+.st-topbar-account-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.25;
+}
+
+.st-topbar-account-text strong {
+  color: var(--color-on-solid-text-strong);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.st-topbar-account-text small {
+  color: var(--color-on-solid-text);
+  font-size: var(--font-size-caption);
+  opacity: 0.72;
+  white-space: nowrap;
+}
+
+.st-topbar-account .st-account-menu {
+  top: calc(100% + var(--space-1));
+  right: 0;
+  bottom: auto;
+  left: auto;
+  min-width: 220px;
+}
+
+.st-body {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ---------- 鐎归潻缂氶弲璺侯啅閵夈倗绋婄紒灞炬そ濡?---------- */
+
+.st-side {
+  display: flex;
+  flex-direction: column;
+  width: 236px;
+  flex: none;
+  padding: var(--space-3);
+  border-right: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+}
+
+.st-workspace {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-1);
+  text-align: left;
+  cursor: pointer;
+}
+
+.st-workspace:hover {
+  background: var(--color-fill-1);
+}
+
+.st-workspace-glyph {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-bg-subtle);
+  color: var(--st-accent-text);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+.st-workspace-text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+.st-workspace-text strong {
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+.st-workspace-text small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-side-caption {
+  margin: var(--space-4) var(--space-2) var(--space-2);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  letter-spacing: 0.04em;
+}
+
+.st-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.st-side-bottom {
+  margin-top: auto;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-1);
+}
+
+.st-side-note {
+  margin: 0 0 var(--space-2);
+  padding: 0 var(--space-2);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-side-help {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  height: 32px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  cursor: pointer;
+}
+
+.st-side-help:hover {
+  background: var(--color-fill-1);
+  color: var(--color-text-1);
+}
+
+.st-account-avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-primary-solid);
+  color: var(--color-white);
+  font-size: var(--font-size-caption);
+}
+
+.st-account-menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(100% + var(--space-1));
+  z-index: 30;
+  padding: var(--space-1);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.st-account-caption {
+  padding: var(--space-2);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-account-menu button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-1);
+  text-align: left;
+  cursor: pointer;
+}
+
+.st-account-menu button:hover,
+.st-account-menu button.is-active {
+  background: var(--color-fill-1);
+}
+
+.st-account-menu button span:not(.st-account-avatar) {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.st-account-menu button small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+/* ---------- 濞戞捁顕х亸顖炲春?---------- */
+
+.st-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.st-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  flex: none;
+  padding: 0 var(--space-8);
+  border-bottom: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+}
+
+.st-breadcrumb {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-3);
+  font-size: var(--font-size-body);
+}
+
+.st-breadcrumb b {
+  color: var(--color-text-1);
+  font-weight: 600;
+}
+
+.st-header-divider {
+  height: 16px;
+  border-left: 1px solid var(--color-border-2);
+}
+
+.st-icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: var(--size-control);
+  height: var(--size-control);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-2);
+  cursor: pointer;
+}
+
+.st-icon-btn:hover {
+  background: var(--color-fill-1);
+  color: var(--color-text-1);
+}
+
+.st-icon-btn.is-selected {
+  background: var(--color-primary-bg-subtle);
+  color: var(--st-accent-text);
+}
+
+.st-content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-7) var(--space-8);
+}
+
+.st-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 40px;
+  flex: none;
+  padding: 0 var(--space-8);
+  border-top: 1px solid var(--color-border-1);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  background: var(--color-bg-white);
+}
+
+/* ---------- 濡炪倗鏁诲浼村冀閸ヮ剦鏆?---------- */
+
+.st-page-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-6);
+}
+
+.st-eyebrow {
+  color: var(--st-accent-text);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.st-title {
+  margin: var(--space-1) 0 var(--space-2);
+  color: var(--color-text-1);
+  /* 闂傚洠鍋撴慨鐟板€风拹?+12px闁?2px 濞戞挸绉村﹢顏嗏偓娑欘殔瑜版寧鎯旇箛鎾崇仚闁告劕鎷戠槐婵嬪矗閺嶃劍浠橀柟鎭掑劥缁诲酣鎯?24px 婵?*/
+  font-size: var(--font-size-title-3);
+  font-weight: 600;
+}
+
+.st-desc {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+}
+
+.st-head-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+/* ---------- 闁圭娲﹂悥锝夊础?---------- */
+
+.st-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.st-stat {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+.st-stat-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-bg-subtle);
+  color: var(--st-accent-text);
+}
+
+.st-stat-icon.is-green {
+  background: var(--color-tag-green-bg);
+  color: var(--color-tag-green-solid);
+}
+
+.st-stat-icon.is-purple {
+  background: var(--color-tag-purple-bg);
+  color: var(--color-tag-purple-solid);
+}
+
+.st-stat-icon.is-amber {
+  background: var(--color-tag-amber-bg);
+  color: var(--color-tag-amber-solid);
+}
+
+.st-stat-label {
+  display: block;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-stat-value {
+  display: block;
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-3);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.st-stat-value small {
+  margin-left: 2px;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  font-weight: 400;
+}
+
+.st-stat-caption {
+  display: block;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+/* ---------- 閹煎瓨姊婚弫銈夊礌?---------- */
+
+.st-area {
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+.st-area-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 0 var(--space-5);
+  border-bottom: 1px solid var(--color-border-1);
+}
+
+.st-tabs {
+  border-bottom: 0;
+}
+
+.st-tab-count {
+  margin-left: var(--space-1);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-view-switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.st-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-4) var(--space-5);
+}
+
+.st-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 280px;
+  color: var(--color-text-3);
+}
+
+.st-search .inp {
+  flex: 1;
+}
+
+.st-select {
+  width: 160px;
+}
+
+.st-filter-end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  color: var(--color-text-3);
+  font-size: var(--font-size-body);
+}
+
+.st-app-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: var(--space-4);
+  padding: 0 var(--space-5) var(--space-5);
+}
+
+/* 闁告帗顨夐妴鍐喆閸℃绂堥柨娑欎亢閵嗗啴寮介梻瀵哥憿闁告绱曟晶鏍礂鏉堚晜鏆忛柛姘缁斿瓨绺藉Δ鈧崬瀛樻綇绾懐鐛╅柨娑樼灱閻愭洘銇勯棃娑欑彜闂傚懎绻楅妴鍐冀闂傚顏遍悹褔鏀遍弫褰掑捶閵娿儺鍟囬柛锝冨妼閸?*/
+.st-table-block {
+  padding: 0 var(--space-5) var(--space-5);
+}
+
+.st-app-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+.st-app-card:hover {
+  border-color: var(--color-primary-border);
+  box-shadow: var(--shadow-sm);
+}
+
+.st-app-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+/* 应用图标磁贴：参考画板的「渐变圆角方块 + 纯白实心图形」，
+   色系由 --app-tile-* 下发，两套主题共用（色块自带对比，不随页面底色变化）。
+   尺寸固定 40，图形 22，圆角取 --radius-xl，切换应用时卡片高度不变。 */
+.st-app-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-xl);
+  color: var(--color-white);
+}
+
+.st-app-icon.is-orange {
+  background: var(--app-tile-orange);
+}
+
+.st-app-icon.is-amber {
+  background: var(--app-tile-amber);
+}
+
+.st-app-icon.is-green {
+  background: var(--app-tile-green);
+}
+
+.st-app-icon.is-cyan {
+  background: var(--app-tile-cyan);
+}
+
+.st-app-icon.is-sky {
+  background: var(--app-tile-sky);
+}
+
+.st-app-icon.is-purple {
+  background: var(--app-tile-purple);
+}
+
+.st-app-icon.is-red {
+  background: var(--app-tile-red);
+}
+
+.st-app-status {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.st-app-title {
+  margin: 0;
+  color: var(--color-text-1);
+  /* 闂傚洠鍋撴慨鐟板€风拹?+4px闁?8px 濞戞挸绉村﹢顏嗏偓娑欘殔瑜版寧鎯旇箛鎾崇仚闁告劕鎷戠槐婵嬪矗閺嶃劍浠橀柟鎭掑劥缁诲酣鎯?17px 婵?*/
+  font-size: var(--font-size-dialog-title);
+  font-weight: 600;
+}
+
+/* 闁告搩鍨遍悥锝嗭紣濡儤绁奸悗瑙勮壘瀹曠増绋夐妶鍫斀闁挎稒鑹鹃崬瀵糕偓鍦嚀閻垶鎮惧▎鎴烆仱闁靛棔绀侀崬瀵糕偓鍦嚀椤﹀潡宕氬▎鎴為槣闁伙絻鍎荤槐婵嬪础閿涘嫬顣诲Δ鍌浢€规娊宕堕悩鎰佸妰閻庨潧缍婄紞?*/
+.st-app-desc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  min-height: calc(var(--size-line) * 2);
+  overflow: hidden;
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  line-height: var(--size-line);
+  overflow-wrap: anywhere;
+}
+
+.st-app-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-app-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-app-owner {
+  margin-left: auto;
+}
+
+.st-app-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border-1);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-app-foot > span {
+  flex: none;
+  white-space: nowrap;
+}
+
+/* 闁瑰灝绉崇紞鏃堝礌閸濆嫭鍊栭柟鍝勵槸婢ф寧鎷呭▎蹇ｅ晬閹艰揪绠戦懟鐔虹矉娴ｈ鍓鹃柟骞垮灱椤㈡垿鏁嶇仦鐐澒濞戞挸绉崇粭鍛存儍閸曨剙鐦婚梺绛嬪枤閺侀亶鎳樺顓熸嫳闁衡偓閹壆绠婚柕鍡楁湰濞叉寧寰勫銉㈠亾?*/
+.st-app-actions {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-1);
+  min-width: 0;
+  overflow: hidden;
+}
+
+.st-app-more.st-icon-btn {
+  width: var(--size-control-mini);
+  height: var(--size-control-mini);
+}
+
+.st-empty {
+  grid-column: 1 / -1;
+  padding: var(--space-8);
+  color: var(--color-text-3);
+  text-align: center;
+}
+
+/* ---------- 闁告濮崇紞鍛▔鎼粹€崇盎闁?---------- */
+
+.st-pending {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-8) 0;
+  text-align: center;
+}
+
+.st-pending-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-xl);
+  background: var(--color-fill-1);
+  color: var(--color-text-3);
+}
+
+.st-help {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+}
+
+.st-help-mask {
+  position: absolute;
+  inset: 0;
+  background: var(--color-mask);
+}
+
+.st-help-panel {
+  position: relative;
+  width: 520px;
+  max-width: calc(100vw - var(--space-8));
+}
+
+.st-help-list {
+  margin: 0;
+  padding-left: var(--space-5);
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  line-height: 1.8;
+}
+
+@media (max-width: 1180px) {
+  .st-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ---------- 02 濡炪倗鏁诲鎵媼閹规劦鍚€闁挎稒淇洪鏇犳媼閳ュ厖绱ｅù锝嗙矊鐏?---------- */
+
+.st-designer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.st-designer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  border-bottom: 1px solid var(--color-border-1);
+}
+
+.st-designer-identity {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.st-designer-identity > div {
+  min-width: 0;
+}
+
+.st-designer-identity strong {
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.st-designer-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-bg-subtle);
+  color: var(--st-accent-text);
+}
+
+.st-design-context {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  white-space: nowrap;
+}
+
+.st-dot {
+  margin: 0 var(--space-1);
+}
+
+.st-designer-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.st-design-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  border-bottom: 1px solid var(--color-border-1);
+}
+
+/* 濠㈣埖鐗楅、瀣啅閸欏绠掑☉鎾愁儓缁旂喖鎮惧畝瀣闁告劕鎳庨惇鐗堛亜閻㈡鍔☉鎾崇Т閸熲偓闂佹彃绉撮ˇ鏌ユ偨閼姐倕娈?*/
+.st-design-tabs .tabs {
+  border-bottom: 0;
+}
+
+.st-design-help {
+  margin-left: auto;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-pages-shell {
+  display: flex;
+  gap: var(--space-4);
+  min-height: 0;
+}
+
+.st-page-tree {
+  width: 240px;
+  flex: none;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+.st-tree-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+.st-page-workspace {
+  flex: 1;
+  min-width: 0;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+.st-page-ws-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.st-page-ws-title {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-2);
+  font-weight: 600;
+}
+
+.st-page-ws-desc {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+}
+
+.st-page-ws-tabs {
+  margin: var(--space-4) 0 var(--space-3);
+}
+
+.st-page-preview {
+  padding: var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-fill-1);
+}
+
+.st-preview-title {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-2);
+  font-weight: 600;
+}
+
+.st-preview-desc {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-3);
+  font-size: var(--font-size-body);
+}
+
+.st-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.st-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.st-field-label {
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+}
+
+.st-upload-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin: var(--space-4) 0;
+}
+
+.st-upload {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.st-upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-4);
+  border: 1px dashed var(--color-border-2);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  cursor: pointer;
+}
+
+.st-upload-box:hover {
+  border-color: var(--color-primary-border);
+  color: var(--st-accent-text);
+}
+
+.st-upload-box small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-module-pending {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-8);
+  text-align: center;
+}
+/* ---------- 閻犱焦宕橀绋款啅閵夈倗绋婇柛鏍皑缁变即宕楅妸銉ф綄鐎殿喖婀遍悰?---------- */
+
+.st-modal-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+}
+
+.st-modal-mask {
+  position: absolute;
+  inset: 0;
+  background: var(--color-mask);
+}
+
+.st-modal {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: calc(100vw - 32px);
+  height: calc(100vh - 24px);
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-white);
+  box-shadow: var(--shadow-hover);
+}
+
+.st-modal .st-designer-head {
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--color-border-1);
+}
+
+.st-modal .st-design-tabs {
+  padding: 0 var(--space-5);
+  border-bottom: 1px solid var(--color-border-1);
+}
+
+.st-draft-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  height: var(--size-control-sm);
+  margin-left: var(--space-3);
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  cursor: pointer;
+}
+
+.st-modal .st-pages-shell {
+  flex: 1;
+  min-height: 0;
+  gap: 0;
+  padding: 0;
+}
+
+.st-modal .st-page-tree {
+  display: flex;
+  flex-direction: column;
+  width: 248px;
+  padding: var(--space-3);
+  border: 0;
+  border-right: 1px solid var(--color-border-1);
+  border-radius: 0;
+}
+
+.st-tree-search {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: var(--space-2) 0;
+  color: var(--color-text-3);
+}
+
+.st-tree-search .inp {
+  flex: 1;
+}
+
+.st-modal .st-page-workspace {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--color-bg-white);
+}
+
+.st-modal .st-page-ws-head {
+  padding: var(--space-4) var(--space-5) var(--space-3);
+  background: var(--color-bg-white);
+}
+
+.st-page-type {
+  margin-left: var(--space-2);
+  vertical-align: middle;
+}
+
+.st-canvas-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-5);
+  border-top: 1px solid var(--color-border-1);
+  border-bottom: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+}
+
+.st-canvas-tab {
+  border: 0;
+  background: transparent;
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  cursor: pointer;
+}
+
+.st-canvas-tab.is-active {
+  color: var(--st-accent-text);
+  font-weight: 600;
+}
+
+.st-canvas-split {
+  display: flex;
+  gap: var(--space-1);
+  margin-left: auto;
+  margin-right: auto;
+  padding: 2px;
+  border-radius: var(--radius-md);
+  background: var(--color-fill-2);
+}
+
+.st-canvas {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-6) var(--space-5);
+}
+
+.st-canvas-card {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: var(--space-7) var(--space-6);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+  box-shadow: var(--shadow-sm);
+  text-align: center;
+}
+
+.st-canvas-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-bg-subtle);
+  color: var(--st-accent-text);
+}
+
+.st-canvas-card .st-form-grid {
+  margin-top: var(--space-6);
+  text-align: left;
+}
+
+/* 闊洤鎳庨敐鐐哄及閻斿嘲濞囬柨娑欑煯缁旀潙顕ョ€ｎ亝韬柡宥呮川椤掔兘寮崶褏鎽熼柛娆忓帠閺呭爼濡存笟鈧Λ璺ㄦ崉?4px闁挎稑鐗呯粭灞剧▔椤撶偛閰?.frm-req 闁告艾鑻ぐ娑橆嚗閸曞墎绀?*/
+.st-field-label.is-required::after {
+  content: '*';
+  margin-left: 4px;
+  color: var(--color-danger-solid);
+}
+
+.st-canvas-card .st-upload-box {
+  align-items: center;
+  padding: var(--space-3);
+}
+
+.st-inspector {
+  width: 236px;
+  flex: none;
+  padding: var(--space-4);
+  border-left: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+  overflow: auto;
+}
+
+.st-inspector-block + .st-inspector-block {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-1);
+}
+
+.st-inspector-title {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-1);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+.st-inspector-list {
+  margin: 0;
+  font-size: var(--font-size-caption);
+}
+
+.st-inspector-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+}
+
+.st-inspector-list dt {
+  color: var(--color-text-3);
+}
+
+.st-inspector-list dd {
+  margin: 0;
+  color: var(--color-text-1);
+  text-align: right;
+}
+
+.st-chain {
+  margin: 0;
+  padding-left: var(--space-4);
+  font-size: var(--font-size-caption);
+}
+
+.st-chain li {
+  margin-bottom: var(--space-2);
+}
+
+.st-chain strong {
+  display: block;
+  color: var(--color-text-1);
+  font-weight: 500;
+}
+
+.st-chain small {
+  color: var(--color-text-3);
+}
+
+.st-inspector-link {
+  margin-top: var(--space-1);
+  border: 0;
+  background: transparent;
+  color: var(--st-accent-text);
+  font-size: var(--font-size-caption);
+  cursor: pointer;
+}
+
+.st-inspector-note {
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: 1.6;
+}
+
+/* ---------- 02 濡炪倗鏁诲鎵媼閹规劦鍚€闁挎稒宀搁妴澶愭閵忋埄鍚€闁?---------- */
+
+.st-tree-head strong {
+  color: var(--color-text-1);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+.st-icon-btn.is-primary {
+  background: var(--color-primary-solid);
+  color: var(--color-white);
+}
+
+.st-icon-btn.is-primary:hover {
+  background: var(--color-primary-solid-hover);
+}
+
+.st-tree-rename {
+  width: 120px;
+  height: var(--size-control-sm);
+}
+
+.st-page-ws-head {
+  flex: none;
+}
+
+.st-head-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* ---------- 02 濡炪倗鏁诲鎵媼閹规劦鍚€闁挎稒宀搁妴澶愭閵忋値鏆曢悷娆忕墛閳?---------- */
+
+.st-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 288px;
+  flex: 1;
+  min-height: 0;
+}
+
+.st-overview-preview {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: auto;
+  padding: var(--space-4) var(--space-5) var(--space-6);
+}
+
+.st-preview-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.st-preview-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+}
+
+.st-green-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-success-solid);
+}
+
+
+
+
+.st-preview-toolbar .tabs {
+  margin-left: auto;
+}
+
+.st-preview-stage {
+  display: flex;
+  justify-content: center;
+}
+
+.st-form-paper {
+  width: 100%;
+  max-width: 680px;
+  padding: var(--space-6) var(--space-6) var(--space-5);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.st-form-paper.is-mobile {
+  max-width: 390px;
+}
+
+.st-paper-head {
+  text-align: center;
+}
+
+.st-paper-emblem {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-bg-subtle);
+  color: var(--st-accent-text);
+}
+
+.st-paper-head h2 {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-2);
+  font-weight: 600;
+}
+
+.st-paper-head p {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-body);
+}
+
+.st-identity-note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin: var(--space-4) 0 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-bg-subtle);
+  color: var(--st-accent-text);
+  font-size: var(--font-size-caption);
+}
+
+.st-identity-note small {
+  display: block;
+  color: var(--color-text-3);
+}
+
+.st-form-paper .st-form-grid {
+  margin-top: var(--space-5);
+}
+
+.st-form-paper.is-mobile .st-form-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.st-input-preview {
+  height: var(--size-control);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+  color: var(--color-text-3);
+  line-height: calc(var(--size-control) - 2px);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.st-input-preview.is-textarea {
+  height: auto;
+  min-height: 76px;
+  padding: var(--space-2) var(--space-3);
+  line-height: var(--line-height-relaxed);
+  white-space: normal;
+}
+
+.st-paper-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-6);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-1);
+}
+
+.st-paper-foot small {
+  margin-left: auto;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+/* ---------- 02 濡炪倗鏁诲鎵媼閹规劦鍚€闁挎稒鑹捐ぐ鎼佸冀韫囨稏鈧妫冮～顓濈箚闁?---------- */
+
+.st-page-summary {
+  padding: var(--space-4) var(--space-5);
+  border-left: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+  overflow: auto;
+}
+
+.st-page-summary h3 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-1);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+.st-page-summary dl {
+  margin: 0;
+  font-size: var(--font-size-caption);
+}
+
+.st-page-summary dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+}
+
+.st-page-summary dt {
+  flex: none;
+  color: var(--color-text-3);
+}
+
+.st-page-summary dd {
+  margin: 0;
+  color: var(--color-text-1);
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.st-summary-divider {
+  height: 1px;
+  margin: var(--space-4) 0;
+  background: var(--color-fill-2);
+}
+
+.st-link-button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--st-accent-text);
+  font-size: var(--font-size-caption);
+  cursor: pointer;
+}
+
+.st-link-button:hover {
+  text-decoration: underline;
+}
+
+.st-summary-tip {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ---------- 02 濡炪倗鏁诲鎵媼閹规劦鍚€闁挎稒姘ㄧ槐顏呮綇閹存繀绱ｅù锝嗙矊鐏?---------- */
+
+.st-editor {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+}
+
+.st-editor-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+  padding: var(--space-2) var(--space-5);
+  border-bottom: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+}
+
+.st-editor-divider {
+  height: 16px;
+  border-left: 1px solid var(--color-border-2);
+}
+
+.st-editor-name {
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+.st-editor-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.st-editor-tabs {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex: none;
+  padding: 0 var(--space-5);
+  border-bottom: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+}
+
+
+
+
+.st-builder {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.st-palette {
+  display: flex;
+  flex-direction: column;
+  width: 268px;
+  flex: none;
+  border-right: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+  overflow: auto;
+}
+
+.st-palette-body {
+  padding: var(--space-3) var(--space-4) var(--space-4);
+}
+
+.st-palette-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: var(--space-2);
+  color: var(--color-text-1);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+.st-palette-title span {
+  color: var(--color-text-3);
+  font-weight: 400;
+}
+
+.st-palette-group + .st-palette-group {
+  margin-top: var(--space-4);
+}
+
+.st-palette-group h4 {
+  margin: 0 0 var(--space-2);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  font-weight: 500;
+}
+
+.st-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.st-palette-grid button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-2) var(--space-2);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.st-palette-grid button span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.st-palette-grid button:hover {
+  border-color: var(--color-primary-border);
+  color: var(--st-accent-text);
+}
+
+.st-palette-note {
+  margin: var(--space-4) 0 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+
+.st-outline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+}
+
+.st-outline strong {
+  color: var(--color-text-1);
+  font-size: var(--font-size-caption);
+}
+
+.st-outline small {
+  margin-bottom: var(--space-1);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-outline button {
+  height: 30px;
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  text-align: left;
+  cursor: pointer;
+}
+
+.st-outline button:hover {
+  background: var(--color-fill-1);
+}
+
+.st-outline button.is-active {
+  background: var(--color-primary-bg-subtle);
+  color: var(--st-accent-text);
+}
+
+.st-builder-stage {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  background: var(--color-fill-1);
+}
+
+.st-breadcrumb-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  flex: none;
+  padding: var(--space-2) var(--space-5);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-device-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex: none;
+  padding: var(--space-2) var(--space-5);
+  border-bottom: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.st-device-bar .st-select {
+  width: 140px;
+}
+
+.st-device-bar .tabs {
+  margin-left: auto;
+}
+
+.st-device-label {
+  color: var(--color-text-3);
+}
+
+.st-builder-stage .st-canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.st-canvas-field {
+  position: relative;
+  padding: var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+
+.st-canvas-field:hover {
+  border-color: var(--color-primary-border);
+}
+
+.st-canvas-field.is-selected {
+  border-color: var(--color-primary-solid);
+  background: var(--color-primary-bg-subtle);
+}
+
+.st-field-tools {
+  position: absolute;
+  top: -12px;
+  right: var(--space-2);
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.st-field-tools button {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 18px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  cursor: pointer;
+}
+
+.st-field-tools button:hover {
+  background: var(--color-primary-solid);
+  color: var(--color-white);
+}
+
+.st-system-actions {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-2);
+  padding-bottom: var(--space-6);
+}
+
+.st-system-actions button {
+  min-width: 96px;
+  height: var(--size-control);
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  cursor: pointer;
+}
+
+.st-system-actions button.is-primary {
+  border-color: var(--color-primary-solid);
+  background: var(--color-primary-solid);
+  color: var(--color-white);
+}
+
+.st-system-actions button.is-selected {
+  border-color: var(--color-primary-solid);
+  box-shadow: 0 0 0 2px var(--color-primary-bg-selected);
+}
+
+/* ---------- 02 濡炪倗鏁诲鎵媼閹规劦鍚€闁挎稒鑹鹃惈姗€骞€瑜斿浼村级閸栵紕绀勭紓浣规尰閻庮垳鈧潧缍婄紞鍫ュ储閻旈鈧?.property-panel闁?---------- */
+
+.st-props {
+  display: flex;
+  flex-direction: column;
+  width: 320px;
+  min-width: 290px;
+  max-width: 520px;
+  flex: none;
+  border-left: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+  overflow: hidden;
+}
+
+/* 闁告瑨娅曢悥顕€宕ｉ娑樼彌闁瑰嘲鈧喓娈堕悗瑙勬灮缁?px 闁告稒鍨濋懙鎴﹀礌鏉炴媽鍘梻鍌滅節缁旀挳寮?1px 缂?*/
+.st-inspector-resizer {
+  position: relative;
+  flex: none;
+  width: 8px;
+  margin-left: -4px;
+  cursor: col-resize;
+  background: transparent;
+}
+
+.st-inspector-resizer::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 3px;
+  width: 2px;
+  border-radius: 1px;
+  background: transparent;
+  transition: background-color 0.16s ease;
+}
+
+.st-inspector-resizer:hover::after,
+.st-inspector-resizer:focus-visible::after {
+  background: var(--color-primary-border);
+}
+
+.st-inspector-resizer:focus-visible {
+  outline: none;
+}
+
+.st-prop-tabs {
+  flex: none;
+}
+
+.st-prop-head {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4) var(--space-2);
+}
+
+.st-prop-head strong {
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+.st-prop-head small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-prop-head code {
+  font-family: var(--font-family-mono);
+}
+
+.st-prop-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-2) var(--space-4) var(--space-4);
+}
+
+.st-prop-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.st-prop-group h4 {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+.st-prop-group + .st-prop-group {
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-1);
+}
+
+.st-prop-scroll .ds-collapse.is-ghost .ds-collapse-head {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.st-prop-scroll .ds-collapse-inner {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* 閻忕偟鍋為埀顑洦妗ㄩ柡澶婃健閸ｇ兘鎯冮崟顐㈢€绘繛鍫濈仛鐢埖绂掗幆閭︽矗濞戞挴鍋撻悶娑樻湰閺備礁顕ュ鍓х憮闁挎稒姘ㄩ悺鎴﹀礆閸℃鍟嶉幖杈捐礋閳ь兛鐒﹂弫鍦玻閸曨偄鏁堕弶鍫㈩攰缁?*/
+.st-prop-scroll .tabs.is-segment {
+  width: 100%;
+}
+
+.st-prop-scroll .tabs.is-segment .tabs-item {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 var(--space-2);
+  white-space: nowrap;
+}
+
+/* 组件头与分组跳转条（原型 inspector-heading220 / inspector-jumps220，随内容滚动吸附在面板顶部） */
+.st-prop-heading {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-3) var(--space-4) var(--space-2);
+}
+
+.st-prop-heading strong {
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.st-prop-heading small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  overflow-wrap: anywhere;
+}
+
+.st-prop-jumps {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  padding: 0 var(--space-4) var(--space-2);
+  border-bottom: 1px solid var(--color-border-1);
+}
+
+.st-prop-jumps button {
+  padding: 2px var(--space-2);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-sm);
+  background: var(--color-fill-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  cursor: pointer;
+}
+
+.st-prop-jumps button:hover,
+.st-prop-jumps button:focus-visible {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-bg-selected);
+  color: var(--st-accent-text);
+}
+
+.st-prop-section + .st-prop-section {
+  border-top: 1px solid var(--color-border-1);
+}
+
+.st-switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.st-condition {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  border: 1px dashed var(--color-border-2);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+}
+
+.st-condition-rule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.st-checkset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-height: 240px;
+  overflow: auto;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+}
+
+.st-checkset strong {
+  color: var(--color-text-1);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+.st-prop-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* 属性面板「高级 → 动作设置」的事件卡：标题 + 已登记动作 + 内联添加区 */
+.st-event-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+}
+
+.st-event-card header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.st-event-card header strong {
+  color: var(--color-text-1);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+.st-event-card > small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-event-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.st-event-actions li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 2px var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-fill-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.st-event-actions li span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.st-event-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 100%;
+  padding: var(--space-2);
+  border: 1px dashed var(--color-border-2);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+}
+
+.st-event-editor .st-prop-actions {
+  justify-content: flex-end;
+}
+
+.st-prop-note {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+
+.st-prop-empty {
+  padding: var(--space-8) var(--space-4);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  text-align: center;
+}
+
+.st-prop-empty p {
+  margin: 0 0 var(--space-1);
+}
+
+.st-field small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+
+/* ---------- 02 濡炪倗鏁诲鎵媼閹规劦鍚€闁挎稒纰嶇粊锔剧矙鐎ｎ喖甯崇紓?/ 濡炪倗鏁诲鎵媼閸撗呮瀭 ---------- */
+
+.st-flow-tab {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: var(--space-6) var(--space-8);
+}
+
+.st-flow-tab header h2 {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-2);
+  font-weight: 600;
+}
+
+.st-flow-tab header p {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+}
+
+.st-flow-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  max-width: 720px;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+.st-flow-card strong {
+  display: block;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+}
+
+.st-flow-card p {
+  margin: var(--space-1) 0 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-flow-chain {
+  max-width: 720px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.st-flow-chain li {
+  display: flex;
+  gap: var(--space-3);
+  padding: var(--space-2) 0;
+}
+
+.st-flow-dot {
+  width: 8px;
+  height: 8px;
+  margin-top: 6px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--color-primary-solid);
+}
+
+.st-flow-chain strong {
+  display: block;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: 500;
+}
+
+.st-flow-chain small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-settings {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.st-settings-body {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: var(--space-6) var(--space-8);
+  background: var(--color-bg-white);
+}
+
+.st-settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.st-settings-head h3 {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-3);
+  font-weight: 600;
+}
+
+.st-settings-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-width: 640px;
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+.st-settings-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.st-settings-row h4 {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+/* ---------- 02 濡炪倗鏁诲鎵媼閹规劦鍚€闁挎稒鑹鹃懘濠勭玻濡炲墽鐟㈠Λ鏉垮椤?---------- */
+
+.st-dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* ---------- 01 閹煎瓨姊婚弫銈囩不閿涘嫭鍊為柨娑欒壘閸ㄥ崬顕欓崫鍕畨闁活潿鍔岄懘濠勭玻濡ゅ啯鐣遍梺顐㈩槹鐎氥劑宕?---------- */
+
+.st-choice-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.st-choice-row.is-three {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.st-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+  color: var(--color-text-1);
+  text-align: left;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.st-choice:hover {
+  border-color: var(--color-primary-border);
+}
+
+.st-choice.is-active {
+  border-color: var(--color-primary-solid);
+  background: var(--color-primary-bg-subtle);
+}
+
+.st-choice b {
+  font-size: var(--font-size-body);
+  font-weight: 500;
+}
+
+.st-choice small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-create-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.st-create-proposal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  max-height: 320px;
+  overflow: auto;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.st-create-proposal ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.st-create-proposal p {
+  margin: 0;
+  line-height: var(--line-height-relaxed);
+}
+
+.st-create-proposal b {
+  color: var(--color-text-1);
+  font-weight: 500;
+}
+
+.st-create-error {
+  margin: 0;
+  color: var(--color-danger-text);
+  font-size: var(--font-size-caption);
+}
+
+.st-dialog-note {
+  margin: 0;
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+
+.st-dialog-text {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-relaxed);
+}
+
+.st-dialog-detail {
+  margin: 0;
+  font-size: var(--font-size-caption);
+}
+
+.st-dialog-detail > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-1) 0;
+}
+
+.st-dialog-detail dt {
+  color: var(--color-text-3);
+}
+
+.st-dialog-detail dd {
+  margin: 0;
+  color: var(--color-text-1);
+}
+
+.st-preview-modal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.st-preview-modal-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.st-preview-modal-bar .tabs {
+  margin-left: auto;
+}
+
+.st-preview-modal-stage {
+  display: flex;
+  justify-content: center;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-fill-1);
+}
+
+/* ---------- 02 濡炪倗鏁诲鎵媼閹规劦鍚€闁挎稒淇哄畷蹇曠矙閼愁垰缍呴柛?---------- */
+
+.st-draft-menu-wrap {
+  position: relative;
+  margin-left: var(--space-3);
+}
+
+.st-draft-menu-wrap summary {
+  list-style: none;
+}
+
+.st-draft-menu-wrap summary::-webkit-details-marker {
+  display: none;
+}
+
+.st-draft-menu-body {
+  position: absolute;
+  top: calc(100% + var(--space-1));
+  left: 0;
+  z-index: var(--z-dropdown);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  width: 220px;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+  box-shadow: var(--shadow-card);
+}
+
+.st-design-context .is-saved {
+  color: var(--color-success-text);
+}
+
+.st-design-context .is-pending {
+  color: var(--color-warning-text);
+}
+
+/* 濡炪倗鏁诲浼存儎椤旇偐绉块梺鎻掔灱濞堟垿寮介幋鐐村婵犲ň鈧啿鈷栧ù锝嗙懇閻濐喗鎯旈敂鑲╃閹煎瓨娲熼崕瀵哥磼閻旀椿鍚€閻犳劖娼欑花?*/
+.st-page-tree .ds-tree-wrap {
+  flex: 1;
+  min-height: 0;
+}
+
+.st-page-tree .st-tree-empty {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+/* 窄侧栏：叶子行不再为展开箭头留 16px 空位，图标贴近行首 */
+.st-page-tree .ds-tree-toggle.is-leaf {
+  display: none;
+}
+
+
+/* 濡炪倗鏁诲鎵媼閸撗呮瀭闁汇劌瀚悵顐﹀箳閹烘ぜ鈧绮甸幆褜鍟囬柛锝庣厜缁辨瑦銇勯悽娈垮姰闁哄牜鍏涚紞瀣级閵夈劌娈板☉鎿冨幖瑜?Tabs闁?*/
+.st-settings-nav {
+  width: 180px;
+  flex: none;
+  padding: var(--space-3);
+  border-right: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+}
+
+/* 缂傚倹鐗炵欢顐﹀闯閵娿儱鐎婚柛鏍ㄦそ閵嗗绮甸幘鍛獥濠㈣埖鐗楅、瀣啅閸欏绠掑☉鎾愁儓缁旂喖鎮惧畝瀣闁告劕鎳庨惇鐗堛亜閻㈡鍔☉鎾崇Т閸熲偓闂佹彃绉撮ˇ鏌ユ偨閼姐倕娈?*/
+.st-editor-tabs .tabs:not(.is-segment) {
+  border-bottom: 0;
+}
+
+
+/* ---------- 03 闁轰胶澧楀畵浣肝熼垾宕団偓?---------- */
+
+.st-models {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.st-model-filter {
+  display: flex;
+  flex-direction: column;
+  width: 248px;
+  flex: none;
+  padding: var(--space-3);
+  border-right: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+  overflow: auto;
+}
+
+.st-model-filter h4 {
+  margin: var(--space-4) 0 var(--space-1);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  font-weight: 500;
+}
+
+.st-model-filter-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--size-control);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.st-model-filter-item:hover {
+  background: var(--color-fill-1);
+}
+
+.st-model-filter-item.is-active {
+  background: var(--color-primary-bg-subtle);
+  color: var(--st-accent-text);
+}
+
+.st-model-filter-item > span:first-of-type {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.st-model-resource small {
+  display: block;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+/* 闁轰胶澧楀畵浣烘導閸曨剛鐖遍悶娑樼焿缁变即骞愭径鎰唉闂佸墽鍎ゅ褔鏁嶇仦鐣屽暡闂侇噮鐓夌槐娆戞媼閳╁啯娈?/ 濞戞挸顦遍崑锝夋晬婢跺瞼鍗滈悗鐢垫嚀閻ｇ偓鎷呭鍛含闁告瑥鍘栭弲鍫曟晬鐏炶壈鈷堥柤鏉挎噹閸欙繝鎮介妸銉﹀€卞☉鎾亾濞达絽绉堕悿鍡樼閹烘挸搴?*/
+.st-model-filter-row {
+  position: relative;
+}
+
+/* 闁烩晜鎮傞崑锔界▔閵堝牜鏀藉☉鏂款儔濡潡鎮?2px闁挎稒宀搁埀顒€顦懙鎴炴償閺団€愁棌闁哄嫷鍨遍弳锝囨偘鐏炶姤濡囬悷娆愬笒濞硷繝鏁嶅畝鍐ㄥ灡闁革负鍔嬬粩瀵告導閾氬倻绐楅弶鈺冨仦閸ㄦ碍绋夐埀顒勬偋閸パ冪€诲☉鎾崇У缁旂粯娼忛崷顓熸珪 */
+.st-model-filter-row + .st-model-filter-row {
+  margin-top: 2px;
+}
+
+/* 濞戞挶鍊涢、鎴犵磼閹惧鈧垶鏁嶉崼婵囧€崇紒?+ 闁哄鍎茬花顕€鏁嶆径娑氱獥濞戞挸锕ｇ粭鍛存偩濞嗘垶顏?4px闁挎稑鑻ù姗€寮介崶锔剧憿濡絾鐗為、鎴﹀棘閸パ呮憻濞戞搩鍘鹃崵搴ｂ偓闈涚秺缂嶅牓鏁嶇仦鑲╃憹閻犺櫣鍠撳鍐╃▔閵堝牜鏀藉☉鎾亾閻犙冨槻閻櫕绋?*/
+.st-model-filter-row .st-model-filter-item {
+  align-items: flex-start;
+  padding: 4px 40px 4px var(--space-2);
+}
+
+.st-model-filter-row .st-model-filter-item > svg {
+  flex: none;
+  /* 濡絾鐗為、鎴犳偘瀹€鈧ú?22px闁靛棔绀佸ù姗€寮?14px闁挎稑濂旂粭鍛矓?4px 闁归潧绉烽幆銈夊捶閵娾晩娴曢悶娑樺閼垫垹鐥径鍝ョ憪 */
+  margin-top: 4px;
+}
+
+.st-model-resource,
+.st-model-resource small {
+  line-height: var(--size-line);
+}
+
+/* 閻炴稑鑻花鎶芥嚌閼碱剚鏆犻悶娑樿嫰椤旀劙宕抽妸褏鍩犲☉鎾亾缂備焦鐟辩槐婵嬪箰婢舵劖灏﹂柡鍫墲闂娾晠鏌呰箛鏃€顫栭柨娑樼焸娴尖晠宕楀鍛暡闂侇喓鍔岀亸顖炲春閻斿嘲姣夐柣婊嗗焽閳ь剙鑻畷鎰▔椤忓嫭濡囬悷娆愬竾閳?*/
+.st-model-filter-row .st-model-filter-item:hover,
+.st-model-filter-row .st-model-filter-item.is-active {
+  background: transparent;
+}
+
+.st-model-filter-row.is-active {
+  border-radius: var(--radius-md);
+  background: var(--color-primary-bg-subtle);
+}
+
+.st-model-filter-row:hover {
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+}
+
+.st-model-row-tail {
+  position: absolute;
+  top: 50%;
+  right: var(--space-2);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  transform: translateY(-50%);
+}
+
+.st-model-count {
+  grid-area: 1 / 1;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  /* opacity: 0 濞戞挸绉崇槐鎵矓婵犳碍鐝熼柛娑欏灊閼垫垿宕犻崫鍕幍闁挎稑鑻换鈧銈囩帛濡顕ｈ箛鎾冲綘闁瑰搫顧€缁变即宕ラ敃鈧崹顖毲庨垾鍐叉瘔闁汇劌瀚鎼佸极妫颁胶绐楅柣鈺傜墧缂嶅洦绋夌€ｎ喗妗ㄩ柣銊ュ缁椾線鎮欑憴鍕樆闂?*/
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+/* 闁告娲濋、鎴︽儎椤旇偐绉块柨娑樼墕閸欏繘鏌堥妸未渚€宕?/ 闁稿繐褰夐棅鈺呮儍閸曨剚娈堕柟璇″櫙缁辨岸鎯冮崟顒佹閻庢稒銇炵粭灞剧▔閵堝牜鏀介柣鈺婂枛缂嶅秶浜告ィ鍐ㄥ姤闁稿繗浜弫銈夊触鐏炶偐顏卞☉?28px 婵″弶鍨濈紞鍛存晬?
+   閺夆晜鐟﹂悧閬嶅炊濞戞凹娼氶悶娑樼灱濞堟垿寮弶璺ㄦ憻闁解偓閽樺韬柛姘缁旀挳寮堕敍鍕建缂佹儳銇樼粭?*/
+.st-model-filter-item > .st-model-count {
+  flex: none;
+  width: 28px;
+  text-align: center;
+}
+
+/* 濞戞挸顦遍崑锝夊箰婢舵劖灏﹂悽顖涙倐閳?DOM 濞达絽妫濈划顖滄媼閵堝顓洪柦妯洪獜缁变即骞冮鈧禒鐘垫偘鐏炵儵鍋撴笟鈧弫顓㈡儎濡じ绮甸柣鎺炵畱閸╁瞼鎮扮仦钘夋暥闁靛棔鐒﹂崹銊╂嚕濠婂啫绀嬬€圭寮舵晶锕€顕ｉ埀顒勫籍閼搁潧顤呴梻鍥ㄥ絻閸?*/
+.st-model-more {
+  grid-area: 1 / 1;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+/* 濞戞挸顦遍崑锝夊箰婢舵劖灏﹀娑欘焾椤撳姊鹃幇顖涱棏闁挎稒绋戣ぐ褔宕烽妸銊х濞戞挸顦遍～鎺楀箚閸涱厼鏋岄梻鍥ㄥ絻閸ゎ參鏁?
+   闁?濮捬呭У閻栵綁骞冮鈧禒鐘垫嫚閵夘煈鏀?闁?闁兼寧绮屽畷鐔奉啅閸欏鈪电€殿喒鍋撻柨娑樼墕閹線宕氬▎鎹洟宕ｉ幋婵囩彜婵炴垵鐗嗛妵鎴炲濮樻剚鍞ㄩ梻鍫涘灪濠㈡﹢宕撹箛鏂夸壕缂佸瞼灏ㄧ槐姘跺煑?闂佹鍠氬ú?Tab 闁告帗婢橀悾鐘绘晬?focus-visible 濞戞挸绉撮幆鍫熚楅悩宕囧灱闁绘劗鎳撻崵顕€鏁?*/
+.st-model-filter-row:hover .st-model-count,
+.st-model-filter-row.is-menu-open .st-model-count,
+.st-model-filter-row:has(.st-model-more .st-icon-btn:focus-visible) .st-model-count {
+  opacity: 0;
+}
+
+.st-model-filter-row:hover .st-model-more,
+.st-model-filter-row.is-menu-open .st-model-more,
+.st-model-filter-row:has(.st-model-more .st-icon-btn:focus-visible) .st-model-more {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* 閻炴稑鑻崬瀛樼▔婢跺苯浠柟绋款樀閹告娊宕㈢€ｎ亜鐓?24px闁挎稑鐭傛导鈺呭礂?248px 閻庡湱鏅▓鎴炵瑹瑜庨悥顕€鏌岀仦鐐枖鐎电増顨嗘慨鐘绘儑?*/
+.st-model-more .st-icon-btn {
+  width: 24px;
+  height: 24px;
+}
+
+.st-model-filter-foot {
+  margin: auto 0 0;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-1);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+
+.st-model-main {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+  gap: var(--space-3);
+  overflow: auto;
+  padding: var(--space-6) var(--space-8);
+  background: var(--color-bg-white);
+}
+
+.st-model-main > * {
+  flex: none;
+}
+
+.st-model-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.st-model-head h2 {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-2);
+  font-weight: 600;
+}
+
+.st-model-head p {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+}
+
+.st-model-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.st-model-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.st-model-toolbar .st-search {
+  width: 240px;
+}
+
+.st-model-name {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--st-accent-text);
+  font-size: var(--font-size-body);
+  cursor: pointer;
+}
+
+.st-model-name:hover {
+  text-decoration: underline;
+}
+
+.st-model-cell-note {
+  display: block;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-models .ds-table .inp,
+.st-models .ds-table .sel {
+  min-width: 120px;
+}
+
+.st-model-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-3);
+}
+
+.st-model-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+.st-model-card h3 {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+.st-model-card-table {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-model-card p {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+
+.st-model-card > .tag {
+  align-self: flex-start;
+}
+
+.st-model-card-foot {
+  display: flex;
+  gap: var(--space-2);
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+.st-model-graph {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: var(--space-3);
+}
+
+.st-model-graph-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+.st-model-graph-card strong {
+  margin-bottom: var(--space-1);
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+}
+
+.st-model-graph-field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-1) 0;
+  border-bottom: 1px dashed var(--color-border-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.st-model-graph-field span {
+  color: var(--color-text-3);
+}
+
+.st-model-graph-card .ds-btn {
+  margin-top: var(--space-2);
+  align-self: flex-start;
+}
+
+.st-model-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+/* ---------- 03 闁轰胶澧楀畵浣肝熼垾宕団偓?鐠?婵☆垪鈧磭鈧鎷嬮幑鎰靛悁鐎殿喖婀遍悰?---------- */
+
+.st-model-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.st-model-editor-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.st-model-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* 标题行与其后的说明文字属于同一块：说明不再自带 16px 上外边距，间距收到 4px */
+.st-model-editor-intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.st-model-editor-intro > .st-inspector-note {
+  margin-top: 0;
+}
+
+/* 弹窗内表格按可用宽度排布：ds-table 的 760px 下限在 755px 内容区会横向溢出，删列按钮被推出可视范围 */
+.st-model-editor .table-wrap > .ds-table {
+  min-width: 0;
+}
+
+/* 字段集合：六个输入列按固定比例分宽，输入框可收缩，表格始终与面板同宽 */
+.st-model-field-table {
+  table-layout: fixed;
+}
+
+.st-model-field-table > thead > tr > th:nth-child(1) {
+  width: 25%;
+}
+
+.st-model-field-table > thead > tr > th:nth-child(2) {
+  width: 20%;
+}
+
+.st-model-field-table > thead > tr > th:nth-child(3) {
+  width: 16%;
+}
+
+.st-model-field-table > thead > tr > th:nth-child(4) {
+  width: 19%;
+}
+
+.st-model-field-table > thead > tr > th:nth-child(5) {
+  width: 9%;
+}
+
+.st-model-field-table > thead > tr > th:nth-child(6) {
+  width: 11%;
+}
+
+.st-model-editor-head h4 {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+.st-model-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+}
+
+/* 鐎殿喖婀遍悰銉р偓纭呮鐎硅櫕绋夊鍛秮闁靛棔绀侀悺褍鈻撻崗鍝ヮ伇閻炴稑濂旂粩瀛樼▔椤忓海绐楃紓浣圭懇濞撳墎鎲版笟鈧埀顒佸姍閵嗗秹姊奸崨閭﹀殺闁汇劌瀚惃顒傛偘閵娿儱绀嬮柣銏╃厜缁辨瑦淇婇崒娑欑厐鐎点倗鍎ら弳鐔煎箲椤旇法銈繝褎鍔х槐?*/
+.st-model-form.is-single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.st-model-form .is-span {
+  grid-column: 1 / -1;
+}
+
+.st-model-param {
+  width: 88px;
+  min-width: 88px;
+}
+
+.st-model-empty-cell {
+  padding: var(--space-5) 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  text-align: center;
+}
+
+.st-model-error {
+  margin: 0;
+  color: var(--color-danger-text);
+  font-size: var(--font-size-caption);
+}
+
+
+/* ---------- 03 闁轰胶澧楀畵浣肝熼垾宕団偓?鐠?闁轰胶澧楀畵浣虹不閿涘嫭鍊為柨娑樼墣椤旀牠姊婚鑽ょ懝闁告柡鍓濋弳鐔煎箲椤曞棛绀?---------- */
+
+.st-model-head > div > .ds-btn-text {
+  padding-left: 0;
+  margin-bottom: var(--space-2);
+}
+
+.st-model-record-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-model-record-filter .st-search {
+  flex: 1;
+  min-width: 0;
+  max-width: 360px;
+}
+
+.st-model-record-values {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-4);
+  margin: 0;
+}
+
+.st-model-record-values > div {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.st-model-record-values dt {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-model-record-values dd {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  overflow-wrap: anywhere;
+}
+
+.st-model-record-table th,
+.st-model-record-table td {
+  white-space: nowrap;
+}
+
+
+/* ---------- 04 婵炵繝鑳堕埢鑲╂媼閹规劦鍚€ 鐠?婵炵繝鑳堕埢鑲╃不閿涘嫭鍊為柛鎺擃殙閵?---------- */
+
+.st-flow-library {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-height: 0;
+  padding: var(--space-6) var(--space-8);
+  overflow: auto;
+}
+
+.st-flow-library-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.st-flow-library-head h2 {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-sm);
+  font-weight: 600;
+}
+
+.st-flow-library-head p {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-flow-library-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex: none;
+}
+
+.st-flow-name {
+  display: block;
+  color: var(--color-text-1);
+  font-weight: 500;
+}
+
+.st-flow-uses {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.st-flow-use {
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.st-flow-use.is-muted {
+  color: var(--color-text-3);
+}
+
+/* ---------- 04 婵炵繝鑳堕埢鑲╂媼閹规劦鍚€ 鐠?鐎规悶鍎扮紞鏃堝矗?---------- */
+
+/* 鐎规悶鍎扮紞鏃堝矗閹殿喗绾柟鎭掑劦閹界敻宕烽妸銉ㄥ墾缂佹劖顨呴崬瀵糕偓鍦嚀鐏忣垶鏌屽畝瀣闁靛棗鏈粊锔剧矙鐎ｎ剦鍚€闁荤偛妫庨埀顒€绉撮幏浼村Υ瀹€鍕┾偓澶愭閵忥綆鍟庨悹?闁?婵炵繝鑳堕埢濂告煀瀹ュ洨鏋傞柕鍡楃Т閸欙繝鎮?*/
+.st-flow-workbench {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-height: 0;
+  flex: 1;
+  padding: var(--space-3) var(--space-5) var(--space-4);
+}
+
+/* 濡炪倗鏁诲鎵媼閹规劦鍚€闂佹彃鑻导鎰媴濠婂啫閰辩€规挸鑻﹢顏嗙磽閺嶎剛甯嗛柛锝冨妺缁楀懘寮惂鍝ョ濡炪倕鐖奸崕鎾嫉椤掆偓濮樸劎鎷圭€靛憡绲荤紓鍌涚墳缁额偄顔忛妷銉ュ緮闁哄妲勭槐婵囩▔瀹ュ懎鏅欓梺鎻掔Т椤︽煡鎮惧▎鎴烆仱 */
+.st-editor .st-flow-workbench {
+  padding-top: 0;
+}
+
+.st-flow-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border-1);
+}
+
+.st-flow-toolbar strong {
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+}
+
+.st-flow-count {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-flow-main {
+  display: flex;
+  align-items: stretch;
+  gap: var(--space-3);
+  min-height: 0;
+  flex: 1;
+}
+
+.st-flow-canvas {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: var(--space-6) var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-2);
+  /* 闁绘劕缍婂Ο鈧柣銏ｎ嚙缁旂兘鏁嶅顐ょ憿闁告鍠庨悗閿嬬▔閳ь剟鎳涙潏鍓х闁煎搫鍊婚崑锝夋煣閸欍儳鐟撻柡鍌濐潐濠€浣虹磾閹寸偟澹愰幖瀛樻礈濮规鏁嶅畝鈧埞鏍儌閽樺闅樺☉鎾崇С缁辨壆鎷犵紒妯虹亣闁靛棗鏈惀鍛€掗崣澶屽帬闁告垹鍎ゅ鐢稿Υ?*/
+  background-image: radial-gradient(var(--color-fill-4) 1px, transparent 1px);
+  background-size: 16px 16px;
+  background-position: 0 0;
+}
+
+.st-flow-panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 400px;
+  flex: none;
+  overflow: auto;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+}
+
+.st-flow-panel-head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border-1);
+}
+
+.st-flow-panel-head strong {
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+}
+
+.st-flow-panel-head span {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+/* 閹煎瓨娲熼崕鎾箼瀹ュ嫮绋婇柡澶嗏偓铏劎閹煎瓨娲╃槐娆撳储閻旈鈧?.flow-panel-actions 闁告艾鏈悧?sticky闁挎稑顧€缁变即妫冮姀鈩冪凡闁告劕鎳庨鎰板礃瀹ュ姣愰柨娑樺缁绘氨鈧稒蓱鐎垫粓鏌﹂鑽ょ槏闁绘劗鎳撶欢閬嶅礆?*/
+.st-flow-panel-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  position: sticky;
+  bottom: calc(var(--space-4) * -1);
+  margin-top: auto;
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+}
+
+/* 闁煎搫鍊婚崑锝夋煣閹惧懐绐楀☉鎾抽鐢偊宕圭€ｂ晝顏遍柤閿嬫綑閻櫕绋夐鐔风瑩閻㈩垰鍠涚槐娆撳储閻旈鈧?.flow-tree / .flow-tree-segment 闂侇喛濮ゅΣ?align-items:center闁挎稑顧€缁?
+   闂傚牏濮存稊蹇涘箳閹哄秶绐楅悹浣叉櫅瑜板憡绗熻缁斿瓨寰勮婢ф牜绮氶搹瑙勵仱閻炴凹鍋夐銈囨嫚缂佹ê鐏囬柕鍡楃灱閺佸墽鏁崘鈺冩⒕婵炴挸寮堕悡瀣Υ?*/
+/* 流程画布：色头卡（2026-11-30）
+   头部按节点类型上色、身体放办理人；发起与结束是不分头的浅灰通栏条。
+   分支是虚线圆角框，框内每列各有自己的竖线与「＋」，与参考稿一致。 */
+/* 内容按最大宽度铺开：分支比画布宽时从左往右滚，居中不会把左侧溢出裁掉 */
+.st-flow-tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: max-content;
+  min-width: 100%;
+}
+
+.st-flow-segment {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* 连线：每个「＋」的上下各引一段 1px 竖线，节点之间因此连成一条 */
+.st-flow-insert {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  padding: 6px 0;
+}
+
+.st-flow-insert::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: var(--color-fill-4);
+}
+
+.st-flow-insert > button {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--color-border-2);
+  border-radius: 50%;
+  background: var(--color-bg-white);
+  color: var(--color-text-3);
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+
+.st-flow-insert > button > svg {
+  display: block;
+}
+
+.st-flow-insert > button:hover {
+  border-color: var(--color-primary-solid);
+  color: var(--color-primary-solid);
+  box-shadow: 0 0 0 3px var(--color-primary-bg-subtle);
+}
+
+/* 节点卡：288 宽，头部上色、身体白底 */
+.st-flow-node {
+  display: block;
+  width: 268px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.st-flow-node:hover {
+  border-color: var(--color-border-2);
+}
+
+.st-flow-node.is-selected {
+  border-color: var(--node-accent, var(--color-primary-solid));
+  box-shadow: 0 0 0 3px var(--color-primary-bg-subtle);
+}
+
+.st-flow-node-top {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  height: 32px;
+  padding: 0 10px;
+  background: var(--node-accent, var(--color-primary-solid));
+  color: var(--node-accent-text, var(--color-white));
+}
+
+.st-flow-node-top b {
+  min-width: 0;
+  overflow: hidden;
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.st-flow-node-flag {
+  flex: none;
+  padding: 0 6px;
+  border-radius: 9px;
+  background: var(--color-bg-white);
+  color: var(--color-warning-text);
+  font-size: var(--font-size-caption);
+  font-style: normal;
+  line-height: 18px;
+}
+
+.st-flow-node-kind {
+  flex: none;
+  margin-left: auto;
+  font-size: var(--font-size-caption);
+  font-style: normal;
+  white-space: nowrap;
+  opacity: 0.78;
+}
+
+.st-flow-node-body {
+  display: block;
+  padding: 8px 10px 10px;
+}
+
+.st-flow-node-desc {
+  display: -webkit-box;
+  overflow: hidden;
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.st-flow-node-meta {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+  background: var(--color-fill-2);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+/* 头部配色按节点类型分：审批蓝 / 执行青 / 抄送紫 / 通知橙 / 接口靛 / 分支浅橙 */
+.st-flow-node.is-approval {
+  --node-accent: var(--color-primary-solid);
+  --node-accent-text: var(--color-white);
+}
+
+.st-flow-node.is-execute {
+  --node-accent: var(--color-chart-2);
+  --node-accent-text: var(--color-white);
+}
+
+.st-flow-node.is-copy {
+  --node-accent: var(--color-chart-7);
+  --node-accent-text: var(--color-white);
+}
+
+.st-flow-node.is-message {
+  --node-accent: var(--color-chart-4);
+  --node-accent-text: var(--color-white);
+}
+
+/* 接口 / 系统节点没有办理人，用中性深色区分「这一步不是人做的」 */
+.st-flow-node.is-service {
+  --node-accent: var(--color-text-2);
+  --node-accent-text: var(--color-bg-white);
+}
+
+.st-flow-node.is-condition,
+.st-flow-node.is-parallel {
+  --node-accent: var(--color-warning-bg-subtle);
+  --node-accent-text: var(--color-warning-text);
+}
+
+/* 发起 / 结束：不分头的浅灰通栏条 */
+.st-flow-terminal {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 268px;
+  height: 34px;
+  padding: 0 var(--space-3);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-4);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  cursor: pointer;
+}
+
+.st-flow-terminal b {
+  color: var(--color-text-1);
+  font-weight: 600;
+}
+
+.st-flow-terminal em {
+  margin-left: auto;
+  color: var(--color-text-3);
+  font-style: normal;
+}
+
+.st-flow-terminal.is-selected {
+  border-color: var(--color-primary-solid);
+  box-shadow: 0 0 0 3px var(--color-primary-bg-subtle);
+}
+
+/* 分支：虚线圆角框，框内每列自成一列竖排 */
+.st-flow-split-controls {
+  display: flex;
+  justify-content: center;
+  padding: 2px 0;
+}
+
+.st-flow-split {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  margin: 2px 0;
+  padding: var(--space-3);
+  border: 1px dashed var(--color-border-2);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-2);
+}
+
+.st-flow-branch {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+}
+
+.st-flow-branch-label {
+  width: 216px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--color-warning-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.st-flow-branch-label.is-selected {
+  border-color: var(--color-warning-solid);
+  box-shadow: 0 0 0 3px var(--color-warning-bg-subtle);
+}
+
+.st-flow-branch-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  background: var(--color-warning-bg-subtle);
+  color: var(--color-warning-text);
+}
+
+.st-flow-branch-top b {
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+.st-flow-branch-rank {
+  margin-left: auto;
+  padding: 0 6px;
+  border-radius: 9px;
+  background: var(--color-warning-solid);
+  color: var(--color-white);
+  font-size: var(--font-size-caption);
+  font-style: normal;
+  line-height: 18px;
+}
+
+.st-flow-branch-rank.is-default {
+  background: var(--color-fill-3);
+  color: var(--color-text-2);
+}
+
+.st-flow-branch-body {
+  display: -webkit-box;
+  overflow: hidden;
+  padding: 8px 10px 10px;
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.st-flow-merge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 2px 0;
+  padding: 2px 10px;
+  border: 1px dashed var(--color-border-2);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-2);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+/* 插入面板：两列网格，图标 + 名称 */
+.st-flow-palette {
+  position: absolute;
+  z-index: var(--z-dropdown);
+  top: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+  width: 264px;
+  padding: var(--space-2);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+  box-shadow: var(--shadow-float, 0 8px 24px rgb(0 0 0 / 12%));
+}
+
+.st-flow-palette button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  padding: 6px var(--space-2);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  text-align: left;
+  cursor: pointer;
+}
+
+.st-flow-palette button:hover:not(:disabled) {
+  border-color: var(--color-primary-solid);
+  color: var(--color-primary-solid);
+}
+
+.st-flow-palette button:disabled {
+  color: var(--color-text-4);
+  cursor: not-allowed;
+}
+
+.st-flow-config {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.st-flow-panel-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.st-flow-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--color-border-1);
+}
+
+.st-flow-section h4 {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-caption);
+  font-weight: 600;
+}
+
+.st-flow-inline {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.st-flow-two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.st-flow-three {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+/* 闂傚牄鍨哄姗€宕堕崫鍕毎 400px闁挎稒鑹惧濠氬礆?/ 濞戞挸顦崹顏堝捶閵娾晜妗ㄩ柡澶婄仢閸炴挳骞庡Ο鍝勭秾闁瑰瓨鍔曞畷鐔煎礆濡ゅ绀勯柛妯煎枎閻?.flow-property-panel .flow-two/.flow-three 闁告艾鏈悧閬嶅矗閿濆懐绐為柨娑橆檧缁?
+   闁告熬绠戦崹顖涚▔鐎ｎ偄顎欓悶姘煎亜鐢洭宕?100px 闁告垵鎼妵鏃堝Υ娴ｇ绀佸〒姘€鍕粯濞寸姴澧庡ú鍧楀箳閵夘煈娼堕悷浣风劍鐢偓 */
+.st-flow-panel .st-flow-two,
+.st-flow-panel .st-flow-three {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-1);
+}
+
+/* 闁哄鈧弶顐介悷娆忓閸垱绋夐妶鍫斀闁圭儤甯掔粩鐑芥晬濮樿埖妗ㄩ柡澶婄仢瑜把囧嫉?400px闁挎稑鑻ú鎾寸▔椤忓懎浠樺ù鐘哄煐閾嗛柟鐑樺笂缁变即骞庢繛搴撳亾鐏炲墽妲烽弶鍫濆暙閳ь剛顑曢埀顒€绉电亸瀣柦?*/
+.st-flow-rule {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 24px;
+  grid-template-areas:
+    'src op del'
+    'field value del';
+  gap: var(--space-1);
+  align-items: center;
+}
+
+.st-flow-rule > *:nth-child(1) {
+  grid-area: src;
+}
+
+.st-flow-rule > *:nth-child(2) {
+  grid-area: field;
+}
+
+.st-flow-rule > *:nth-child(3) {
+  grid-area: op;
+}
+
+.st-flow-rule > *:nth-child(4) {
+  grid-area: value;
+}
+
+.st-flow-rule > *:nth-child(5) {
+  grid-area: del;
+}
+
+/* 方角按钮里只放图标：文本符号（×）靠行盒与基线定位，比几何中心低，看起来歪在右下 */
+.st-flow-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-white);
+  color: var(--color-text-3);
+  cursor: pointer;
+}
+
+.st-flow-icon:disabled {
+  color: var(--color-text-4);
+  cursor: not-allowed;
+}
+
+.st-flow-code {
+  font-family: var(--font-family-mono, ui-monospace, monospace);
+  line-height: var(--line-height-body);
+  resize: vertical;
+}
+
+.st-flow-buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.st-flow-button-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.st-flow-branch-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.st-flow-branch-tabs button {
+  padding: 2px var(--space-2);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-white);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  cursor: pointer;
+}
+
+.st-flow-branch-tabs button.is-active {
+  border-color: var(--color-primary-solid);
+  color: var(--color-primary-solid);
+}
+
+.st-flow-branch-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.st-flow-note {
+  margin: 0;
+  padding: var(--space-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-2);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.st-chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+
+/* ---------- 閻炴稏鍔屽畷鐔哥▔鐎ｎ偄顎欓柨娑欑煯閼垫垿宕?Select 闁革负鍔岄柦鈺呭矗閺夋寧鍊楀璺哄濞堟垹鈧妫勭€?----------
+   闁告鍠撻弫?<select> 闁哄牆顦扮粊鑽ゆ喆閸繃鐝ょ紓浣圭懅濞堟垿宕堕悜妯荤畳閻庣妫勭€规娊鏁嶇仦鎯у簥闁?.sel-wrap 濞戞柨顑呴幃妤勭疀閸涙番鈧繘寮伴幆褏纭€缂備焦鐟ラ鏃€鎯旈敂鑲╃
+   闁告熬绠戦崹顖炲捶?flex 閻炴稑鐭傞崳閿嬪濮樻剚娼堕柛妯侯儐閸?0闁?*/
+.st-filter .sel-wrap {
+  width: 160px;
+  flex: none;
+}
+
+.st-field .sel-wrap,
+.st-model-form .sel-wrap,
+.st-flow-rule .sel-wrap,
+.st-flow-branch .sel-wrap,
+.ds-table .sel-wrap {
+  width: 100%;
+}
+
+.st-flow-inline .sel-wrap {
+  width: auto;
+  min-width: 140px;
+}
+
+/* ---------- 05 API 缂佺媴绱曢幃?---------- */
+
+.st-api {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+}
+
+.st-api-kind {
+  display: flex;
+  flex-direction: column;
+  width: 176px;
+  flex: none;
+  padding: var(--space-3);
+  border-right: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+}
+
+.st-api-kind-title {
+  padding: 0 var(--space-2);
+  margin-bottom: var(--space-3);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-api-kind-foot {
+  margin-top: auto;
+  padding: var(--space-3) var(--space-2) 0;
+  border-top: 1px solid var(--color-border-1);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: 1.7;
+}
+
+.st-api-group {
+  display: flex;
+  flex-direction: column;
+  width: 196px;
+  flex: none;
+  padding: var(--space-3);
+  border-right: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+  overflow: auto;
+}
+
+/* 闁告帒妫涚划宥夊礆濡ゅ嫨鈧啯鎯旈弴銏犲姤闁汇劌瀚弻濠傤嚈閸濆嫬寮抽柛娆欑秶缁辩増绋夋惔銊ｂ偓澶岀驳閹冪仚閻炴稏鍔嬬换姘跺箰娴ｅ憡鍊卞☉鎾亾鐎归潻缂氶弲鍫曞礃閸涙壆鐝堕悹?*/
+.st-api-group-foot {
+  margin-top: auto;
+  padding-top: var(--space-2);
+}
+
+/* 闁告帒妫涚划宥囨媼閳╁啯娈堕悹鎰綑瑜版悂鏁嶅顒佸€崇紒澶愵暒缁楀矂寮导鏉戞濞戞挶鍊楅顒傗偓闈涚秺缂嶅牓鏁嶅畝鈧弮閬嶅触閹寸偛顥囬悹鍥╃帛濡炲倿寮弶璺ㄦ憻闁瑰瓨鍔掔粩鎾礆濡炲皷鍋?
+   闂侇偄顦扮€氥劑宕抽妸顭戞矗闁告ê顑堢换?`.tabs.is-vertical .tabs-item { justify-content: flex-start }`闁挎稑鐗嗛幃鎾寸▔?3 濞戞搩浜炵悮顐︽晬?*/
+.st-api-group .tabs.is-vertical .tabs-item {
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.st-api-group-form {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.st-api-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: var(--space-5) var(--space-6);
+  background: var(--color-bg-white);
+  overflow: auto;
+}
+
+.st-api-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.st-api-head h2 {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-3);
+  font-weight: 600;
+}
+
+.st-api-head p {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-api-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.st-api-toolbar-group {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.st-api-name,
+.st-api-key,
+.st-release-status,
+.st-release-env {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.st-api-name strong {
+  color: var(--color-text-1);
+  font-weight: 500;
+}
+
+.st-api-name small,
+.st-api-key small,
+.st-release-status small {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-api-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.st-api-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.st-api-pager {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: var(--space-3);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-api-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.st-api-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.st-api-grid > .is-full,
+.st-field.is-full {
+  grid-column: 1 / -1;
+}
+
+.st-api-fieldset {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+}
+
+.st-api-fieldset legend {
+  padding: 0 var(--space-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.st-api-steps,
+.st-api-contract-actions,
+.st-contract {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.st-api-step {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.st-api-step b {
+  flex: none;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  font-weight: 500;
+}
+
+.st-api-usage-title {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-3);
+}
+
+.st-contract-tabs {
+  display: inline-flex;
+  align-self: flex-start;
+}
+
+.st-code-block {
+  max-height: 260px;
+  margin: 0;
+  padding: var(--space-3);
+  overflow: auto;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.st-api-schedule-head,
+.st-release-check-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.st-run-status {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.st-run-status small {
+  color: var(--color-danger-text);
+  font-size: var(--font-size-caption);
+}
+
+/* 闂侇偅姘ㄩ弫銈囦焊韫囧孩顐介柨娑欑瑜颁胶绮?/ 闂佹寧鐟ㄩ?/ 鐎殿喖宕€垫煡寮崶褏鎽?/ 闁告洟绠栭埀顒€顦抽、?/ 濞存粌鐬兼鍥冀閸ヮ剦鏆?*/
+.st-hint {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: 1.7;
+}
+
+.st-error {
+  margin: 0;
+  color: var(--color-danger-text);
+  font-size: var(--font-size-caption);
+  line-height: 1.7;
+}
+
+.st-muted {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-check-line {
+  display: inline-flex;
+  align-items: center;
+}
+
+.st-check-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+}
+
+.st-sub-title {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+/* 婵☆垪鍓濈€氭瑩骞掗妷銉ョ稉闁挎稒纰嶅鍧楀级閸愩劌骞㈤柣妤€娲ｇ粭宀勫级閳ュ弶顐介柡鍕Т閻ㄧ姷鎮?*/
+.st-grant {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+}
+
+.st-grant-flags {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.st-map-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+}
+
+.st-map-row .sel-wrap {
+  min-width: 150px;
+}
+
+/* ---------- 05 闂傚倶鍔嶉崺娑氱不閿涘嫭鍊?---------- */
+
+.st-portal,
+.st-release {
+  flex: 1;
+  min-height: 0;
+  padding: var(--space-6) var(--space-8);
+  background: var(--color-bg-white);
+  overflow: auto;
+}
+
+.st-portal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.st-portal-head h2 {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-3);
+  font-weight: 600;
+}
+
+.st-portal-head h3 {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-3);
+  font-weight: 600;
+}
+
+.st-portal-head p {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-portal-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.st-portal-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+.st-portal-card h3 {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-3);
+  font-weight: 600;
+}
+
+.st-portal-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.st-portal-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.st-portal-menu-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  width: 100%;
+  min-height: var(--size-control);
+  padding: 0 var(--space-2);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.st-portal-menu-item.is-selected {
+  border-color: var(--color-primary-border);
+  background: var(--color-primary-bg-subtle);
+}
+
+.st-portal-menu-item.is-child {
+  margin-left: var(--space-4);
+}
+
+.st-portal-grip {
+  color: var(--color-text-3);
+  cursor: grab;
+}
+
+.st-portal-menu-actions {
+  display: inline-flex;
+  align-items: center;
+  margin-left: auto;
+  gap: 2px;
+}
+
+.st-portal-item-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-1);
+}
+
+.st-portal-frame {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  max-width: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-fill-1);
+}
+
+.st-portal-frame.is-mobile {
+  max-width: 390px;
+}
+
+.st-portal-brand {
+  color: var(--color-text-1);
+  font-weight: 600;
+}
+
+.st-portal-nav {
+  display: flex;
+  gap: var(--space-1);
+  flex-wrap: wrap;
+}
+
+.st-portal-nav.is-top,
+.st-portal-nav.is-header {
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--color-border-1);
+}
+
+.st-portal-nav-item {
+  color: var(--color-text-2);
+}
+
+.st-portal-nav-item.is-active {
+  background: var(--color-primary-bg-subtle);
+  color: var(--color-primary-solid);
+}
+
+.st-portal-frame-body {
+  min-height: 180px;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+}
+
+.st-portal-preview-page h2 {
+  margin: var(--space-2) 0 var(--space-1);
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-3);
+}
+
+.st-portal-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 160px;
+}
+
+/* ---------- 05 閹煎瓨姊婚弫銈囨媼閸撗呮瀭 ---------- */
+
+.st-settings-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-8);
+  background: var(--color-bg-white);
+  overflow: auto;
+}
+
+.st-settings-card {
+  max-width: 820px;
+}
+
+.st-logo-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.st-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-bg-subtle);
+  color: var(--color-primary-solid);
+  font-weight: 600;
+}
+
+.st-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.st-switch-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: var(--space-3) 0;
+  border-top: 1px solid var(--color-border-1);
+  color: var(--color-text-1);
+}
+
+.st-switch-line small {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-component-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: var(--space-4);
+}
+
+.st-component-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+.st-component-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-md);
+  background: var(--color-primary-bg-subtle);
+  color: var(--color-primary-solid);
+}
+
+.st-component-card h4 {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+.st-component-tags {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.st-component-card p {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: 1.7;
+}
+
+.st-dictionary {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+
+.st-dictionary-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+/* 閻庢稒顨呴崥鈧柛鎺擃殙閵嗗啰鎮板畝瀣獥濞戞挸楠告稊蹇旂瑹瑜嬮埀顒€鐭侀鏇犵磾椤旂厧鐎婚柛鏍ㄤ航閳ь剙绉跺ú鎷屻亹閺囩偞鍊卞☉鎾亾濠靛倹顨夐、鎴﹀冀瀹勬壆纭€ 闁炽儲鏌￠埀?闁哄倸娲ら悺褔妫冮悩韫闁靛棔鐒﹂弳鐔衡偓娑欘殜濞碱剟宕ｉ崗鍛扳拡缂佹棏鍨伴顔筋瀲閹板墎绀夐梺顐㈩槷閼垫垹鎮扮仦鍓с偓闁藉啯绻傜花鎶藉Υ娴ｈ姤鎲悗娑欍仠閳?
+   婵炲鍔嶉崜?.ds-btn 闁煎浜滈悽?justify-content:center / color:var(--btn-color)闁挎稑鑻换鈧銈堝吹閺併倝宕ｅ畝鈧悮顐﹀触瀹ュ棗绲归柡澶婂暞婢х娀鎳楅挊澶婄濞达絽绻堥埀?*/
+.st-dictionary-item.ds-btn {
+  --btn-height: var(--size-control);
+  --btn-bg: transparent;
+  --btn-bg-hover: var(--color-fill-1);
+  --btn-bg-active: var(--color-fill-1);
+  --btn-color: var(--color-text-2);
+  --btn-color-hover: var(--color-text-1);
+  --btn-color-active: var(--color-text-1);
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-md);
+}
+
+.st-dictionary-item.ds-btn.is-active {
+  --btn-bg: var(--color-primary-bg-subtle);
+  --btn-bg-hover: var(--color-primary-bg-subtle);
+  --btn-bg-active: var(--color-primary-bg-subtle);
+  --btn-color: var(--color-primary-solid);
+  --btn-color-hover: var(--color-primary-solid);
+  --btn-color-active: var(--color-primary-solid);
+  font-weight: var(--font-weight-medium);
+}
+
+.st-dictionary-item.ds-btn small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  font-weight: var(--font-weight-regular);
+}
+
+.st-dictionary-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+.st-settings-dialog {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.st-kv {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+}
+
+.st-kv dt {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-kv dd {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+}
+
+.st-ref-list {
+  margin: 0;
+  padding-left: var(--space-4);
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  line-height: 1.8;
+}
+
+.st-settings-foot {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+/* ---------- 06 閹煎瓨姊婚弫銈夊矗閹存繄顏?---------- */
+
+.st-release-summary {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.st-release-summary article {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+.st-release-summary h3 {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-3);
+  font-weight: 600;
+}
+
+.st-release-summary p {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: 1.7;
+}
+
+.st-release-tabs {
+  margin-bottom: var(--space-3);
+}
+
+.st-release-section {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-title-3);
+  font-weight: 600;
+}
+
+.st-release-fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0 0 var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+}
+
+.st-release-fieldset:disabled {
+  opacity: 0.6;
+}
+
+.st-release-details {
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+}
+
+.st-release-details summary {
+  cursor: pointer;
+}
+
+.st-release-details p {
+  margin: 4px 0;
+}
+
+.st-check-good {
+  margin: 0;
+  color: var(--color-success-text);
+  font-size: var(--font-size-body);
+  line-height: 1.7;
+}
+
+.st-check-bad {
+  margin: 0;
+  color: var(--color-danger-text);
+  font-size: var(--font-size-body);
+  line-height: 1.7;
+}
+
+@media (max-width: 1180px) {
+  .st-api-grid,
+  .st-portal-grid,
+  .st-grant,
+  .st-release-summary,
+  .st-dictionary {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+.st-api-kind {
+  width: 168px;
+}
+
+.st-api-group {
+  width: 184px;
+}
+
+.st-api-main {
+  padding: var(--space-6) var(--space-8);
+}
+
+/* API 闁告帗顨夐妴鍐晬濮橆厾鍨奸悹鍥ф缁楀瞼鎹勯姘辩獮閺夆晛娲弳閬嶅籍閸撲焦闃滈柣锝冨劵缁辨繈鏌嗛崹顔煎赋闁圭偓鍨归悧顒勫礆濡も偓椤旀棃鏁嶉崼鐔蜂壕闁稿绮庡﹢鍛村礂閵婏附鐎柨?*/
+.st-api-key > .mono,
+.st-api-key small .mono {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- 02 濡炪倗鏁诲鎵媼閹规劦鍚€闁挎稒纰嶉弳鐔煎箲椤旇偐娼旂紒鈧搹鍦煁濞寸姾娉涘﹢顏堟偨鐠囪尙顏村☉鎾筹功濞堟垿宕￠悩杈╃Т ---------- */
+
+.st-visual-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: 96px;
+  padding: var(--space-4);
+  border: 1px dashed var(--color-border-2);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  text-align: center;
+}
+
+.st-visual-placeholder strong {
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  font-weight: 500;
+}
+
+/* ============================================================================
+   2026-11-20 闁告瑥绉归々顓熺┍椤旂⒈妲婚柨娑欏哺閵嗗妫冮姀锝庡晭閻?/ 濡炪倗鏁诲鐗堬紣閸曨噮娼?/ 閻犲鍟抽惁顖氼嚕閸︻厾宕?   ============================================================================ */
+
+/* 1. 缂備礁瀚▎銏℃償?/ 濡炪倗鏁诲鐗堝緞瑜忕紙浼存晬濮樿翰鈧绮甸幆褎绁奸悗瑙勮壘濠€顏堝冀韫囨洘绐楀銈呯埣閸庢挳鏁嶇仦钘夋锭闁哄牆顦崬瀵糕偓纭咁潐缁挳宕濋…鎺旂闂侇剙鐏濋崢銈嗐亜閻㈡鍔梻鍛箰閸炲鈧顫夌划瀵告導閼割兘鍋撴担椋庣憿闁哄秴娲。浠嬪箰閵堝懏韬☉鎾亾閻?*/
+.st-palette {
+  overflow: hidden;
+}
+
+.st-palette-tabs {
+  flex: 0 0 auto;
+  background: var(--color-bg-white);
+}
+
+.st-palette-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* 2. 濡炪倗鏁诲鐗堬紣閸曨噮娼旈柨娑欎亢閸庢寮查娑欐毉闁诲繐搴滅槐婵囷紣閸曨噮娼旂€规悶鍎遍崣鍧楀级閳ヨ櫕鍎у銈堟硾閻櫕绋夐銊х闁告瑯浜濆﹢浣烘偘閵娿儱绀嬫繝濠冭壘婵?*/
+.st-overview-preview {
+  padding: 0 var(--space-5) var(--space-6);
+  background: var(--color-fill-1);
+}
+
+.st-preview-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  margin: 0;
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--color-border-1);
+  background: var(--color-fill-1);
+}
+
+/* 缂備礁鐗忛顒勫礆閸ャ劌搴婇柨娑樻恭C / 缂佸顕ф慨鈺冪博椤栥倗绀嗛柛锔哄妼娴兼劙宕楅柨瀣拫闂佹彃鏈幐澶愮嵁閸愯尙婀峰☉?*/
+.st-preview-toolbar .tabs {
+  position: absolute;
+  left: 50%;
+  margin-left: 0;
+  transform: translateX(-50%);
+}
+
+.st-preview-toolbar > :last-child {
+  margin-left: auto;
+}
+
+.st-preview-stage {
+  padding-top: var(--space-5);
+}
+
+/* 3. 閻炴稏鍔屽畷鐔虹棯缁嬭法鐐婇柨娑欏哺閵嗗鎳樺顒€娑ч柡鈧悙顒€鐦婚梺绛嬪枛閼荤喖宕ｉ崘宸殸濮掔粯鍔х槐閬嶆倶閹峰苯顥忛柟缁樺姉閵囨岸鎷冮挊澶婄厒闁告绱曟晶鏍ㄧ▕鐎ｎ亶妯嗛柕鍡曠閻櫕绋?*/
+.st-paper-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 680px;
+}
+
+.st-paper-wrap:has(.st-form-paper.is-mobile) {
+  max-width: 390px;
+}
+
+.st-paper-wrap .st-form-paper {
+  max-width: none;
+}
+
+.st-paper-foot {
+  justify-content: flex-end;
+}
+
+.st-paper-foot small {
+  display: none;
+}
+
+.st-paper-hint {
+  margin: var(--space-3) 0 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  text-align: center;
+}
+
+/* 4. 閻犱焦宕橀绋款啅閵夈倗绋婇柛鏍皑缁辩増銇勯悽娈垮姰閻犳劗顥愮换搴ㄥ冀閸ヮ剦鏆柨娑樿嫰閸炲鈧綊鈧稓鐟㈠銈囨暩椤掗攱绋婄€ｎ喗锛熼柣锝嗙懃閸ゎ厾绮氬ú顏咁唲 */
+.st-designer {
+  gap: var(--space-2);
+}
+
+.st-design-tabs {
+  margin-top: 0;
+}
+
+.st-builder,
+.st-page-code,
+.st-settings-shell {
+  margin-top: var(--space-3);
+}
+
+/* 设计区顶部三条栏（组件库页签 / 面包屑 / 属性页签）等高，分割线才落在同一水平线上 */
+.st-builder {
+  margin-top: 0;
+}
+
+.st-palette-tabs,
+.st-breadcrumb-bar,
+.st-prop-tabs {
+  box-sizing: border-box;
+  height: 45px;
+  padding: 0 var(--space-4);
+  border-bottom: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+}
+
+.st-palette-tabs,
+.st-prop-tabs {
+  display: flex;
+  align-items: stretch;
+}
+
+/* 只有两个页签：各占一半宽度，文字左右留出内边距 */
+.st-palette-tabs .tabs,
+.st-prop-tabs .tabs {
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  gap: 0;
+  border-bottom: 0;
+}
+
+.st-palette-tabs .tabs.is-sm .tabs-item,
+.st-prop-tabs .tabs.is-sm .tabs-item {
+  flex: 1 1 0;
+  min-width: 0;
+  height: auto;
+  justify-content: center;
+  /* 文字与底部指示条间距 10px（指示条压在页签项底边上） */
+  padding: 0 var(--space-4);
+}
+
+/* 5. 鐎殿喖婀遍悰銉︽償閺囥垹鍔ラ柟鍨С缂嶆棃鏁嶅鍗烆仾缂佹柨顑呮慨娑㈡嚄閼恒儱鐦婚梺绛嬪枛鐏忣垶鏁嶅畝鍐ㄥ灡闁革负鍔岄懘濠勭玻濡も偓閸炴挳宕ｉ崗鍛憮閻熸瑦甯槐娆撳储閻斿嘲甯ユ繛澶嗏偓铏含闁告劕鎳庨鎰板礌濞差亜娅￠柨?*/
+.st-modal-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  margin: var(--space-4) calc(-1 * var(--space-6)) calc(-1 * var(--space-6));
+  padding: var(--space-3) var(--space-6);
+  border-top: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+}
+
+/* 6. 婵犙勫姉閻栨粎鎲撮崱妤佺 */
+.st-page-code {
+  display: grid;
+  gap: var(--space-4);
+  min-height: 0;
+  padding: var(--space-4) var(--space-5) var(--space-6);
+  overflow: auto;
+}
+
+.st-code-card {
+  display: grid;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+.st-code-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.st-code-head h3 {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+.st-code-head p {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+
+.st-code-size {
+  flex: 0 0 auto;
+  color: var(--color-text-4);
+  font-size: var(--font-size-caption);
+  font-variant-numeric: tabular-nums;
+}
+
+.st-code-input textarea,
+.st-code-input textarea:hover,
+.st-code-input textarea:focus {
+  border-color: var(--color-border-2);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-deep);
+  color: var(--color-on-solid-text-strong);
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+  tab-size: 2;
+}
+
+.st-code-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.st-code-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 var(--space-2);
+  border: 1px solid var(--color-primary-border-subtle);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-bg-subtle);
+  color: var(--st-accent-text);
+  font-size: var(--font-size-caption);
+}
+
+.st-code-chip button {
+  display: inline-flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.st-code-chip button:hover {
+  opacity: 1;
+}
+
+.st-code-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.st-code-frame {
+  width: 100%;
+  min-height: 420px;
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-white);
+}
+
+/* 闁汇垼顕х粩鐑芥晬濮樼偨鈧啴宕￠弴姘辩憿缂侇垵宕电划娲箼瀹ュ嫮绋婇柟绋款樀閹告娊宕ョ仦鐣屾剑濞戞挴鍋撶€殿喚濮峰▍褏鐥棃鈺冪闁圭顦甸幐鎶藉礌妤﹀灝鍨遍柛妤嬬磿婢ф牗鎯旈弴銏犲姤闁告瑥鍟块顔筋瀲閹板墎绀夊☉鎾崇Т閸熲偓濡炲锚濠€顏堟倶閺夎法淇哄☉?*/
+.st-canvas {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.st-canvas-sheet {
+  width: 100%;
+  max-width: 680px;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+  box-shadow: var(--shadow-sm);
+}
+
+.st-canvas-sheet .st-form-paper {
+  max-width: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* 移动端画布：纸面白色背景跟手机宽度收窄，避免右侧出现大片空白 */
+.st-canvas-sheet:has(.st-form-paper.is-mobile) {
+  max-width: 390px;
+}
+
+/* 从组件库拖动组件悬停在画布上时的可放置提示 */
+.st-canvas-sheet.is-dragover {
+  box-shadow: 0 0 0 2px var(--color-primary-border), var(--shadow-sm);
+}
+
+.st-system-actions {
+  width: 100%;
+  max-width: none;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-6);
+  border-top: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+}
+
+/* 闁汇垼顕х粩椋庣棯缁嬭法鐐婂☉鎾崇Х椤╋妇鎮?column flex 闁告ê顑嗘晶搴ㄦ晬閸繃鍎婇柛鎺撶懃瀹曢亶鎮ч崶褍鏁堕悗鍦攰椤箓鎳涢鍕畳闁?overflow 閻熶椒鐒︾敮鈧柨?*/
+.st-canvas-sheet {
+  flex: 0 0 auto;
+}
+
+/* 閻㈩垽绠撻妴澶岀驳閸撗勭暠鐎殿喖婀遍悰銉╂晬濮橆厾鍨煎Λ鐗埫肩粭灞俱亜閻㈡鍔柡鍥ь嚟閹伙綁宕欓幋顖滅闁告劕鎳庨鎰板礌鏉炴壆鐟㈠銈囨暩椤掗攱绋婄€ｎ喗锛熼柣锝嗙懃閸ゎ厾绮氬ú顏咁唲 */
+.st-modal > .st-designer-head {
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+
+.st-editor {
+  padding-top: var(--space-2);
+}
+
+/* 缂傚倹鐗炵欢顐﹀箑娴ｉ晲绱ｉ柛蹇涙敱閻栴噣鏁嶅顑跨濞撴皜鍡╂綊闁搞儲鍎抽崹蹇涘箲椤叀鈷堝☉鎿冧簼鐎垫粓鏌﹂鍓ф惣閻庤鏋荤槐閬嶅礆閸℃闅樺銈囨暩椤掔兘寮紙鐘电Ъ婵ɑ娼欓柦鈺冧沪閸涱剝鍘?*/
+.st-editor-tabs {
+  position: relative;
+}
+
+.st-editor-tabs > .tabs:first-child .tabs-item {
+  min-width: 44px;
+  padding: 0;
+  justify-content: center;
+}
+
+.st-editor-tabs > .tabs:last-child {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 闁汇垼顕х粩閿嬬▔婵犲啯鐓欓柣銊ュ缂嶅懐绱旈鑺ヨ拫閻犙勫濞呇勬償閺囶亞绀夊☉鎾虫捣閺佸墽鏁崘顏呯暠闁诲繑婢樼花鎶藉礌閸濆嫬鐎荤€殿喒鍋?*/
+.st-breadcrumb-bar {
+  background: var(--color-bg-white);
+}
+
+/* 缂傚倹鐗炵欢顐﹀箑娴ｉ鐟忔繛鍫㈩暜缁辨瑥螣閳ヨ櫕鍋ュ銈囨暩椤?/ 閺夆晜鏌ㄥú鏍偘?/ 閻熸瑥妫楀ù妯荤▔鎼粹€崇€婚柛鏍ㄦそ閵嗗绮甸幘鍛濞戞挸锕ｇ粭鍛存偩濞嗘垶顏ら悗闈涚秺缂嶅牓鏁嶇仦钘夌€婚柛鎾瑰皺閸ゅ孩绋夊鍛櫃閻犳劗绻濈紞鍥ㄣ亜閻㈡鍔?*/
+.st-modal > .st-designer-head {
+  padding-top: var(--space-1);
+  padding-bottom: var(--space-1);
+}
+
+.st-editor-tabs {
+  padding-top: var(--space-2);
+  padding-bottom: var(--space-2);
+}
+
+/* 濡澘瀚～宥咁啅閵夈儱寰旈柡澶涚磿閺併倝鎯傞挊澶屼亢闁挎稑濂旂粭灞剧▔鐎ｎ喗妗ㄩ柣銊ュ娴煎棙鎯旈弴鐐叉暥閻庡湱鎳撶亸顖炲礆閸℃纾?*/
+.st-preview-toolbar {
+  background: var(--color-bg-white);
+}
+
+/* 濡澘瀚～宥夊礌閻氬绐楃€规悶鍎遍崣鍧楀级閳╁啯娈婚悶娑樼焸閹介潧顭ㄩ敍鍕仱閹煎瓨娲╃槐娆愮▔瀹ュ懎鏅欓悶姘煎亜椤﹁崵浠﹂崒姘闁?padding 闁告挻褰冮崵顓㈡倶閹峰瞼鐝堕柨娑橆檧缁辨繂顭ㄥ顒€袟闁告瑯浜滆ぐ鍌炴偨閻旈攱韬悶娑栧妼瀹曠喖宕犻悮瀵哥
+   婵犲﹥鑹炬慨鈺呭级閳ヨ櫕绀堟慨婵勫€撶粭澶嬪濮橆剙绔鹃柛锔哄妼娴兼劙宕楅柨瀣拫闂侇叏绲肩粩瀵告偘鐏炶偐鐟?*/
+.st-overview-preview {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+
+.st-preview-toolbar {
+  position: relative;
+  top: auto;
+  flex: 0 0 auto;
+  margin: 0;
+  padding: var(--space-3) var(--space-5);
+  border-bottom: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+}
+
+.st-preview-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: var(--space-5) var(--space-5) var(--space-6);
+  overflow: auto;
+}
+
+/* 濡澘瀚～?闁汇垼顕х粩閿嬫償閺囥垹鍔ラ柣銊ュ瑜颁胶绮堥悜妯荤€悗娑欘殘閺嗏偓闁告垼妗ㄧ粭鍛綇绾懐鐛╅柨娑樺缁楀宕樺鍫濆灡闁活偀鍋撻柛妤嬬磿婢ф牠骞嬮弽顒夋綊闁告瑱绲界花鎶芥焾?*/
+.st-paper-hint {
+  margin: var(--space-3) 0 var(--space-4);
+}
+
+.st-preview-stage {
+  padding-bottom: 0;
+}
+
+/* 閹煎瓨姊婚弫銈囨媼閹规劦鍚€闁稿繈鍔岄惈鍡楊嚕閸︻厾宕堕柨娑欑閺佸吋绋夐搹鍦炊闁?85% 閼?85%闁挎稑鑻ú鎾诲川閵娧勬畬闁告垵鎼ぐ鏌ュ箛閻旇櫣鍙€闁汇劌瀚粩鐔烘崉?*/
+.st-modal {
+  width: calc(100vw - 120px);
+  height: calc(100vh - 90px);
+  max-width: calc(100vw - 120px);
+  max-height: calc(100vh - 90px);
+}
+
+/* 闁圭粯鍔楅妵姘跺棘閸パ呮憻闁汇劌瀚粭鍛綇绾懐鐛╅柡鈧憴鍕亣闁稿繐鍟扮粈宀勬嚊椤忓洭鐓╅柣?padding闁挎稒纰嶅Λ銈囨媼閻戞娉婇柛鏂诲妼椤旀劙宕抽妸褎鐣?padding 闁哄嫷鍨伴幆浣烘偖椤愩垹绔剧紓鍌楁櫔缁?   闁哄倸娲ら悺褎绋夌€ｎ偅鐓欓梺顔挎閻ゅ嫮鈧湱鍋涘﹢顏堝捶閵娧勬畬闁告垼娅ｉ埞鏍儌閺傘倗绀夊☉鎾崇Т閸熲偓閻犳劖娼欑花?*/
+.st-paper-hint {
+  margin: var(--space-3) 0 0;
+  padding-bottom: var(--space-4);
+}
+
+.st-paper-wrap {
+  padding-bottom: 0;
+}
+
+/* 濞存嚎鍊撶花鐗堬紣閸曨噮娼旂€殿喖婀遍悰銉╂晬濮橆剙绠甸柟鍝勵槸娑斿繑绗熻閳ь剙鐭佺换宥囨偘瀹€鍕垫殨閻熸瑥鐗勯埀顒€绉甸悥锝囩驳閹勫€甸柨娑樼灱缁挾绮╅姘€奸柟骞垮灪閹稿鐛崘鑼狗濞戞搩鍙忕槐閬嶅冀閸ヮ剦鏆梺鎻掔灱濞堟垿濡寸仦鍏煎攭濞存粍甯￠。鈺冩喆閸稈鍋撳鍥ㄦ殢闁哄秴娲ㄩ鐑藉川閸垹绠?*/
+.st-preview-modal-bar {
+  position: relative;
+  justify-content: center;
+}
+
+.st-preview-modal-bar .tabs {
+  margin-left: 0;
+}
+
+.st-dialog-title {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+/* 濡澘瀚～宥咁嚕閸︻厾宕堕柣銊ュ閵嗗啴宕￠弴鐐查殬濞戞挸閰ｉ妴澶愭閵忋値鏆曢悷娆忕墛閳ь兛妞掔换姘跺箰娴ｅ憡鍊卞☉鎾亾濠靛倹顨呴崬瀛樻綇绾懐鐛╁☉鎾抽缁ㄦ娊鎳?*/
+.st-preview-modal-stage {
+  padding: var(--space-5) var(--space-5) 0;
+  background: var(--color-fill-1);
+}
+
+/* 閻炴稏鍔屽畷鐔搞亜閸洖鍔ラ柛銉у亾閻栵綁宕烽妸褏妞介弶鍫熷灦閳?/ 濡澘瀚～宥夊箑?/ 閺夆晜鍔橀、鎴﹀箑娴ｈ櫣鍩犲☉鎾亾闁活潿鍔嬬€靛矂鎳?*/
+.st-paper-emblem {
+  color: var(--color-primary-solid);
+}
+
+/* 濞存嚎鍊撶花鐗堬紣閸曨噮娼旈柨娑欏哺閵嗗﹪鏌堥…鎺旂闁哄秴娲。?/ 閻犲洤鐡ㄥΣ?/ 缂備礁鐗忛顒勫礆閸ャ劌搴婇柨娑橆槸濞存劗鈧鐔槐婵嬪矗椤忓懏绠掗悶娑栧妼瀹曠喖宕犻悜妯兼硦闁告棏鐓夌槐婵嗩煥濮橆剙袟闁哄鈧啿娑ч柛鎴ｆ楠炲洭宕烽妸銊ｂ偓鍐础閺囩偛闅?*/
+.mdl:has(.st-preview-modal) > .mdl-body {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.st-preview-modal {
+  height: 100%;
+  min-height: 0;
+}
+
+.st-preview-modal-stage {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+/* ---------- 閹煎瓨姊婚弫銈囨媼閸撗呮瀭 鐠?缂備礁瀚划鎰▔鎼存繃鐪介柛?/ 闁哄鍟村?---------- */
+
+/* 闁哄鍟村娲礆閸℃闅橀柣銊ュ閺冮亶宕ラ幋婵堝灮闁告瑧濯寸槐鐗堢▔?.st-settings-main 闁汇劌瀚板Λ璺ㄦ崉濠靛棙鍊遍柛娆欑到缁?*/
+.st-settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* 濡炪倗鏁诲浼村级閸愵喗顎欓柛娆忓帠閺呭墎鎷犻敂钘夊壈闁?*/
+.st-settings-detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+/* 閻犱礁澧介悿鍡樸亜瑜版帒娅￠柣銊ュ閻擃厾鈧稒顨嗛宀勬晬閸粎纾煎☉?/ 闁轰胶澧楀畵渚€鎳犻崘銊︾函闁挎稑顧€缁辩増绋夊鍫敤濞戞挸顑嗘刊娲箯婢跺濮柡浣侯棎椤?*/
+.st-field-narrow {
+  max-width: 320px;
+}
+
+/* 闁哄鍟村鐑樻綇閸︻厽娅曢梺鎻掔灱濞堟垿姊归懗顖ｆ綈闁告帗鐟﹂弸鍐浖閸剛绐楅悶娑栧妽閻楁悂宕￠弴鐐插笚闁哄秴銈哥划顖滄媼?nowrap闁挎稑鐭佺换鏍ㄧ▔閳ь剚寰勯崟顐㈠笒閻犱礁鎲″畷鑼偘瀹€瀣闂侇剙鐏濋崢銈夊箮婵犲啯娈婚悶娑栧妽閹疯櫣鈧?*/
+.ds-table .st-perm-rule {
+  display: block;
+  white-space: normal;
+  line-height: var(--line-height-relaxed);
+}
+
+/* ---------- 01 閹煎瓨姊婚弫銈囩不閿涘嫭鍊為柨娑欐皑椤撴悂鎮堕崱妤勫墾缂佹劖顨愮槐? 濡炪倗鏁搁鐑芥晬?---------- */
+
+/* 闁告鍠庨悗宄邦嚕閸︻厾宕舵慨锝嗘煥閻栧墎鎲?xl 閻庤鏋荤槐? 濞戞搩浜妴澶岀驳閹囨尙闂?+ 閻炴稏鍔嶉悧鍛婄閺傚灝鐏欏☉鎾崇У瀹曡尙鎮?*/
+.mdl.ds-modal-size-xl.st-manage-modal {
+  width: min(1080px, calc(100vw - 96px));
+  max-width: min(1080px, calc(100vw - 96px));
+}
+
+.mdl.st-manage-modal > .mdl-body {
+  min-height: 0;
+}
+
+/* 6 个页签在 1080 宽下正好一行：左右 16px 内边距留出余量，避免窄窗口换行 */
+.mdl.st-manage-modal > .mdl-subhead {
+  padding: 0 16px;
+}
+
+.st-manage-overview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.st-manage-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.st-manage-hero > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.st-manage-hero p {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-body);
+}
+
+/* 6 濡炪倗鎳撻崣褔鏌ㄩ璁崇箚闁诡収鍨辩敮?3 闁告帗顨愮槐婵囩▔鎼粹€虫枾闁搞劌顑勭粩鎾嚊?*/
+.st-manage-meta {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-3) var(--space-5);
+  margin: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-fill-1);
+}
+
+.st-manage-meta dt {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-manage-meta dd {
+  margin: 2px 0 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+}
+
+.st-manage-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.st-manage-section > header h3 {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-subtitle);
+  font-weight: 600;
+}
+
+.st-manage-section > header p {
+  margin: 2px 0 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-body);
+}
+
+.st-manage-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.st-manage-pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.st-manage-pane-head {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+
+.st-manage-pane-head .sel-wrap {
+  width: 200px;
+}
+
+.st-manage-pane-head > .ds-btn,
+.st-manage-pane-head > button {
+  margin-left: auto;
+}
+
+.st-manage-merged {
+  color: var(--color-text-2);
+}
+
+.st-manage-note {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+
+.st-app-instances {
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.st-app-instances:hover {
+  color: var(--color-primary-solid);
+}
+
+/* ---------- 08 濞撮棿妞掔粭鐔告償閺冨倹鏆忛柨娑欎亢缁诲秶鎮扮仦閿亾?---------- */
+
+.st-runtime {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-height: 0;
+  gap: var(--space-3);
+}
+
+.st-runtime-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--color-border-1);
+}
+
+.st-runtime-identity {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.st-runtime-identity strong {
+  color: var(--color-text-1);
+  font-size: var(--font-size-subtitle);
+  font-weight: 600;
+}
+
+.st-runtime-identity span {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-runtime-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.st-runtime-device {
+  display: inline-flex;
+  gap: 2px;
+  padding: 2px;
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+}
+
+.st-runtime-body {
+  display: flex;
+  gap: var(--space-4);
+  flex: 1;
+  min-height: 0;
+}
+
+.st-runtime-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 200px;
+  flex: none;
+  padding: var(--space-2);
+  border-right: 1px solid var(--color-border-1);
+  overflow: auto;
+}
+
+.st-runtime-nav-title {
+  padding: 0 var(--space-2) var(--space-1);
+  color: var(--color-text-4);
+  font-size: var(--font-size-caption);
+}
+
+.st-runtime-nav-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--size-control-sm);
+  padding: 0 var(--space-2);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.st-runtime-nav-item:hover {
+  background: var(--color-fill-1);
+}
+
+.st-runtime-nav-item.is-active {
+  background: var(--color-primary-bg-subtle);
+  color: var(--st-accent-text);
+}
+
+.st-runtime-main {
+  flex: 1;
+  min-width: 0;
+  overflow: auto;
+  padding: var(--space-4) var(--space-4) 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-fill-1);
+}
+
+.st-runtime-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-8) 0;
+  color: var(--color-text-3);
+}
+
+/* ---------- 应用管理 · 新版原型（2026-11-16）补全 ---------- */
+
+.st-manage-hero h2 {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-1);
+  font-size: var(--font-size-title);
+  font-weight: 600;
+}
+
+.st-manage-section > header {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+}
+
+.st-manage-section > header > .ds-btn,
+.st-manage-section > header > button,
+.st-manage-section > header > .st-manage-toolbar {
+  flex: none;
+  margin-left: auto;
+}
+
+.st-manage-head-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.st-manage-sub {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-body);
+}
+
+.st-manage-muted {
+  color: var(--color-text-4);
+}
+
+.st-manage-empty {
+  color: var(--color-text-3);
+  font-size: var(--font-size-body);
+}
+
+.st-manage-draft {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-fill-1);
+}
+
+.st-manage-draft > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.st-manage-draft strong {
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+.st-manage-draft p {
+  margin: 2px 0 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+/* 接收人配置：与下面 6 个二级页签分区隔开，形成「先配接收人、再配权限」的层次 */
+.st-management-block {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-fill-1);
+}
+
+.st-management-block > header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.st-manage-toolbar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+}
+
+.st-manage-scope {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.st-manage-scope .sel-wrap {
+  min-width: 200px;
+}
+
+.st-manage-h4 {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+.st-manage-checks {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  flex-wrap: wrap;
+}
+
+.st-manage-checks.is-block {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+}
+
+.st-manage-person {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--color-text-1);
+}
+
+.st-manage-person small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-manage-info {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-fill-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+
+.st-manage-actions.is-start {
+  justify-content: flex-start;
+  gap: var(--space-2);
+}
+
+.st-manage-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.st-manage-split-cell {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-3);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-relaxed);
+}
+
+.st-manage-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.st-manage-picked {
+  display: flex;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.st-manage-hr {
+  margin: var(--space-2) 0;
+  border: 0;
+  border-top: 1px solid var(--color-border-1);
+}
+
+.st-manage-error {
+  margin: 0;
+  color: var(--color-danger-solid);
+  font-size: var(--font-size-caption);
+}
+
+/* 接收人配置的内联编辑区：原型里不是弹窗，而是表格下方的第二块面板 */
+.st-manage-editor {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+}
+
+.st-manage-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+
+
+/* ---------- 访问与体验（新版原型 application-access222） ---------- */
+
+.mdl.ds-modal-size-xl.st-access-modal {
+  width: min(860px, calc(100vw - 96px));
+  max-width: min(860px, calc(100vw - 96px));
+}
+
+.st-access {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.st-access-sub {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-body);
+}
+
+.st-access-pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.st-access-pane > p {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+}
+
+.st-access-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-6) var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-fill-1);
+}
+
+.st-access-empty h3 {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-subtitle);
+  font-weight: 600;
+}
+
+.st-access-empty p {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-relaxed);
+}
+
+.st-access-preview {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+}
+
+.st-access-preview h3 {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-subtitle);
+  font-weight: 600;
+}
+
+.st-access-preview p {
+  margin: 0;
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-relaxed);
+}
+
+.st-access-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  max-width: 360px;
+}
+
+.st-access-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin: var(--space-2) 0;
+}
+
+.st-access-actions a {
+  text-decoration: none;
+}
+
+.st-access-muted {
+  margin: 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-body);
+}
+
+.st-access-error {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-danger-bg-subtle, var(--color-fill-1));
+  color: var(--color-danger-solid);
+  font-size: var(--font-size-body);
+}
+
+/* ---------- 应用发布：新版原型（EnvironmentPanel）补全 ---------- */
+
+.st-release-h3 {
+  margin: var(--space-2) 0 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-subtitle);
+  font-weight: 600;
+}
+
+.st-release-blocked {
+  margin: var(--space-1) 0 0;
+  color: var(--color-warning-text, #b77816);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+
+.st-release-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-lg);
+  background: var(--color-fill-1);
+}
+
+.st-release-table {
+  margin-top: var(--space-2);
+}
+
+.st-release-state {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.st-release-state small {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-release-state details {
+  margin-top: 2px;
+}
+
+.st-release-state summary {
+  color: var(--st-accent-text);
+  font-size: var(--font-size-caption);
+  cursor: pointer;
+}
+
+.st-release-state details p,
+.st-release-state details small {
+  margin: 2px 0 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.st-release-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.st-release-actions a {
+  text-decoration: none;
+}
+
+.st-release-good,
+.st-release-bad {
+  margin: 0 0 var(--space-2);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-relaxed);
+}
+
+.st-release-good {
+  color: var(--color-success-text, var(--color-text-1));
+}
+
+.st-release-bad {
+  color: var(--color-danger-solid);
+}
+
+.st-release-good span,
+.st-release-bad span {
+  display: block;
+  color: var(--color-text-3);
+}
+
+.st-release-detail {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.st-release-detail em {
+  color: var(--color-danger-solid);
+  font-style: normal;
+  font-size: var(--font-size-caption);
+}
+
+.st-release-pages {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.st-release-page {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border-1);
+  border-radius: var(--radius-md);
+}
+
+.st-release-page > span {
+  flex: 1;
+  min-width: 0;
+  color: var(--color-text-1);
+}
+
+.st-release-page a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--st-accent-text);
+  font-size: var(--font-size-caption);
+  text-decoration: none;
+}
+
+/* 访问与体验：有部署时的元信息 / 页面清单 / 交付块（对应原型 access-meta226 等） */
+.st-access-meta {
+  display: grid;
+  grid-template-columns: 90px 1fr;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+}
+
+.st-access-meta dt {
+  color: var(--color-text-3);
+  font-size: var(--font-size-body);
+}
+
+.st-access-meta dd {
+  margin: 0;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  overflow-wrap: anywhere;
+}
+
+.st-access-info {
+  margin: 0;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-fill-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  line-height: var(--line-height-relaxed);
+}
+
+.st-access-pages {
+  border-top: 1px solid var(--color-border-1);
+  padding-top: var(--space-2);
+}
+
+.st-access-pages h3 {
+  margin: 0 0 var(--space-1);
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+}
+
+.st-access-pages h3 small {
+  margin-left: var(--space-2);
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  font-weight: 400;
+}
+
+.st-access-pages > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+  border-bottom: 1px solid var(--color-border-1);
+  font-size: var(--font-size-body);
+}
+
+.st-access-pages > div:last-child {
+  border-bottom: 0;
+}
+
+.st-access-pages a {
+  color: var(--st-accent-text);
+  font-size: var(--font-size-caption);
+  text-decoration: none;
+}
+
+.st-access-handoff {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-border-1);
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+}
+
+/* ---------- 多页签弹窗高度锁定（AGENTS.md 弹窗高度锁定 H1–H6） ----------
+   面板全部常驻挂载、在同一网格单元叠放：面板区高度恒等于最高页签，
+   切页签只换 visibility，弹窗高度不跳；超出封顶后由各面板自己滚。 */
+
+.st-tab-panels {
+  display: grid;
+  flex: 0 1 auto; /* 内容驱动高度，空间不够时才收缩 */
+  min-height: 0;
+  min-width: 0;
+}
+
+.st-tab-panel {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+}
+
+.st-tab-panel:not(.is-active) {
+  visibility: hidden; /* 不可见、不可聚焦，但仍占位撑高度 */
+}
+
+/* 嵌套分段（权限绑定下的 6 个二级页签）：不自带滚动，由外层页签面板统一滚 */
+.st-tab-panels.is-nested {
+  flex: none;
+}
+
+.st-tab-panels.is-nested > .st-tab-panel {
+  overflow: visible;
+  scrollbar-gutter: auto;
+}
+
+/* 页签弹窗封顶：任何含 st-tab-panels 的弹窗都不超过视口的 85vh 或 100vh-96px，滚动交给面板 */
+.mdl:has(.st-tab-panels) {
+  max-height: min(calc(100vh - 96px), 85vh);
+}
+
+/* 面板各自滚动，内容区不再共用一条滚动条（H5） */
+.mdl:has(.st-tab-panels) > .mdl-body {
+  min-height: 0;
+  overflow: hidden;
+}
+
+/* 页签面板外面若还有一层容器（st-model-editor / st-api-editor 等），它同样是 .mdl-body 的 flex 项，
+   默认 min-height:auto 会按内容撑高，被上面的 overflow:hidden 裁掉且滚不动 —— 必须允许收缩 */
+.mdl:has(.st-tab-panels) > .mdl-body > * {
+  min-height: 0;
+  min-width: 0;
+}
+
+/* 表单编辑器：左栏页签铺满（文字 + 底部蓝条） */
+.st-palette-tabs .tabs {
+  width: 100%;
+}
+
+.st-palette-tabs .tabs-item {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 0 8px;
+  white-space: nowrap;
+  justify-content: center;
+}
+
+/* ------------------------------------------------------------------ */
+/* 左右页签与大屏编辑器统一规格（2026-11-24）                            */
+/* 左栏：文字 + 底部蓝条，项高 --size-control，两个等宽页签             */
+/* 右栏：胶囊分段，整体收小、按内容宽度并列，不铺满栏宽                 */
+/* ------------------------------------------------------------------ */
+
+.st-palette-tabs {
+  height: auto;
+  padding: var(--space-2) var(--space-3) 0;
+}
+
+.st-palette-tabs .tabs.is-sm .tabs-item {
+  align-items: flex-end;
+  height: 40px;
+  /* 与设备无关的定量：文字与底部蓝条间距 10px（底部内边距 12 - 指示条 2） */
+  padding: 0 var(--space-2) 12px;
+}
+
+.st-prop-tabs {
+  align-items: center;
+  height: auto;
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--color-border-1);
+  background: var(--color-bg-white);
+}
+
+/* 右栏胶囊：整体在栏内水平居中；两档等宽 —— 四字按五字的宽度取齐，与大屏设计器同一口径 */
+.st-prop-tabs .tabs.is-segment {
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  width: fit-content;
+  margin: 0 auto;
+  align-self: center;
+  flex: 0 0 auto;
+  padding: 2px;
+}
+
+.st-prop-tabs .tabs.is-segment .tabs-item {
+  flex: 0 0 auto;
+  min-width: 0;
+  height: var(--size-control-mini);
+  padding: 0 var(--space-3);
+  font-size: var(--font-size-caption);
+  white-space: nowrap;
+}

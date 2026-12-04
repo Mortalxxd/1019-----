@@ -1,0 +1,6 @@
+# 业务端（Vue）可直接把 packages/ds-vue 当 workspace 包引用：
+#   pnpm add @jiaotongbang/ds-vue@file:../1019交通帮中台/packages/ds-vue
+# 本仓库自身仍用 npm 开发（vue/ 有独立的 node_modules），这个文件只为让 pnpm 认得包结构。
+packages:
+  - 'packages/*'
+  - 'vue'

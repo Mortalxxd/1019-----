@@ -1,0 +1,39 @@
+{
+  "name": "@jiaotongbang/ds-vue",
+  "version": "0.1.0",
+  "description": "交通帮中台组件库 · Vue 3 版（与 React 版 /src/components/ds 1:1）",
+  "type": "module",
+  "license": "UNLICENSED",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "files": [
+    "src",
+    "styles"
+  ],
+  "exports": {
+    ".": "./src/index.ts",
+    "./styles": "./styles/ds-vue.css",
+    "./styles/ds-vue.css": "./styles/ds-vue.css"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0",
+    "@tiptap/vue-3": "^2.27.0",
+    "@tiptap/starter-kit": "^2.27.0",
+    "@tiptap/extension-underline": "^2.27.0",
+    "@tiptap/extension-link": "^2.27.0",
+    "@tiptap/extension-text-align": "^2.27.0",
+    "@tiptap/extension-placeholder": "^2.27.0"
+  },
+  "peerDependenciesMeta": {
+    "@tiptap/vue-3": { "optional": true },
+    "@tiptap/starter-kit": { "optional": true },
+    "@tiptap/extension-underline": { "optional": true },
+    "@tiptap/extension-link": { "optional": true },
+    "@tiptap/extension-text-align": { "optional": true },
+    "@tiptap/extension-placeholder": { "optional": true }
+  },
+  "dependencies": {
+    "@visactor/vchart": "^2.2.2"
+  }
+}

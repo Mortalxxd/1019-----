@@ -1,0 +1,8 @@
+{
+  "name": "交通帮状态插画导入",
+  "id": "jtb-illustration-local",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": ["figma"],
+  "documentAccess": "dynamic-page"
+}

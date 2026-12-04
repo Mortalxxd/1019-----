@@ -1,0 +1,119 @@
+/* ================= 图表模块 =================
+   只写「图表容器 / 演示底 / 色板展示」三类骨架。
+   图形本身由 VChart 画在 canvas 上，颜色来自 `charts/token.ts`，
+   不进 CSS —— 因为亮暗两套令牌要能在同一页面里并存。 */
+
+.chart {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+
+.chart-host {
+  width: 100%;
+  height: 100%;
+}
+
+.chart-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ------------------------------------------------------------------ 演示底 */
+.chart-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+  padding: 16px;
+  background: var(--chart-surface-bg);
+  border: 1px solid var(--chart-surface-border);
+  border-radius: var(--radius-lg);
+}
+
+.chart-preview-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.chart-preview-title {
+  color: var(--chart-surface-title);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.chart-preview-hint {
+  color: var(--chart-surface-hint);
+  font-size: var(--font-size-caption);
+}
+
+/* 页面顶部的「预览底色」切换：跟在 PageHeader 的 extra 位 */
+.chart-theme-bar {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chart-theme-label {
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+/* 并排展示时，两块演示底等高 —— 靠 grid 默认的 stretch 撑开即可。
+   不要再给子项加 `height: 100%`：百分比高度要参照「行高」，而行高本身由内容撑出，
+   两者循环会算出「卡片整体下移一截、并溢出容器底部」的怪间距（本模块踩过）。 */
+.chart-preview-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+
+/* ------------------------------------------------------------------ 色板展示 */
+.chart-palette {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  justify-items: stretch;
+  gap: 8px 16px;
+}
+
+.chart-swatch {
+  display: grid;
+  grid-template-columns: 14px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.chart-swatch-chip {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-sm);
+}
+
+.chart-swatch-name {
+  overflow: hidden;
+  color: var(--chart-surface-title);
+  font-size: var(--font-size-caption);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.chart-swatch-hex {
+  color: var(--chart-surface-hint);
+  font-size: var(--font-size-caption);
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+@media (max-width: 900px) {
+  .chart-preview-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

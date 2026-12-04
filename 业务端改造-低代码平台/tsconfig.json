@@ -1,0 +1,9 @@
+﻿{
+  "extends": "../vue/tsconfig.json",
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.vue",
+    "../packages/ds-vue/src/**/*.ts",
+    "../packages/ds-vue/src/**/*.vue"
+  ]
+}

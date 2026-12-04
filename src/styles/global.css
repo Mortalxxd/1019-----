@@ -1,0 +1,1629 @@
+:root {
+  color-scheme: light;
+
+  /* ---------- 颜色：中性色（12 阶） ---------- */
+  --color-bg-white: #ffffff;
+  --color-bg-1: #f7f8fa;
+  --color-bg-2: #fcfcfd;
+  --color-bg-3: #f6f7fb;
+  --color-bg-4: #eff0f3;
+  --color-bg-5: #e0e1e6;
+
+  --color-fill-1: #f6f7fb;
+  --color-fill-2: #eff0f3;
+  --color-fill-3: #e7e8ec;
+  --color-fill-4: #e0e1e6;
+
+  /* 中性色边框：按深浅编号，1 最弱（5 阶）→ 4 最强（8 阶） */
+  --color-border-1: #e0e1e6;
+  --color-border-2: #d8d9e0;
+  --color-border-3: #cdced6;
+  --color-border-4: #b9bbc5;
+
+  --color-text-1: #1e1f24;
+  --color-text-2: #62636b;
+  --color-text-2-weak: #81828c;
+  --color-text-3: #8b8d97;
+  --color-text-4: #b9bbc5;
+
+  /* ---------- 颜色：品牌蓝（12 阶语义） ---------- */
+  --color-primary-bg-subtle: #ecf3ff;
+  --color-primary-bg: #dceaff;
+  --color-primary-bg-hover: #c9ddff;
+  --color-primary-bg-selected: #b5cfff;
+  --color-primary-border-subtle: #9bbdff;
+  --color-primary-border: #79a4ff;
+  --color-primary-border-hover: #4c86ff;
+  --color-primary-solid: #1966ff;
+  --color-primary-solid-hover: #0d53e5;
+  --color-primary-text: #0e44c0;
+  --color-primary-text-strong: #0b2b6e;
+
+  /* ---------- 颜色：成功 / 警告 / 危险（12 阶语义） ---------- */
+  --color-success-bg-subtle: #f4fbf6;
+  --color-success-bg: #e6f6eb;
+  --color-success-bg-hover: #d6f1df;
+  --color-success-bg-selected: #c4e8d1;
+  --color-success-border-subtle: #adddc0;
+  --color-success-border: #8eceaa;
+  --color-success-border-hover: #5bb98b;
+  --color-success-solid: #30a46c;
+  --color-success-solid-hover: #2b9a66;
+  --color-success-text: #218358;
+  --color-success-text-strong: #193b2d;
+
+  --color-warning-bg-subtle: #fff8ec;
+  --color-warning-bg: #fff2de;
+  --color-warning-bg-hover: #ffebd1;
+  --color-warning-bg-selected: #ffe3bf;
+  --color-warning-border-subtle: #fbd4ab;
+  --color-warning-border: #f5c18e;
+  --color-warning-border-hover: #efb178;
+  --color-warning-solid: #eb8d2f;
+  --color-warning-solid-hover: #de7e21;
+  --color-warning-text: #b86116;
+  --color-warning-text-strong: #5f2f0d;
+
+  --color-danger-bg-subtle: #fff7f7;
+  --color-danger-bg: #feebec;
+  --color-danger-bg-hover: #ffdbdc;
+  --color-danger-bg-selected: #ffcdce;
+  --color-danger-border-subtle: #fdbdbe;
+  --color-danger-border: #f4a9aa;
+  --color-danger-border-hover: #eb8e90;
+  --color-danger-solid: #e5484d;
+  --color-danger-solid-hover: #dc3e42;
+  --color-danger-text: #c72a2f;
+  --color-danger-text-strong: #641723;
+
+  /* ---------- 颜色：标签色板（10 色调 × 4 档，专供标签） ---------- */
+  /* 来源：安驾融合平台 12 阶色板。四档统一取固定阶位，保证 10 个色调的
+     浅底亮度、文字对比度、描边可见度落在同一区间：
+       bg = 第 3 阶（组件底） / border = 第 7 阶（可见描边）
+       solid = 第 9 阶（饱和实色底，配纯白文字） / text = 第 10 阶（饱和文字色）
+     橙、琥珀、黄绿的第 10 阶在浅底上不足 3:1，文字降档取第 11 阶；
+     黄绿第 9 阶过亮且白字仅 1.35:1，实色底单独取第 11 阶。
+     实色底文字固定纯白，不单独设变量。 */
+  --color-tag-orange-bg: #ffefd6;
+  --color-tag-orange-border: #f5ae73;
+  --color-tag-orange-solid: #f76b15;
+  --color-tag-orange-text: #cc4e00;
+
+  /* 蓝取 Brand 色板第 3 / 7 / 9 阶，文字取第 10 阶 */
+  --color-tag-blue-bg: #eaf0ff;
+  --color-tag-blue-border: #9bbcff;
+  --color-tag-blue-solid: #1a66ff;
+  --color-tag-blue-text: #155ae5;
+
+  --color-tag-purple-bg: #f7edfe;
+  --color-tag-purple-border: #d1afec;
+  --color-tag-purple-solid: #8e4ec6;
+  --color-tag-purple-text: #8347b9;
+
+  --color-tag-green-bg: #e6f6eb;
+  --color-tag-green-border: #8eceaa;
+  --color-tag-green-solid: #30a46c;
+  --color-tag-green-text: #2b9a66;
+
+  /* 琥珀取 Jacinth（即 warning 色）第 3 / 7 / 9 阶 */
+  --color-tag-amber-bg: #fff2de;
+  --color-tag-amber-border: #f5c18e;
+  --color-tag-amber-solid: #eb8d2f;
+  --color-tag-amber-text: #b86116;
+
+  --color-tag-cyan-bg: #def7f9;
+  --color-tag-cyan-border: #7dcedc;
+  --color-tag-cyan-solid: #00a2c7;
+  --color-tag-cyan-text: #0797b9;
+
+  /* 粉取 Azalea 色板 */
+  --color-tag-pink-bg: #fee9f5;
+  --color-tag-pink-border: #e7acd0;
+  --color-tag-pink-solid: #d6409f;
+  --color-tag-pink-text: #cf3897;
+
+  /* 天蓝取 Blue 色板：与「进行中」的 Brand 蓝区分色相 */
+  --color-tag-sky-bg: #e6f4fe;
+  --color-tag-sky-border: #8ec8f6;
+  --color-tag-sky-solid: #0090ff;
+  --color-tag-sky-text: #0588f0;
+
+  --color-tag-lime-bg: #eef6d6;
+  --color-tag-lime-border: #abc978;
+  --color-tag-lime-solid: #5c7c2f;
+  --color-tag-lime-text: #5c7c2f;
+
+  --color-tag-red-bg: #feebec;
+  --color-tag-red-border: #f4a9aa;
+  --color-tag-red-solid: #e5484d;
+  --color-tag-red-text: #dc3e42;
+
+  /* ---------- 颜色：基础与透明层 ---------- */
+  /* 纯白为固定值，两套主题下都不变：只用于实色底上的文字、图标与品牌标识。
+     需要「跟随主题的容器表面」时使用 --color-bg-white。 */
+  --color-white: #ffffff;
+  /* 固定深色表面：顶部标题栏与深色导航示例，两套主题下都保持深色 */
+  --color-bg-deep: #1e1f24;
+  /* 品牌深蓝导航底：深色导航（顶栏 / 侧栏）需要品牌蓝调时用，两套主题下都保持深色。
+     顶栏比侧栏浅一阶，靠明度差把「导航」和「目录」分开，不用额外分隔线 */
+  --color-nav-bg: #1c4c9c;
+  --color-nav-bg-deep: #163a6e;
+  --color-mask: rgba(30, 31, 36, 0.35);
+  --color-border-translucent-soft: rgba(30, 31, 36, 0.06);
+  --color-border-translucent: rgba(30, 31, 36, 0.08);
+  --color-border-translucent-strong: rgba(30, 31, 36, 0.12);
+  --color-focus-soft: rgba(25, 102, 255, 0.12);
+  --color-focus-ring: rgba(25, 102, 255, 0.35);
+  --color-on-solid-fill: rgba(255, 255, 255, 0.12);
+  --color-on-solid-fill-strong: rgba(255, 255, 255, 0.22);
+  --color-on-solid-border: rgba(255, 255, 255, 0.32);
+  --color-on-solid-text: rgba(255, 255, 255, 0.9);
+  --color-on-solid-text-strong: rgba(255, 255, 255, 0.92);
+
+  /* ---------- 颜色：开关专用 ----------
+     内钮在两套主题下都是白色：暗色里 --color-bg-white 是深色表面，
+     拿它当内钮会让白色轨道上出现一个「洞」。 */
+  --color-switch-track: var(--color-fill-3);
+  --color-switch-track-border: var(--color-border-2);
+  --color-switch-thumb: var(--color-white);
+  --shadow-switch-thumb: var(--shadow-xs);
+
+  /* ---------- 颜色：应用图标磁贴（AGENTS 红线 6 的配套） ----------
+     所有「应用 / 产品 / 门户」的图标底一律用它：135° 同族渐变，深端纯实色、
+     浅端同族实色与纯白混合，内部图形固定纯白。参考设计稿的图标风格（渐变圆角方块 + 白线图形）。
+     磁贴是自成一体的色块：自带对比，两套主题共用同一组，因此只在 :root 定义一次，
+     不在暗色块覆写。十个色调与 `--color-tag-*` 同族，取色时按种子轮转。 */
+  --app-tile-orange: linear-gradient(180deg, color-mix(in srgb, var(--color-tag-orange-solid) 76%, var(--color-white)), var(--color-tag-orange-solid));
+  --app-tile-amber: linear-gradient(180deg, color-mix(in srgb, var(--color-tag-amber-solid) 76%, var(--color-white)), var(--color-tag-amber-solid));
+  --app-tile-green: linear-gradient(180deg, color-mix(in srgb, var(--color-tag-green-solid) 76%, var(--color-white)), var(--color-tag-green-solid));
+  --app-tile-cyan: linear-gradient(180deg, color-mix(in srgb, var(--color-tag-cyan-solid) 76%, var(--color-white)), var(--color-tag-cyan-solid));
+  --app-tile-sky: linear-gradient(180deg, color-mix(in srgb, var(--color-tag-sky-solid) 76%, var(--color-white)), var(--color-tag-sky-solid));
+  --app-tile-blue: linear-gradient(180deg, color-mix(in srgb, var(--color-tag-blue-solid) 76%, var(--color-white)), var(--color-tag-blue-solid));
+  --app-tile-purple: linear-gradient(180deg, color-mix(in srgb, var(--color-tag-purple-solid) 76%, var(--color-white)), var(--color-tag-purple-solid));
+  --app-tile-pink: linear-gradient(180deg, color-mix(in srgb, var(--color-tag-pink-solid) 76%, var(--color-white)), var(--color-tag-pink-solid));
+  --app-tile-red: linear-gradient(180deg, color-mix(in srgb, var(--color-tag-red-solid) 76%, var(--color-white)), var(--color-tag-red-solid));
+  --app-tile-lime: linear-gradient(180deg, color-mix(in srgb, var(--color-tag-lime-solid) 76%, var(--color-white)), var(--color-tag-lime-solid));
+
+  /* ---------- 颜色：兼容别名（统一指向规范语义变量） ---------- */
+  --color-brand: var(--color-primary-solid);
+  --color-brand-hover: var(--color-primary-solid-hover);
+  --color-brand-active: var(--color-primary-text);
+  --color-brand-deep: var(--color-primary-text-strong);
+  --color-brand-soft: var(--color-primary-bg-subtle);
+  --color-bg: var(--color-bg-1);
+  --color-surface: var(--color-bg-white);  --color-hover-bg: var(--color-fill-1);
+
+  /* ---------- 字体：变量名与 font-family-base / font-family-mono 一一对应 ---------- */
+  --font-family-base: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --font-family-mono: 'SFMono-Regular', Consolas, Menlo, monospace;
+
+  /* 全站最小字号 14px：只保留正文与辅助两档，同值不再按用途拆成多个变量，
+     层级通过字重与文字颜色区分 */
+  --font-size-caption: 14px;
+  --font-size-body: 14px;
+  --font-size-title-1: 16px;
+  /* 弹窗标题：抽屉弹窗与居中弹窗的标题专用，介于标题 1 与标题 2 之间的过渡档 */
+  --font-size-dialog-title: 17px;
+  --font-size-title-2: 20px;
+  --font-size-title-3: 24px;
+  --font-size-display-1: 36px;
+
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --radius-xl: 12px;
+
+  /* 浮层层级投影：按「浮层高度」分档，见 /variables/shadow —— 下拉菜单与气泡用 shadow-2，弹窗抽屉用 shadow-3 */
+  --shadow-none: none;
+  --shadow-special: 0 0 1px rgba(0, 0, 0, 0.3);
+  --shadow-1: 0 -2px 5px rgba(0, 0, 0, 0.1);
+  --shadow-2: 0 0 10px rgba(0, 0, 0, 0.1);
+  --shadow-3: 0 0 20px rgba(0, 0, 0, 0.1);
+  --shadow-xs: 0 1px 3px rgba(30, 31, 36, 0.08);
+  --shadow-sm: 0 2px 8px rgba(29, 33, 41, 0.06);
+  --shadow-card: 0 2px 8px rgba(29, 33, 41, 0.06);
+  --shadow-hover: 0 6px 16px rgba(29, 33, 41, 0.10);
+  --shadow-toast: 0 6px 20px rgba(30, 31, 36, 0.18);
+
+  --topbar-height: 64px;
+  /* 业务后台侧栏宽度：交付件 / 新后台页面的外壳口径（skill tb-ds-pages §0.3） */
+  --sidebar-width: 210px;
+  /* 规范站文档导航专用宽度：它放「中文名 + 英文名」双语标签（如「日期区间 DateRangePicker」），
+     210px 下实测 20 项被截断，所以文档站单列一个更宽的值，业务后台不要照抄这个数 */
+  --doc-sidebar-width: 268px;
+  /* 内容区实际内容宽度 1200px，左右各 40px 内边距，故容器上限为 1280px */
+  --content-max: 1280px;
+
+  /* ---------- 间距（4 的倍数，8 档） ----------
+     页面与组件的 padding / margin / gap 一律取这 8 档，不再写裸 px。
+     历史 px 值按就近原则归档：7→8、9→8、18→16、22→24、14→12/16。 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 32px;
+  --space-8: 40px;
+
+  /* ---------- 尺寸 ----------
+     控件高度与图标尺寸只允许这几档；表格行高 48 为默认，44 为密集列表的紧凑档。 */
+  --size-control-sm: 28px;
+  --size-control: 32px;
+  --size-control-lg: 40px;
+  --size-control-mini: 24px;
+  --size-icon-sm: 14px;
+  --size-icon: 16px;
+  --size-icon-lg: 20px;
+  --size-row: 48px;
+  --size-row-compact: 44px;
+  --size-line: 22px;
+
+  /* ---------- 双色图标的第二色 ----------
+     只作用于节点里显式写 fill="var(--icon-accent)" 的自绘图标（src/icons/custom）。
+     默认由 currentColor 派生，因此亮/暗主题、主色按钮反白、禁用态都不用另配；
+     需要真正的第二个色相时由调用方 <Icon accent="color-bg-white"> 或祖先覆盖此变量。
+     color-mix 里的 currentColor 在使用该变量的元素上求值，不在 :root 上求值。 */
+  --icon-accent: color-mix(in srgb, currentColor 38%, transparent);
+
+  /* ---------- 图表色阶 ----------
+     全部由既有标签实色组合，不引入新色值：切暗色时随被引用变量自动重映射。
+     顺序按「蓝 → 青 → 绿 → 橙 → 紫 → 天蓝 → 粉 → 中性」排，相邻两色在灰度下也能区分。 */
+  --chart-1: var(--color-primary-solid);
+  --chart-2: var(--color-tag-cyan-solid);
+  --chart-3: var(--color-tag-green-solid);
+  --chart-4: var(--color-tag-amber-solid);
+  --chart-5: var(--color-tag-purple-solid);
+  --chart-6: var(--color-tag-sky-solid);
+  --chart-7: var(--color-tag-pink-solid);
+  --chart-8: var(--color-text-3);
+
+  /* ===== 行高 =====
+     正文行高继续使用 --size-line（22px = 14px×1.57），此处只补标题与长文两档，
+     避免出现与 --size-line 含义相同、数值不同的重复 Token。 */
+  --line-height-tight: 1.25;
+  --line-height-relaxed: 1.7;
+
+  /* ===== 层级 =====
+     由历史裸值（0/1/2/3/25/30/35/40/44/45/60/100/200/210/220/1200）归并而来，
+     不发明新层级；数值即真实生效值档位。
+     刻度顺序：内容 0 → 页内吸顶 10 → 应用顶栏 30 → 移动端目录抽屉 45 → 浮层 100
+     → 遮罩 1000 → 弹窗 1010 → 消息 1200。
+     浮层高于框架层是成熟后台的统一做法（Ant Design 的 zIndexPopupBase 1000，下拉 1050 > 顶栏 ~100）：
+     不然顶栏里的账号菜单、工具条菜单会被自己的容器盖住。
+     所以「面板滚动时盖住顶栏」不能靠压低 z-index 解决 —— 面板必须夹在触发器的滚动区里，
+     触发器被裁掉就收起（见 Dropdown 的 place()）。 */
+  --z-base: 0;
+  --z-sticky: 10;
+  --z-dropdown: 100;
+  --z-mask: 1000;
+  --z-modal: 1010;
+  --z-message: 1200;
+
+  /* ===== 动效时长 =====
+     取历史实际使用的主档值，迁移时视觉零变化。 */
+  --duration-fast: 0.16s;
+  --duration-base: 0.18s;
+  --duration-slow: 0.24s;
+  --duration-slower: 0.42s;
+
+  /* ===== 缓动曲线 ===== */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: ease-out;
+  --ease-linear: linear;
+
+  /* ===== 响应式断点 =====
+     只收历史使用最多的四档；560/700/800/860/1080/1100/1807 属页面局部特例，不建 Token。 */
+  --breakpoint-sm: 640px;
+  --breakpoint-md: 900px;
+  --breakpoint-lg: 1024px;
+  --breakpoint-xl: 1279px;
+
+  /* ===== 透明度 ===== */
+  --opacity-disabled: 0.4;
+  --opacity-muted: 0.6;
+
+  /* ===== 图表色板（亮色）=====
+     与 src/data/colors.ts 的 chartPalette 逐位对应，改色值两处同时改。
+     前 8 位是主色板，9–12 位是系列超过 8 条时的兜底色。 */
+  --color-chart-1: #1966ff;
+  --color-chart-2: #0fa3b1;
+  --color-chart-3: #30a46c;
+  --color-chart-4: #eb8d2f;
+  --color-chart-5: #e5484d;
+  --color-chart-6: #d6559b;
+  --color-chart-7: #7c5cd6;
+  --color-chart-8: #6e9f18;
+  --color-chart-9: #0e9384;
+  --color-chart-10: #4f6bed;
+  --color-chart-11: #9a6a2e;
+  --color-chart-12: #6b7280;
+
+  /* ===== 图表演示容器 =====
+     亮色底跟随页面容器；暗色底由 `.is-chart-dark-surface` 覆盖成大屏画布。 */
+  --chart-surface-bg: var(--color-bg-2);
+  --chart-surface-border: var(--color-border-1);
+  --chart-surface-title: var(--color-text-2);
+  --chart-surface-hint: var(--color-text-3);
+}
+
+/* ================= 暗色主题 =================
+   参考 arco.design 的暗色化思路：不重建色板，只把语义变量整体重映射。
+   1. 页面与组件只消费语义变量，切换到暗色时样式零改动，只换变量取值；
+   2. 背景层级反转：页面底最深、越往上的容器越亮；文字反转为「越亮代表层级越高」；
+   3. 浅底类变量（bg / bg-hover / bg-selected / border-subtle）改为彩色透明叠加，
+      避免深色界面上出现整块高亮白底；
+   4. 实色底（第 9、10 阶 solid）与固定深色表面（bg-deep）不随主题变化，
+      保证白字对比度与品牌识别稳定；
+   5. 中性阶不重建色板：填充与描边改用白色透明叠加，天然适配任意深色底。 */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  /* 背景：页面底最深，容器逐级提亮 */
+  --color-bg-white: #1d1e23;
+  --color-bg-1: #121317;
+  --color-bg-2: #101115;
+  --color-bg-3: #212228;
+  --color-bg-4: #26272d;
+  --color-bg-5: #2e2f36;
+  --color-bg-deep: #1d1e23;
+  /* 品牌深蓝导航底是「固定深色表面」，暗色下不重映射，与 --color-bg-deep 同口径 */
+  --color-nav-bg: #1c4c9c;
+  --color-nav-bg-deep: #163a6e;
+
+  /* 填充与边框：统一改用白色透明叠加，保证在不同深色底上层次一致 */
+  --color-fill-1: rgba(255, 255, 255, 0.04);
+  --color-fill-2: rgba(255, 255, 255, 0.08);
+  --color-fill-3: rgba(255, 255, 255, 0.12);
+  --color-fill-4: rgba(255, 255, 255, 0.16);
+
+  --color-border-1: rgba(255, 255, 255, 0.08);
+  --color-border-2: rgba(255, 255, 255, 0.12);
+  --color-border-3: rgba(255, 255, 255, 0.16);
+  --color-border-4: rgba(255, 255, 255, 0.24);
+
+  /* 文字：与浅色主题深浅方向相反，第 3 阶在两套主题下都能满足正文可读性 */
+  --color-text-1: #f0f1f5;
+  --color-text-2: #b9bbc4;
+  --color-text-2-weak: #9fa1ab;
+  --color-text-4: #61636c;
+
+  /* 主题色：实色与第 10 阶悬停保持不变，浅底改为透明叠加，文字取更亮阶位 */
+  --color-primary-bg-subtle: rgba(25, 102, 255, 0.16);
+  --color-primary-bg: rgba(25, 102, 255, 0.24);
+  --color-primary-bg-hover: rgba(25, 102, 255, 0.32);
+  --color-primary-bg-selected: rgba(25, 102, 255, 0.42);
+  --color-primary-border-subtle: rgba(25, 102, 255, 0.36);
+  --color-primary-border: rgba(25, 102, 255, 0.52);
+  --color-primary-border-hover: #4c86ff;
+  --color-primary-text: #79a4ff;
+  --color-primary-text-strong: #b5cfff;
+
+  /* 成功色 */
+  --color-success-bg-subtle: rgba(48, 164, 108, 0.14);
+  --color-success-bg: rgba(48, 164, 108, 0.22);
+  --color-success-bg-hover: rgba(48, 164, 108, 0.3);
+  --color-success-bg-selected: rgba(48, 164, 108, 0.4);
+  --color-success-border-subtle: rgba(48, 164, 108, 0.34);
+  --color-success-border: rgba(48, 164, 108, 0.5);
+  --color-success-border-hover: rgba(48, 164, 108, 0.72);
+  --color-success-text: #4cc38a;
+  --color-success-text-strong: #8ce0b4;
+
+  /* 警告色 */
+  --color-warning-bg-subtle: rgba(235, 141, 47, 0.14);
+  --color-warning-bg: rgba(235, 141, 47, 0.22);
+  --color-warning-bg-hover: rgba(235, 141, 47, 0.3);
+  --color-warning-bg-selected: rgba(235, 141, 47, 0.4);
+  --color-warning-border-subtle: rgba(235, 141, 47, 0.34);
+  --color-warning-border: rgba(235, 141, 47, 0.5);
+  --color-warning-border-hover: rgba(235, 141, 47, 0.72);
+  --color-warning-text: #f0a85c;
+  --color-warning-text-strong: #ffd9a8;
+
+  /* 危险色 */
+  --color-danger-bg-subtle: rgba(229, 72, 77, 0.14);
+  --color-danger-bg: rgba(229, 72, 77, 0.22);
+  --color-danger-bg-hover: rgba(229, 72, 77, 0.3);
+  --color-danger-bg-selected: rgba(229, 72, 77, 0.4);
+  --color-danger-border-subtle: rgba(229, 72, 77, 0.34);
+  --color-danger-border: rgba(229, 72, 77, 0.5);
+  --color-danger-border-hover: rgba(229, 72, 77, 0.72);
+  --color-danger-text: #ff7075;
+  --color-danger-text-strong: #ffb4b6;
+
+  /* 标签色板：浅底改为实色叠加，描边提高透明度，文字向白色混合提亮 */
+  --color-tag-orange-bg: color-mix(in srgb, var(--color-tag-orange-solid) 20%, transparent);
+  --color-tag-orange-border: color-mix(in srgb, var(--color-tag-orange-solid) 45%, transparent);
+  --color-tag-orange-text: color-mix(in srgb, var(--color-tag-orange-solid) 40%, #ffffff);
+  --color-tag-blue-bg: color-mix(in srgb, var(--color-tag-blue-solid) 20%, transparent);
+  --color-tag-blue-border: color-mix(in srgb, var(--color-tag-blue-solid) 45%, transparent);
+  --color-tag-blue-text: color-mix(in srgb, var(--color-tag-blue-solid) 40%, #ffffff);
+  --color-tag-purple-bg: color-mix(in srgb, var(--color-tag-purple-solid) 20%, transparent);
+  --color-tag-purple-border: color-mix(in srgb, var(--color-tag-purple-solid) 45%, transparent);
+  --color-tag-purple-text: color-mix(in srgb, var(--color-tag-purple-solid) 40%, #ffffff);
+  --color-tag-green-bg: color-mix(in srgb, var(--color-tag-green-solid) 20%, transparent);
+  --color-tag-green-border: color-mix(in srgb, var(--color-tag-green-solid) 45%, transparent);
+  --color-tag-green-text: color-mix(in srgb, var(--color-tag-green-solid) 40%, #ffffff);
+  --color-tag-amber-bg: color-mix(in srgb, var(--color-tag-amber-solid) 20%, transparent);
+  --color-tag-amber-border: color-mix(in srgb, var(--color-tag-amber-solid) 45%, transparent);
+  --color-tag-amber-text: color-mix(in srgb, var(--color-tag-amber-solid) 40%, #ffffff);
+  --color-tag-cyan-bg: color-mix(in srgb, var(--color-tag-cyan-solid) 20%, transparent);
+  --color-tag-cyan-border: color-mix(in srgb, var(--color-tag-cyan-solid) 45%, transparent);
+  --color-tag-cyan-text: color-mix(in srgb, var(--color-tag-cyan-solid) 40%, #ffffff);
+  --color-tag-pink-bg: color-mix(in srgb, var(--color-tag-pink-solid) 20%, transparent);
+  --color-tag-pink-border: color-mix(in srgb, var(--color-tag-pink-solid) 45%, transparent);
+  --color-tag-pink-text: color-mix(in srgb, var(--color-tag-pink-solid) 40%, #ffffff);
+  --color-tag-sky-bg: color-mix(in srgb, var(--color-tag-sky-solid) 20%, transparent);
+  --color-tag-sky-border: color-mix(in srgb, var(--color-tag-sky-solid) 45%, transparent);
+  --color-tag-sky-text: color-mix(in srgb, var(--color-tag-sky-solid) 40%, #ffffff);
+  --color-tag-lime-bg: color-mix(in srgb, var(--color-tag-lime-solid) 20%, transparent);
+  --color-tag-lime-border: color-mix(in srgb, var(--color-tag-lime-solid) 45%, transparent);
+  --color-tag-lime-text: color-mix(in srgb, var(--color-tag-lime-solid) 40%, #ffffff);
+  --color-tag-red-bg: color-mix(in srgb, var(--color-tag-red-solid) 20%, transparent);
+  --color-tag-red-border: color-mix(in srgb, var(--color-tag-red-solid) 45%, transparent);
+  --color-tag-red-text: color-mix(in srgb, var(--color-tag-red-solid) 40%, #ffffff);
+
+  /* 遮罩、半透明描边与阴影：深色下遮罩需更重，阴影靠加深而非提亮 */
+  --color-mask: rgba(0, 0, 0, 0.6);
+  --color-border-translucent-soft: rgba(255, 255, 255, 0.06);
+  --color-border-translucent: rgba(255, 255, 255, 0.1);
+  --color-border-translucent-strong: rgba(255, 255, 255, 0.16);
+  --color-focus-soft: rgba(25, 102, 255, 0.2);
+  --color-focus-ring: rgba(76, 134, 255, 0.45);
+
+  --shadow-none: none;
+  --shadow-special: 0 0 1px rgba(0, 0, 0, 0.6);
+  --shadow-1: 0 -2px 5px rgba(0, 0, 0, 0.5);
+  --shadow-2: 0 0 10px rgba(0, 0, 0, 0.55);
+  --shadow-3: 0 0 20px rgba(0, 0, 0, 0.6);
+  --shadow-xs: 0 1px 3px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.45);
+  --shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.5);
+  --shadow-toast: 0 6px 20px rgba(0, 0, 0, 0.6);
+
+  /* 开关：暗色下轨道提亮到 0.2 白，内钮保持纯白（与浅色主题同一取值），
+     内钮阴影改用很淡的黑，避免白钮周围出现一圈深色晕边 */
+  --color-switch-track: rgba(255, 255, 255, 0.2);
+  --color-switch-track-border: rgba(255, 255, 255, 0.24);
+  --color-switch-thumb: var(--color-white);
+  --shadow-switch-thumb: 0 1px 2px rgba(0, 0, 0, 0.35);
+
+  /* 图表色板（暗色）：取大屏「深蓝科技」12 色板，与 colors.ts 的 chartPaletteDark 逐位对应 */
+  --color-chart-1: #4d91ff;
+  --color-chart-2: #39d8bf;
+  --color-chart-3: #f5c45c;
+  --color-chart-4: #f07575;
+  --color-chart-5: #9f8cfa;
+  --color-chart-6: #52bde8;
+  --color-chart-7: #3fa9d8;
+  --color-chart-8: #7ed6a5;
+  --color-chart-9: #e8a33d;
+  --color-chart-10: #d966b0;
+  --color-chart-11: #8b9ecf;
+  --color-chart-12: #5fbfa8;
+}
+
+/* ================= 页面内的「暗色图表预览底」 =================
+   规范站要靠一块深色面板演示大屏长相，但全站主题可能是亮色。
+   这里把暗色图表色板挂成独立作用域，让预览块在亮色主题下也用暗色板，
+   同时不污染全站语义变量。 */
+.is-chart-dark-surface {
+  --color-chart-1: #4d91ff;
+  --color-chart-2: #39d8bf;
+  --color-chart-3: #f5c45c;
+  --color-chart-4: #f07575;
+  --color-chart-5: #9f8cfa;
+  --color-chart-6: #52bde8;
+  --color-chart-7: #3fa9d8;
+  --color-chart-8: #7ed6a5;
+  --color-chart-9: #e8a33d;
+  --color-chart-10: #d966b0;
+  --color-chart-11: #8b9ecf;
+  --color-chart-12: #5fbfa8;
+
+  /* 暗色图表预览底：取大屏「深蓝科技」画布的同款渐变，让预览就是大屏长相 */
+  --chart-surface-bg: linear-gradient(160deg, #07182d 0%, #123a56 100%);
+  --chart-surface-border: rgba(83, 135, 188, 0.45);
+  --chart-surface-title: #e2f3ff;
+  --chart-surface-hint: #8fc6ff;
+}
+
+/* @reset:start
+   基础 reset：中台组件库（packages/ds-vue/styles/ds-vue.css）会原样收录本段，
+   业务端 / 交付件引入组件库样式即自动获得，不要在页面或骨架 CSS 里再抄一遍
+   —— 抄了必漏条：少 `box-sizing` 就多 8px 白边、少表单控件 inherit 字体就变 Arial。 */
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-text-1);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul {
+  margin: 0;
+}
+
+ul {
+  padding: 0;
+  list-style: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* 表单控件不走继承：浏览器给 button/input/select/textarea 准备了 UA 字体
+   （Chrome 下是 Arial 13.33px），只给 body 写 font-family 管不到它们。
+   少了这一段，`<button class="xx-tile">` 里的文字会变成 Arial，且字号掉到 13.33px。 */
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+/* @reset:end */
+
+/* 等宽字体暂不应用：统一继承基础字体族，后续启用时改为 var(--font-family-mono) */
+.mono {
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 顶部导航 ---------- */
+/* 应用外壳固定满屏高度：滚动只发生在内容区，顶部导航与左侧目录始终不动 */
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* 顶部标题区使用固定深色（color-bg-deep），两套主题下都保持深色；
+   文字与图标统一取白色系，避免在深色底上看不清 */
+.topbar {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  height: var(--topbar-height);
+  background: var(--color-bg-deep);
+  border-bottom: 1px solid var(--color-bg-deep);
+}
+
+.topbar-right {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  margin-left: auto;
+  padding-right: 24px;
+}
+
+/* ---------- 顶栏搜索 ---------- */
+/* 深色顶栏上放浅色输入框：不覆盖中台 Input 的任何状态样式，只管定位与尺寸 */
+.topbar-search {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-self: stretch;
+  align-items: center;
+  width: 300px;
+}
+
+.topbar-search .inp {
+  flex: 1 1 auto;
+}
+
+.topbar-search-panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 40;
+  width: 420px;
+  max-width: calc(100vw - 32px);
+  padding: 4px;
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-white);
+  box-shadow: var(--shadow-hover);
+}
+
+.topbar-search-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 320px;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  list-style: none;
+}
+
+.topbar-search-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  padding: 0 var(--space-3);
+  height: 40px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-1);
+  font-family: inherit;
+  font-size: var(--font-size-body);
+  text-align: left;
+  cursor: pointer;
+}
+
+.topbar-search-item.is-active {
+  background: var(--color-primary-bg-subtle);
+}
+
+.topbar-search-item-main {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: baseline;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.topbar-search-item-label {
+  overflow: hidden;
+  color: var(--color-text-1);
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.topbar-search-item.is-active .topbar-search-item-label {
+  color: var(--color-primary-solid);
+  font-weight: var(--font-weight-medium);
+}
+
+.topbar-search-item-en {
+  flex: 0 0 auto;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.topbar-search-item-path {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+  color: var(--color-text-4);
+  font-size: var(--font-size-caption);
+}
+
+.topbar-search-mark {
+  background: transparent;
+  color: var(--color-primary-solid);
+  font-weight: var(--font-weight-semibold);
+}
+
+.topbar-search-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: 4px;
+  padding: 6px var(--space-3) 4px;
+  border-top: 1px solid var(--color-border-1);
+  color: var(--color-text-4);
+  font-size: var(--font-size-caption);
+}
+
+.topbar-search-empty {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  padding: var(--space-4) var(--space-3);
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+}
+
+.topbar-search-empty svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+  color: var(--color-text-4);
+}
+
+.topbar-search-empty em {
+  display: block;
+  margin-top: 2px;
+  color: var(--color-text-4);
+  font-size: var(--font-size-caption);
+  font-style: normal;
+}
+
+/* 主题切换：两段式开关，落在深色标题栏上，因此只用「白色透明叠加」表达状态 */
+.theme-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid var(--color-on-solid-border);
+  border-radius: var(--radius-md);
+  background: var(--color-on-solid-fill);
+}
+
+.theme-switch-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-on-solid-text);
+  font-size: var(--font-size-body);
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.theme-switch-item svg {
+  display: block;
+}
+
+.theme-switch-item:hover {
+  background: var(--color-on-solid-fill);
+  color: var(--color-white);
+}
+
+.theme-switch-item.is-active {
+  background: var(--color-on-solid-fill-strong);
+  color: var(--color-white);
+  font-weight: var(--font-weight-medium);
+}
+
+.theme-switch-item:focus-visible {
+  outline: 2px solid var(--color-on-solid-border);
+  outline-offset: 1px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding-left: 24px;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+}
+
+.brand-logo svg {
+  display: block;
+  width: 40px;
+  height: 40px;
+}
+
+.brand-name {
+  font-size: var(--font-size-title-2);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-white);
+  letter-spacing: 0.01em;
+}
+
+/* ---------- 顶部一级目录（与「菜单」页顶部导航同口径） ---------- */
+.topbar-nav {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: stretch;
+  align-self: stretch;
+  gap: 0;
+  height: 100%;
+  margin-left: 40px;
+}
+
+.topbar-nav-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  align-self: stretch;
+  height: 100%;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-on-solid-text);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-regular);
+  white-space: nowrap;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.topbar-nav-item:hover {
+  background: var(--color-on-solid-fill);
+  color: var(--color-white);
+}
+
+.topbar-nav-item.is-active {
+  background: var(--color-on-solid-fill-strong);
+  color: var(--color-white);
+  font-weight: var(--font-weight-semibold);
+}
+
+.topbar-nav-item.is-active::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: var(--color-primary-solid);
+}
+
+.topbar-nav-item:focus-visible {
+  outline: 2px solid var(--color-on-solid-border);
+  outline-offset: -4px;
+}
+
+/* ---------- 整体布局 ---------- */
+.app-body {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: stretch;
+  min-height: 0;
+}
+
+.sidebar {
+  flex: 0 0 var(--doc-sidebar-width);
+  width: var(--doc-sidebar-width);
+  height: 100%;
+  padding: 24px 16px 32px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border-2);
+}
+
+.main {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  overscroll-behavior: contain;
+  background: var(--color-bg);
+}
+
+.content {
+  width: 100%;
+  max-width: var(--content-max);
+  margin: 0 auto;
+  padding: 32px 40px 64px;
+}
+
+/* 正文与左侧本页目录并排：目录默认落在内容区左侧留白里，不挤占正文 */
+.content-inner {
+  --anchor-width: 160px;
+  --anchor-gap: 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--anchor-gap);
+}
+
+.content-inner > .page {
+  flex: 1;
+  min-width: 0;
+}
+
+/* ---------- 内容区左侧目录锚点 ---------- */
+.page-anchor {
+  position: sticky;
+  top: 32px;
+  flex: 0 0 var(--anchor-width);
+  width: var(--anchor-width);
+  /* 负外边距抵消目录宽度与间距，正文保持原有位置与宽度 */
+  margin-left: calc(-1 * (var(--anchor-width) + var(--anchor-gap)));
+  max-height: calc(100vh - var(--topbar-height) - 64px);
+  overflow-y: auto;
+  padding-bottom: 8px;
+}
+
+.page-anchor.is-collapsed {
+  flex-basis: 32px;
+  width: 32px;
+  margin-left: calc(-1 * (32px + var(--anchor-gap)));
+  overflow: visible;
+}
+
+.page-anchor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px 6px 12px;
+}
+
+.page-anchor.is-collapsed .page-anchor-head {
+  justify-content: center;
+  padding: 0;
+}
+
+.page-anchor-title {
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: var(--font-weight-medium);
+}
+
+.page-anchor-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-2);
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.page-anchor-toggle:hover {
+  background: var(--color-hover-bg);
+  color: var(--color-text-1);
+}
+
+.page-anchor-list {
+  display: flex;
+  flex-direction: column;
+  border-left: 1px solid var(--color-border-1);
+}
+
+.page-anchor-item {
+  display: block;
+  width: 100%;
+  margin-left: -1px;
+  padding: 6px 8px 6px 12px;
+  border: 0;
+  border-left: 2px solid transparent;
+  background: transparent;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.18s ease, border-color 0.18s ease;
+}
+
+.page-anchor-item:hover {
+  color: var(--color-text-1);
+}
+
+.page-anchor-item.is-active {
+  border-left-color: var(--color-primary-solid);
+  color: var(--color-primary-solid);
+  font-weight: var(--font-weight-medium);
+}
+
+/* ---------- 侧边目录 ---------- */
+/* 规范站 / 低代码平台界面 / 数据底座平台界面的目录项已统一改用 <Menu>（.ds-menu*）；
+   这一段只服务 legacy 旧版后台界面（`src/低代码平台/`、`src/数据底座/` 两套演示应用）。 */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  line-height: 40px;
+  text-align: left;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.nav-item:hover {
+  background: var(--color-hover-bg);
+}
+
+.nav-item.is-active {
+  background: var(--color-primary-bg-subtle);
+  color: var(--color-primary-solid);
+  font-weight: var(--font-weight-medium);
+}
+
+.nav-item.is-active:hover {
+  background: var(--color-primary-bg);
+}
+
+/* ---------- 移动端目录抽屉 ---------- */
+.sidebar-trigger {
+  position: fixed;
+  bottom: 20px;
+  left: 20px;
+  z-index: 35;
+  display: none;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid var(--color-border-2);
+  border-radius: 19px;
+  background: var(--color-surface);
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+}
+
+.sidebar-trigger:hover {
+  color: var(--color-brand);
+  border-color: var(--color-primary-border-hover);
+}
+
+.sidebar-drawer {
+  position: fixed;
+  top: var(--topbar-height);
+  bottom: 0;
+  left: 0;
+  z-index: 45;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  padding: 16px 16px 32px;
+  overflow-y: auto;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border-2);
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 0.2s ease, visibility 0.2s ease;
+}
+
+.sidebar-drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+}
+
+.drawer-mask {
+  position: fixed;
+  inset: var(--topbar-height) 0 0;
+  z-index: 44;
+  background: var(--color-mask);
+}
+
+.drawer-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 4px 8px 12px;
+}
+
+.drawer-title {
+  font-size: var(--font-size-caption);
+  color: var(--color-text-3);
+}
+
+.drawer-close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-3);
+  cursor: pointer;
+}
+
+.drawer-close:hover {
+  background: var(--color-hover-bg);
+  color: var(--color-text-1);
+}
+
+/* ---------- 通用页面元素 ---------- */
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  animation: page-in 0.24s ease;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.page-title {
+  margin: 0;
+  font-size: var(--font-size-title-3);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+}
+
+/* 标题与副标题的间距只由这里决定（8px）。margins 必须写全：
+   不写 margin: 0 时 <h1>/<p> 会带上浏览器默认边距，页头上下凭空多出一截留白。 */
+.page-desc {
+  max-width: 820px;
+  margin: 8px 0 0;
+  color: var(--color-text-3);
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+}
+
+.page-header-extra {
+  margin-top: 16px;
+}
+
+/* 纵向块容器：**模块之间的间距只由父级 gap 决定**。
+   判据：一个容器里要竖排 ≥2 个块（标题 / 表单 / 按钮行 / 结果区 / 说明段），就用它。
+   为什么必须有这个原语：靠子元素 margin 拼间距时，只要某个子元素被 reset 掉 margin
+   （pre / p / h3）或本身是不继承外部 margin 的组件根，相邻处立刻塌成 0 间距。 */
+.stack,
+.stack-tight,
+.stack-loose {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.stack {
+  gap: var(--space-4);
+}
+
+.stack-tight {
+  gap: var(--space-3);
+}
+
+.stack-loose {
+  gap: var(--space-6);
+}
+
+/* 应用图标磁贴：**应用 / 产品 / 门户图标只有这一种画法**（D-181）。
+   渐变圆角方块（`--app-tile-*`）+ 纯白图形，尺寸默认 40，`.is-sm` 24（行内）、`.is-lg` 48（详情 hero）。
+   不允许再写「浅色底 + 同色图标」（那是 Tag 的画法），也不允许给磁贴加描边/阴影。 */
+.app-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-xl);
+  background: var(--app-tile-blue);
+  color: var(--color-white);
+}
+
+.app-icon.is-sm {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-md);
+}
+
+.app-icon.is-lg {
+  width: 48px;
+  height: 48px;
+}
+
+.app-icon.is-orange {
+  background: var(--app-tile-orange);
+}
+
+.app-icon.is-amber {
+  background: var(--app-tile-amber);
+}
+
+.app-icon.is-green {
+  background: var(--app-tile-green);
+}
+
+.app-icon.is-cyan {
+  background: var(--app-tile-cyan);
+}
+
+.app-icon.is-sky {
+  background: var(--app-tile-sky);
+}
+
+.app-icon.is-blue {
+  background: var(--app-tile-blue);
+}
+
+.app-icon.is-purple {
+  background: var(--app-tile-purple);
+}
+
+.app-icon.is-pink {
+  background: var(--app-tile-pink);
+}
+
+.app-icon.is-red {
+  background: var(--app-tile-red);
+}
+
+.app-icon.is-lime {
+  background: var(--app-tile-lime);
+}
+
+.card {
+  padding: 24px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--radius-lg);
+}
+
+.section-head {
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: var(--font-size-title-2);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.4;
+  /* 目录锚点跳转时与内容区顶部留白对齐 */
+  scroll-margin-top: 32px;
+}
+
+.section-desc {
+  max-width: 860px;
+  margin-top: 6px;
+  color: var(--color-text-3);
+  font-size: var(--font-size-body);
+  line-height: 1.6;
+}
+
+.section-footnote {
+  margin-top: 16px;
+  color: var(--color-text-3);
+  font-size: var(--font-size-caption);
+}
+
+.inline-swatch {
+  display: inline-block;
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  border: 1px solid var(--color-border-translucent);
+}
+
+/* ---------- 标签、按钮 ---------- */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-caption);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tag-light {
+  background: var(--color-brand-soft);
+  border: 1px solid var(--color-primary-border-subtle);
+  color: var(--color-brand-active);
+}
+
+.tag-solid {
+  background: var(--color-brand);
+  color: var(--color-white);
+}
+
+.tag-outline {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-2);
+  color: var(--color-text-2);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-text-2);
+  font-size: var(--font-size-body);
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.btn-outline {
+  border-color: var(--color-border-2);
+  background: var(--color-surface);
+}
+
+.btn-outline:hover {
+  border-color: var(--color-primary-border-hover);
+  background: var(--color-primary-bg-subtle);
+  color: var(--color-brand);
+}
+
+/* ---------- 复制按钮 ---------- */
+.copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 10px;
+  border: 1px solid var(--color-border-2);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-2);
+  font-size: var(--font-size-caption);
+  line-height: 1;
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease, background-color 0.18s ease;
+}
+
+.copy-btn:hover {
+  border-color: var(--color-primary-border-hover);
+  background: var(--color-primary-bg-subtle);
+  color: var(--color-brand);
+}
+
+.copy-btn.is-copied {
+  border-color: var(--color-primary-border-subtle);
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+}
+
+.copy-btn-compact {
+  width: 30px;
+  padding: 0;
+  border-color: transparent;
+  background: transparent;
+  color: var(--color-text-3);
+}
+
+.copy-btn-compact:hover {
+  border-color: transparent;
+  background: var(--color-brand-soft);
+  color: var(--color-brand);
+}
+
+.copy-btn-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* ---------- 轻提示 ---------- */
+.toast-region {
+  position: fixed;
+  bottom: 40px;
+  left: 50%;
+  z-index: var(--z-message);
+  display: flex;
+  justify-content: center;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.toast {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-text-1);
+  /* 反色表面：底色取 text-1、文字取 bg-white，两者在亮/暗下互为反色。
+     不能用 --color-white —— 它在暗色主题下不翻转（始终 #fff），会变成浅底白字。 */
+  color: var(--color-bg-white);
+  font-size: var(--font-size-body);
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: var(--shadow-toast);
+  animation: toast-in 0.2s ease;
+}
+
+.toast-error {
+  background: var(--color-danger-solid);
+  /* 实色危险底上必须用纯白字（danger-solid 亮/暗都是 #e5484d，白字对比度稳定） */
+  color: var(--color-white);
+}
+
+.toast-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 1807px) {
+  /* 左侧留白不足时，目录借用内容区左内边距（留 8px 间隙），正文相应收窄 */
+  .page-anchor,
+  .page-anchor.is-collapsed {
+    margin-left: -32px;
+  }
+}
+
+@media (max-width: 1100px) {
+  /* 再窄就放不下正文与目录，隐藏本页目录 */
+  .page-anchor {
+    display: none;
+  }
+}
+
+@media (max-width: 1024px) {
+  :root {
+    --doc-sidebar-width: 248px;
+  }
+
+  .content {
+    padding: 24px 24px 56px;
+  }
+
+  .brand {
+    padding-left: 20px;
+  }
+
+  .topbar-search {
+    width: 240px;
+  }
+}
+
+@media (max-width: 800px) {
+  .sidebar {
+    display: none;
+  }
+
+  .sidebar-trigger {
+    display: inline-flex;
+  }
+
+  .content {
+    padding: 24px 20px 88px;
+  }
+
+  .topbar-search {
+    width: 180px;
+  }
+}
+
+/* 窄屏顶栏：只留品牌标识，给两个一级目录让出宽度 */
+@media (max-width: 700px) {
+  .brand-name {
+    display: none;
+  }
+
+  .topbar-nav {
+    margin-left: 12px;
+    gap: 0;
+  }
+
+  .topbar-nav-item {
+    padding: 0 8px;
+  }
+}
+
+/* 窄屏下输入框已经很靠右，面板改贴视口两侧，避免向右展开出屏 */
+@media (max-width: 640px) {
+  .topbar-search-panel {
+    position: fixed;
+    top: calc(var(--topbar-height) + 8px);
+    right: 16px;
+    left: 16px;
+    width: auto;
+    max-width: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .brand {
+    padding-left: 16px;
+  }
+
+  /* 窄屏收窄标题栏右侧操作区，主题切换只留图标，避免挤出容器 */
+  .topbar-right {
+    padding-right: 16px;
+  }
+
+  .theme-switch-item {
+    padding: 0 8px;
+  }
+
+  .theme-switch-label {
+    display: none;
+  }
+
+  .content {
+    padding: 20px 16px 88px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .toast {
+    white-space: normal;
+    max-width: calc(100vw - 32px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,100 @@
+/* Vue 演示站自用的排版辅助类（不属于中台组件，不进组件库）。
+ * 只做「演示块的排布」，颜色与间距一律取语义变量。 */
+
+/* 三段式网格：首页亮点卡 */
+.ds-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-4);
+}
+
+.ds-grid-cell {
+  padding: var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-2);
+}
+
+.section-subtitle {
+  margin: 0 0 6px;
+  color: var(--color-text-1);
+  font-size: var(--font-size-body);
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* 标签墙 */
+.ds-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* 演示块：一块示例 + 上方说明文字。
+   分组只用留白，不描边——演示块外面已经有 .card 卡片，再画一圈线就是双层框。 */
+.demo-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 14px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+
+.demo-block:last-child {
+  padding-bottom: 0;
+}
+
+/* 案例舞台：与规范站一致，只用浅底 + 圆角，不加虚线框 */
+.demo-panel {
+  margin-top: 12px;
+  padding: 20px;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+}
+
+/* 滚动 / 缩放 / 布局这类「预览视口」：同样只用浅底划界，不描边 */
+.demo-viewport {
+  width: 100%;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+}
+
+/* 两列对照：表单控件、选择器 */
+.demo-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px 24px;
+}
+
+/* 三列尺寸对照 */
+.demo-row-3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px;
+  margin-top: 16px;
+}
+
+@media (max-width: 900px) {
+  .ds-grid-3,
+  .demo-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ---------------------------------------------------------------- 色板折行 */
+/* 演示站主区比规范站窄：12 阶色板一行塞 12 格会把色值与名称挤到溢出。
+   这里改成按最小宽度自动折行，色板、色值、名称都还能看全。 */
+.scale-grid {
+  grid-template-columns: repeat(auto-fit, minmax(88px, 1fr));
+}
+
+/* 色板下方的语义表列多，给表格一个横向滚动的兜底，避免挤压成竖排文字 */
+.spec-doc-table {
+  min-width: 0;
+}
