@@ -1103,3 +1103,12 @@ ode_modules 被 pnpm 剪包（typescript / vue-tsc / vite 等进了 .ignored）�
 - skill：components §5 反模式（Dropdown 为基准）+ acceptance 验收项 + verify-skill 第 19 条断言。
 - 未动侧栏 Menu（常驻导航的层级色是既有设计）。
 - ✅ 验收通过（2026-12-04 14:08）。
+
+### 状态（2026-12-04 14:12）· 第二十一轮：取消已选中项悬停加深（D-184 修订）
+
+- 用户要求：取消选择器里「已选中项悬停」的加深色（不是取消选中色）。
+- 改：`.sel-option.is-selected:hover / .is-selected.is-hover` 底色 → `--color-primary-bg-subtle`（与空闲态一致）；规则保留以免依赖声明顺序。
+- 规范站同步：选择器页变量表删 `color-primary-bg-hover` 行，`color-primary-bg-subtle` 注「悬停也不再变深」。
+- 实测：已选项悬停 `rgb(236,243,255)` = 移开鼠标时同值；未选项悬停仍 `rgb(239,240,243)`。
+- skill：components §5 反模式行改写 + acceptance 验收项改写 + verify-skill 第 19 条新增否定断言（负向验证已报错）。
+- ✅ 验收通过（2026-12-04 14:12）。

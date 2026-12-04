@@ -336,7 +336,8 @@ for (const [re, label] of iconAlignParts) {
 
 /* ---------- 19 浮层选项的文字色与悬停底必须与 Dropdown 一致 ----------
    Select 曾用 text-2 + fill-1：选项整列发灰、白底弹窗上几乎看不出鼠标在哪。
-   Dropdown 早就是 text-1 + fill-2，两个浮层口径必须同源，否则同一页两种观感。 */
+   Dropdown 早就是 text-1 + fill-2，两个浮层口径必须同源，否则同一页两种观感。
+   选中项例外：它的选中底色已经是反馈，悬停不得再加深，否则同一列出现两种蓝。 */
 const pagesCssForSelect = read(path.join(ROOT, 'src/styles/pages.css'))
 const selOptionBlock = /\.sel-option\s*\{[^}]*\}/.exec(pagesCssForSelect)?.[0] ?? ''
 if (!/color:\s*var\(--color-text-1\)/.test(selOptionBlock)) {
@@ -345,6 +346,10 @@ if (!/color:\s*var\(--color-text-1\)/.test(selOptionBlock)) {
 const selHoverBlock = /\.sel-option:hover[\s\S]{0,200}?\}/.exec(pagesCssForSelect)?.[0] ?? ''
 if (!/background:\s*var\(--color-fill-2\)/.test(selHoverBlock)) {
   fail('19', '`.sel-option` 悬停底必须是 `--color-fill-2`（fill-1 在白底弹窗上看不出来）')
+}
+const selSelectedHoverBlock = /\.sel-option\.is-selected:hover[\s\S]{0,200}?\}/.exec(pagesCssForSelect)?.[0] ?? ''
+if (/--color-primary-bg-hover/.test(selSelectedHoverBlock)) {
+  fail('19', '`.sel-option.is-selected` 悬停不得加深底色（会变成第二种蓝，看着像又选了一行）')
 }
 
 /* ---------- 输出 ---------- */

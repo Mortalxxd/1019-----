@@ -3677,10 +3677,11 @@ textarea {
   font-weight: var(--font-weight-medium);
 }
 
-/* 选中项也要有悬停反馈：底色用主色浅底再深一档，不要和未选中项共用灰底 */
+/* 选中项悬停不再加深：选中底色本身已是反馈，再叠一层会变成第二种蓝，看着像又选了一行。
+   这条规则的作用是压住上面 :hover 的灰底（同特异性靠顺序取胜，显式写死才不脆弱） */
 .sel-option.is-selected:hover,
 .sel-option.is-selected.is-hover {
-  background: var(--color-primary-bg-hover);
+  background: var(--color-primary-bg-subtle);
 }
 
 .sel-option.is-disabled {

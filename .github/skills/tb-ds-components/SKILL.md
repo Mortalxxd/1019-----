@@ -184,7 +184,7 @@ const keyword = ref('')
 | 用 `Tag tone="neutral"` / `Alert tone="info"` | `lime`（历史/只读/草稿）/ `primary`（信息）——这两档不存在，见 §7.1 语义表 |
 | 给子元素加 `margin-top` / 给组件传 `style="margin-top"` 拼模块间距 | 父级 `.stack` / `.stack-tight` / `.stack-loose`（`gap` 是唯一来源；多根组件还会吞掉 attrs，margin 静默失效） |
 | 应用 / 产品图标画成「浅色底 + 同色图标」 | `.app-icon is-<tone>`（渐变磁贴 + 白图形，见 `tb-ds-tokens` §1.1.1） |
-| 浮层选项（`Select` 下拉 / `Dropdown` 菜单 / 自动完成）文字用 `--color-text-2`、悬停底用 `--color-fill-1` | `--color-text-1` + 悬停 `--color-fill-2`（`Dropdown` 是基准口径：选项是「可选项」不是次要说明，`fill-1` 在白底弹窗上几乎看不出来）。选中项悬停再加一档：灰底项用 `--color-fill-2`，选中项用 `--color-primary-bg-hover` |
+| 浮层选项（`Select` 下拉 / `Dropdown` 菜单 / 自动完成）文字用 `--color-text-2`、悬停底用 `--color-fill-1` | `--color-text-1` + 悬停 `--color-fill-2`（`Dropdown` 是基准口径：选项是「可选项」不是次要说明，`fill-1` 在白底弹窗上几乎看不出来）。**选中项悬停保持 `--color-primary-bg-subtle` 不变**：选中底已是反馈，再加深会出现第二种蓝，同一列看着像多选了一行 |
 
 ## 6. 什么时候读 references
 

@@ -2080,7 +2080,17 @@
 - 决策：
   1. `.sel-option` 文字色 `--color-text-2` → **`--color-text-1`**（选项是「可选项」不是次要说明，用 text-2 整列发灰）；
   2. 悬停/键盘高亮底 `--color-fill-1` → **`--color-fill-2`**（`fill-1` #f6f7fb 与白底弹窗几乎同色，看不出鼠标在哪一项）；
-  3. 顺带补 `.sel-option.is-selected:hover` → `--color-primary-bg-hover`（原来选中项悬停底色冻结，没有任何反馈）。
+  3. ~~顺带补 `.sel-option.is-selected:hover` → `--color-primary-bg-hover`（原来选中项悬停底色冻结，没有任何反馈）。~~ **当日撤回，见下方修订。**
 - 实测（dev 5173）：选项 `color` = `rgb(30,31,36)`（= `--color-text-1`），悬停项 `backgroundColor` = `rgb(239,240,243)`（= `--color-fill-2`），移开后恢复透明。
 - skill：`tb-ds-components` §5 反模式加一行（并写明 **`Dropdown` 是基准口径**）；`acceptance.md` 加验收项（取 `.sel-option` 的 color / 悬停 backgroundColor 比对）；`verify-skill` **第 19 条断言**（`.sel-option` 块必须是 `color: var(--color-text-1)`、`:hover` 块必须是 `background: var(--color-fill-2)`）。
 - 未动：侧栏 `Menu` 仍是 `text-2` + `fill-1`——那是常驻导航，用 text-2 表达一级/二级层级是既有设计，与「浮层候选列表」不是同一类。（这条区别写进了 skill 反模式行，防止下次有人拿这条规则去改侧栏。）
+
+### D-184 修订：已选中项悬停**不加深**（用户当天否决第 3 条）
+
+- 背景：用户看图指出「选中项悬停变成更深的蓝」不可接受——**取消已选之后的悬停色**，注意不是取消已选色。
+- 判断：选中底色本身已经承担「这一项被选中」的反馈，再叠一层 `--color-primary-bg-hover` 会让同一列里出现**两种品牌蓝**，且深色块跟鼠标走，看着像「又选中了一行」。悬停反馈只应出现在**未选中**的候选上——那才是「你正要选它」的提示。
+- 决策：`.sel-option.is-selected:hover / .is-selected.is-hover` 的底色改回 `--color-primary-bg-subtle`，与空闲态完全一致（不加深、也不翻成灰）。
+  - 这条规则**必须保留**（不能只靠删掉它）：`.sel-option:hover` 与 `.sel-option.is-selected` 特异性同为 `0,2,0`，谁在后面谁赢，靠顺序取胜太脆弱，显式写死才稳。
+- 实测（dev 5173）：已选中项悬停 `rgb(236,243,255)`、移开鼠标同样 `rgb(236,243,255)`（前后一致）；未选中项悬停仍为 `rgb(239,240,243)`。组件键盘高亮会加 `.is-hover`，规则已同时覆盖 `:hover` 与 `.is-hover`。
+- skill：`tb-ds-components` §5 反模式行改为「选中项悬停保持 `--color-primary-bg-subtle` 不变」；`acceptance.md` 对应验收项改为「已选项悬停底色必须仍是选中底，既不翻灰也不加深」；`verify-skill` **第 19 条新增否定断言**（`.sel-option.is-selected:hover` 块出现 `--color-primary-bg-hover` 即报错），已做负向验证（改回旧值立刻报错）。
+- 规范站同步：选择器页变量表删掉 `color-primary-bg-hover` 行（该组件不再使用），`color-primary-bg-subtle` 注为「选项选中背景（悬停也不再变深）」，注意事项同步。

@@ -66,7 +66,7 @@ grep -noE 'icon="[a-z0-9-]+"' <生成的页面>      # 逐个对照 icons.md
 - [ ] **间距体检 0 处**：跑下面的脚本，输出必须 `[]`。出现条目就是「两个内容块贴死 0px」——多是父容器没 `gap`，或者多列布局的列内部忘了再套 `.stack-tight`（§0.6）。
 - [ ] **应用 / 产品图标是渐变磁贴**：取一个图标元素的 `getComputedStyle(el).backgroundImage`，必须是 `linear-gradient(...)` 且 `color` 是白；尺寸 40 / 48 的圆角 12、24 / 28 的圆角 8。出现「浅色底 + 同色图标」或纯色底，就是没按 `tb-ds-tokens` §1.1.1 画。
 - [ ] **图标与文本按行盒对齐**：取图标容器的 `height` 与对应文本的 `lineHeight`（`.alert-icon` ↔ `.alert-title`、`.msg-icon` ↔ `.msg-text`、`.mdl-icon` ↔ `.mdl-title`），两者必须相等（或差 ≤ 0.5px）；只有一行的形态容器 `alignItems` 必须是 `center`。**不要用文字墨迹（canvas `actualBoundingBox`）当基准**：含标点的长串墨迹中心天然低 0.5px 左右，按它调会把伪差当成 bug。
-- [ ] **浮层选项的文字与悬停底**：展开一个下拉，取 `.sel-option`（或 `.ds-dropdown-item`）的 `color` 必须等于 `--color-text-1`（#1e1f24），把鼠标移到某一项上，`backgroundColor` 必须是 `--color-fill-2`（#eff0f3）；选中项自身悬停应是 `--color-primary-bg-hover`，不能与未选中项一样的灰。
+- [ ] **浮层选项的文字与悬停底**：展开一个下拉，取 `.sel-option`（或 `.ds-dropdown-item`）的 `color` 必须等于 `--color-text-1`（#1e1f24），把鼠标移到某一项上，`backgroundColor` 必须是 `--color-fill-2`（#eff0f3）；**已选中的项悬停时 `backgroundColor` 必须仍是它自己的选中底 `--color-primary-bg-subtle`**（既不翻成灰、也不加深），加深就会出现同一列两种蓝。
 - [ ] 编译通过：`pnpm ts:check`（或 `vue-tsc --noEmit`）0 error。
 - [ ] 暗色下无白块：把 `<html data-theme="light">` 改成 `dark`，页面全部可读，没有亮底白字/纯黑块。
 - [ ] 窄屏（1024 / 1280 两个宽度）下不出现横向滚动条；表格该横滚就横滚，不是把文字挤成竖排。
